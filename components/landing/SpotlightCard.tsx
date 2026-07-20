@@ -7,12 +7,14 @@ type SpotlightCardProps = {
   children: ReactNode;
   className?: string;
   spotlightColor?: string;
+  tilt?: boolean;
 };
 
 export default function SpotlightCard({
   children,
   className = "",
   spotlightColor = "rgba(255, 255, 255, 0.25)",
+  tilt = false,
 }: SpotlightCardProps) {
   const divRef = useRef<HTMLDivElement>(null);
 
@@ -23,6 +25,19 @@ export default function SpotlightCard({
     card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
     card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
     card.style.setProperty("--spotlight-color", spotlightColor);
+    if (tilt) {
+      const normalizedX = (event.clientX - rect.left) / rect.width - 0.5;
+      const normalizedY = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.setProperty("--spotlight-rotate-x", `${(-normalizedY * 5).toFixed(2)}deg`);
+      card.style.setProperty("--spotlight-rotate-y", `${(normalizedX * 6).toFixed(2)}deg`);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    const card = divRef.current;
+    if (!card || !tilt) return;
+    card.style.setProperty("--spotlight-rotate-x", "0deg");
+    card.style.setProperty("--spotlight-rotate-y", "0deg");
   };
 
   return (
@@ -30,7 +45,8 @@ export default function SpotlightCard({
       ref={divRef}
       role="article"
       onMouseMove={handleMouseMove}
-      className={`card-spotlight ${className}`.trim()}
+      onMouseLeave={handleMouseLeave}
+      className={`card-spotlight ${tilt ? "card-spotlight--tilt" : ""} ${className}`.trim()}
     >
       {children}
     </div>

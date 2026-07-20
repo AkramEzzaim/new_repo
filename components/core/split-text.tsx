@@ -137,7 +137,7 @@ const SplitText: React.FC<SplitTextProps> = ({
                 animationCompletedRef.current = true;
                 onCompleteRef.current?.();
               },
-              willChange: "transform, opacity",
+              willChange: "transform, opacity, filter",
               force3D: true,
             },
           );
@@ -175,7 +175,7 @@ const SplitText: React.FC<SplitTextProps> = ({
     const style: React.CSSProperties = {
       textAlign,
       wordWrap: "break-word",
-      willChange: "transform, opacity",
+      willChange: "transform, opacity, filter",
     };
     const classes = `split-parent overflow-hidden inline-block whitespace-normal ${className}`;
     const Tag = (tag || "p") as React.ElementType;
