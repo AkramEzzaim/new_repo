@@ -1,113 +1,106 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { LuArrowUpRight, LuCircleCheck, LuTriangleAlert } from "react-icons/lu";
-import { HedCursorEntry } from "@/components/core/hed-cursor-entry";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { LuArrowUpRight } from "react-icons/lu";
+import courseAudienceKids from "@/public/kids/course-audience-kids.png";
 import { PageRail } from "@/components/core/page-rail";
 import { Button } from "@/components/core/button";
 import { LEVEL_TEST_HREF } from "@/lib/level-test-href";
-import ScrollReveal from "@/components/core/scroll-reveal";
 import { MissionBadge } from "@/components/features/kids-shared/kids-space-decor";
-import { KidsLabelDetailReveal } from "@/components/features/kids-shared/kids-label-detail-reveal";
-import { KEC_GROUP_REASONS } from "@/components/features/kids-english-course/_kids-english-course-data";
-import { registerGsap, gsap, useGSAP, M, MQ, useScrollReveal } from "@/lib/motion";
+import styles from "./kids-english-course-who.module.css";
 
-registerGsap();
+type RevealStyle = CSSProperties & {
+  "--reveal-delay": string;
+};
 
-function FitCard({
-  variant,
-  play,
+type WordStyle = CSSProperties & {
+  "--word-delay": string;
+};
+
+function SplitWords({
+  text,
+  baseDelay,
+  step = 38,
+  startIndex = 0,
 }: {
-  variant: "best" | "less";
-  play: boolean;
+  text: string;
+  baseDelay: number;
+  step?: number;
+  startIndex?: number;
 }) {
-  const cardRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const card = cardRef.current;
-      if (!card) return;
-      const mm = gsap.matchMedia();
-
-      mm.add(MQ.motionOk, () => {
-        if (!play) {
-          gsap.set(card, { autoAlpha: 0, x: variant === "best" ? -28 : 28, y: 20, scale: 0.96 });
-          return;
-        }
-        gsap.fromTo(
-          card,
-          { autoAlpha: 0, x: variant === "best" ? -28 : 28, y: 20, scale: 0.96 },
-          { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: M.dur, ease: M.ease, delay: variant === "less" ? 0.1 : 0 },
-        );
-      });
-
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(card, { autoAlpha: 1, x: 0, y: 0, scale: 1 });
-      });
-
-      return () => mm.revert();
-    },
-    { scope: cardRef, dependencies: [play, variant] },
-  );
-
-  if (variant === "best") {
-    return (
-      <article
-        ref={cardRef}
-        className="relative overflow-hidden rounded-[clamp(20px,2.4vw,26px)] border border-[#60a5fa]/35 bg-[linear-gradient(150deg,#3b82f6_0%,#2563eb_52%,#1d4ed8_100%)] p-[clamp(24px,3vw,32px)] text-white shadow-[0_20px_48px_-22px_rgba(29,78,216,0.42)] will-change-transform"
-      >
-        <div className="mb-4 flex items-center gap-2.5">
-          <span className="grid size-8 place-items-center rounded-full border border-white/25 bg-white/15">
-            <LuCircleCheck className="size-4" strokeWidth={2.25} aria-hidden />
-          </span>
-          <span className="font-[family-name:var(--font-inter)] text-[12px] font-bold uppercase tracking-[0.14em] text-[#dbeafe]">
-            Best fit
-          </span>
-        </div>
-        <p className="m-0 font-[family-name:var(--font-inter)] text-[clamp(15px,1.5vw,17px)] leading-[1.65] text-white/92">
-          You want the main, structured Bridgeway path for your child.
-        </p>
-      </article>
-    );
-  }
-
   return (
-    <article
-      ref={cardRef}
-      className="relative overflow-hidden rounded-[clamp(20px,2.4vw,26px)] border border-dashed border-[rgba(10,15,76,0.1)] bg-white/75 p-[clamp(24px,3vw,32px)] shadow-[0_12px_32px_-24px_rgba(10,15,76,0.12)] backdrop-blur-sm will-change-transform"
-    >
-      <div className="mb-4 flex items-center gap-2.5">
-        <span className="grid size-8 place-items-center rounded-full border border-[rgba(10,15,76,0.08)] bg-[#f8fafc] text-[var(--color-text-muted)]">
-          <LuTriangleAlert className="size-4" strokeWidth={2.25} aria-hidden />
+    <span className={styles.splitText} aria-label={text}>
+      {text.split(" ").map((word, index) => (
+        <span aria-hidden="true" key={`${word}-${index}`}>
+          <span className={styles.wordFrame}>
+            <span
+              className={styles.splitWord}
+              style={
+                {
+                  "--word-delay": `${baseDelay + (startIndex + index) * step}ms`,
+                } as WordStyle
+              }
+            >
+              {word}
+            </span>
+          </span>{" "}
         </span>
-        <span className="font-[family-name:var(--font-inter)] text-[12px] font-bold uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
-          Less ideal
-        </span>
-      </div>
-      <p className="m-0 font-[family-name:var(--font-inter)] text-[clamp(15px,1.5vw,17px)] leading-[1.65] text-[var(--color-text-muted)]">
-        You need one-to-one flexibility or a highly specific personal focus right now.{" "}
-        <Link
-          href="/kids/individual"
-          className="inline-flex items-center gap-1 font-semibold text-[#2563eb] underline-offset-2 hover:underline"
-        >
-          Individual Kids is the better fit
-          <LuArrowUpRight className="size-4" aria-hidden />
-        </Link>
-      </p>
-    </article>
+      ))}
+    </span>
   );
 }
 
+const CHILD_FIT_POINTS = [
+  "need a better start in English from the beginning",
+  "benefit from learning with other children at a similar stage",
+  "need consistency, rhythm, and a group that makes sense",
+  "are more likely to grow in confidence inside a small-group setting",
+  "need a course that feels structured, not improvised",
+] as const;
+
+const PARENT_FIT_POINTS = [
+  "more visibility around the course",
+  "stronger group quality",
+  "clearer progression",
+  "a learning path that feels properly built",
+] as const;
+
 export function KidsEnglishCourseWho() {
-  const ref = useScrollReveal<HTMLElement>();
-  const [subPlay, setSubPlay] = useState(false);
-  const [cardsPlay, setCardsPlay] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [motionReady, setMotionReady] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+
+    if (!section) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setRevealed(true);
+      return;
+    }
+
+    setMotionReady(true);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setRevealed(true);
+        observer.disconnect();
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -5% 0px" },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
-      ref={ref}
-      className="relative overflow-hidden rounded-[var(--radius-section)] bg-[linear-gradient(180deg,#eef1f8_0%,#e6ebf6_100%)] py-[clamp(80px,10vw,120px)] text-navy"
+      ref={sectionRef}
+      className={`${styles.section} ${motionReady ? styles.motionReady : ""} ${revealed ? styles.revealed : ""} relative overflow-hidden rounded-[var(--radius-section)] bg-[linear-gradient(180deg,#eef1f8_0%,#e6ebf6_100%)] text-navy`}
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(circle_at_24%_18%,rgba(255,255,255,0.65)_0%,transparent_42%),radial-gradient(circle_at_78%_82%,rgba(219,234,254,0.55)_0%,transparent_48%)]"
@@ -115,67 +108,114 @@ export function KidsEnglishCourseWho() {
       />
 
       <PageRail className="relative z-[1]">
-        <div className="mb-[clamp(36px,5vw,52px)] max-w-[720px]">
-          <div data-reveal className="mb-4">
-            <MissionBadge className="!border-[#2563eb]/30 !bg-white/80 !text-[#1e3a8a] [&_.size-2]:!bg-[#2563eb]">
-              Who it&apos;s for
-            </MissionBadge>
+        <div className={styles.introGrid}>
+          <div className={styles.introCopy}>
+            <div className={`${styles.badgeReveal} mb-4`}>
+              <MissionBadge className="!border-[#2563eb]/30 !bg-white/80 !text-[#1e3a8a] [&_.size-2]:!bg-[#2563eb]">
+                Who this course is for
+              </MissionBadge>
+            </div>
+
+            <h2 className="m-0 font-[family-name:var(--font-gotham)] text-[clamp(28px,4vw,46px)] font-medium leading-[1.08] tracking-[-0.035em] text-navy">
+              <SplitWords text="Who this course" baseDelay={70} />{" "}
+              <span className="text-[#3478df]"><SplitWords text="is for" baseDelay={70} startIndex={3} /></span>
+            </h2>
+
+            <p className="mt-5 max-w-[54ch] font-[family-name:var(--font-inter)] text-[clamp(16px,1.7vw,19px)] font-normal leading-[1.62] text-[var(--color-text-muted)]">
+              <SplitWords
+                text="Built for children who need a stronger English foundation inside a clear, age-appropriate structure."
+                baseDelay={300}
+                step={25}
+              />
+            </p>
           </div>
 
-          <div data-reveal>
-            <HedCursorEntry
-              lead="The right small group beats"
-              accent="one-to-one at the start"
-              size="clamp(28px, 4vw, 46px)"
-              onComplete={() => setSubPlay(true)}
+          <div
+            className={`${styles.visualReveal} ${styles.courseVisual}`}
+            style={{ "--reveal-delay": "460ms" } as RevealStyle}
+            aria-label="Two children learning English together"
+          >
+            <div className="absolute inset-[16%_8%_8%] rounded-full bg-[radial-gradient(circle,rgba(96,165,250,0.2),transparent_68%)] blur-2xl" aria-hidden />
+            <Image
+              src={courseAudienceKids}
+              alt="Two children smiling and learning together from an open book"
+              width={1536}
+              height={1024}
+              sizes="(max-width: 899px) 90vw, 620px"
+              className={styles.audienceImage}
             />
           </div>
+        </div>
 
-          <div className="mt-5 max-w-[54ch]">
-            <ScrollReveal
-              play={subPlay}
-              as="div"
-              enableBlur
-              baseOpacity={0.15}
-              blurStrength={3}
-              size="clamp(16px,1.7vw,19px)"
-              color="var(--color-text-muted)"
-              containerClassName="w-full"
-              textClassName="!font-normal !leading-[1.62]"
-              onComplete={() => setCardsPlay(true)}
-            >
-              For children who need a stronger foundation inside a clear, age-appropriate structure, and who grow in confidence alongside peers at a similar stage.
-            </ScrollReveal>
+        <div className={styles.audienceGrid}>
+          <article
+            className={`${styles.contentCardReveal} ${styles.audienceColumn} ${styles.childColumn}`}
+            style={{ "--reveal-delay": "530ms" } as RevealStyle}
+          >
+            <h3>
+              <SplitWords text="This course is right for children who:" baseDelay={610} step={28} />
+            </h3>
+            <ul className={styles.audienceList}>
+              {CHILD_FIT_POINTS.map((point, index) => (
+                <li
+                  key={point}
+                  className={`${styles.listItemReveal} ${styles.audienceItem}`}
+                  style={{ "--reveal-delay": `${790 + index * 68}ms` } as RevealStyle}
+                >
+                  <span className={styles.itemNumber}>{String(index + 1).padStart(2, "0")}</span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          <article
+            className={`${styles.contentCardReveal} ${styles.audienceColumn} ${styles.parentColumn}`}
+            style={{ "--reveal-delay": "610ms" } as RevealStyle}
+          >
+            <h3>
+              <SplitWords text="It is especially right for parents who want:" baseDelay={690} step={28} />
+            </h3>
+            <ul className={styles.audienceList}>
+              {PARENT_FIT_POINTS.map((point, index) => (
+                <li
+                  key={point}
+                  className={`${styles.listItemReveal} ${styles.audienceItem}`}
+                  style={{ "--reveal-delay": `${870 + index * 68}ms` } as RevealStyle}
+                >
+                  <span className={styles.itemNumber}>{String(index + 1).padStart(2, "0")}</span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
+
+        <div className={styles.fitBlock}>
+          <div
+            className={styles.fitLabelReveal}
+            style={{ "--reveal-delay": "1030ms" } as RevealStyle}
+          >
+            <p className={styles.fitLabel}>Choosing the right format</p>
           </div>
-        </div>
 
-        <div data-reveal className="mb-3">
-          <p className="m-0 font-[family-name:var(--font-inter)] text-[12px] font-bold uppercase tracking-[0.14em] text-[#2563eb]">
-            Why the group works
+          <p
+            className={`${styles.fitCardReveal} ${styles.fitStatement}`}
+            style={{ "--reveal-delay": "1100ms" } as RevealStyle}
+          >
+            This group course is the best fit if you want the main, structured Bridgeway path for your child. If you need one-to-one flexibility or a highly specific personal focus right now,{" "}
+            <Link href="/kids/individual" className={styles.fitLink}>
+              Individual Kids is the better fit
+              <LuArrowUpRight aria-hidden />
+            </Link>
+            .
           </p>
         </div>
 
-        <KidsLabelDetailReveal items={KEC_GROUP_REASONS} className="mb-[clamp(36px,5vw,52px)]" />
-
-        <div className="mb-4">
-          <p className="m-0 font-[family-name:var(--font-inter)] text-[12px] font-bold uppercase tracking-[0.14em] text-[#64748b]">
-            Fit
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-[clamp(16px,2vw,24px)] min-[768px]:grid-cols-2">
-          <FitCard variant="best" play={cardsPlay} />
-          <FitCard variant="less" play={cardsPlay} />
-        </div>
-
-        <p
-          data-reveal
-          className="mt-[clamp(36px,5vw,52px)] max-w-[54ch] font-[family-name:var(--font-inter)] text-[clamp(16px,1.7vw,19px)] leading-[1.62] text-[var(--color-text-muted)]"
+        <div
+          className={`${styles.ctaReveal} mt-[clamp(32px,4vw,44px)] flex flex-wrap gap-3.5`}
+          style={{ "--reveal-delay": "1280ms" } as RevealStyle}
         >
-          The point isn&apos;t to keep a child &quot;busy in English.&quot; It&apos;s to help English start making sense early.
-        </p>
-
-        <div data-reveal className="mt-[clamp(32px,4vw,44px)] flex flex-wrap gap-3.5">
           <Button variant="primary">Enroll Now</Button>
           <Button variant="ghost" href={LEVEL_TEST_HREF}>Take Free Level Test</Button>
         </div>

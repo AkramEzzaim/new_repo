@@ -228,7 +228,7 @@ type RecKey = `${LtAudience}-${"A" | "B" | "C"}`;
 export const LT_RECOMMENDATIONS: Record<RecKey, LtRecommendation> = {
   "kids-A": {
     path: "Kids English Course",
-    href: "/kids/english-course",
+    href: "/groupe_kids",
     recommendedLevel: "Starter to A2 track",
     why: "This route matches an early base and builds confidence through structured live classes.",
     helps: "Fundamentals, routine, and active use in a group that fits young learners.",

@@ -15,7 +15,7 @@ import { CitiesKidsInteractiveHero } from "@/components/features/cities-kids/cit
 import { CitiesKidsProcess } from "@/components/features/cities-kids/cities-kids-process";
 import { CitiesKidsStandardCards } from "@/components/features/cities-kids/cities-kids-standard-cards";
 
-const START_HREF = "/kids/english-course";
+const START_HREF = "/groupe_kids";
 const TALK_HREF = "mailto:hello@bridgeway.md";
 
 const cities = [

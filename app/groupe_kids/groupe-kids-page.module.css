@@ -1,0 +1,39 @@
+.heroCardStack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+.scrollCard {
+  --card-offset: 160px;
+  position: relative;
+  z-index: 10;
+  margin-top: clamp(-96px, -6vw, -64px);
+  overflow: hidden;
+  border-radius: var(--radius-section);
+  background: #eef1f8;
+  box-shadow:
+    0 -10px 34px rgba(24, 63, 128, 0.08),
+    0 34px 90px rgba(24, 63, 128, 0.2);
+  opacity: 1;
+  transform: translate3d(0, var(--card-offset), 0);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+@media (max-width: 720px) {
+  .scrollCard {
+    --card-offset: 110px;
+    margin-top: -48px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollCard {
+    --card-offset: 0px;
+    transform: none;
+    will-change: auto;
+  }
+}

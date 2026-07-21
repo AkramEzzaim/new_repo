@@ -1,0 +1,68 @@
+.section {
+  isolation: isolate;
+}
+
+.handWrap {
+  position: absolute;
+  z-index: 0;
+  top: clamp(6px, 2.5vw, 36px);
+  right: clamp(-92px, -4vw, -38px);
+  width: clamp(280px, 27vw, 410px);
+  aspect-ratio: 1;
+  opacity: 0;
+  transform: translate3d(48vw, -42px, 0) rotate(31deg) scale(0.84);
+  transform-origin: 82% 64%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.handImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 36px rgb(30 64 175 / 20%));
+}
+
+.headerReveal,
+.itemReveal {
+  transition:
+    opacity 440ms ease var(--reveal-delay, 0ms),
+    filter 500ms ease var(--reveal-delay, 0ms),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.motionReady .headerReveal,
+.motionReady .itemReveal {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(24px);
+}
+
+.motionReady.revealed .headerReveal,
+.motionReady.revealed .itemReveal {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headerReveal,
+  .itemReveal {
+    transition: none;
+  }
+
+  .handWrap {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(-3deg) scale(1);
+    will-change: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .handWrap {
+    top: 10px;
+    right: -112px;
+    width: 245px;
+    opacity: 0.82;
+  }
+}

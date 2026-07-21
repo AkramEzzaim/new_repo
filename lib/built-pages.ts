@@ -69,7 +69,7 @@ export const BUILT_PAGE_GROUPS: BuiltPageGroup[] = [
         description: "Kids landing hub with course overview and paths.",
       },
       {
-        href: "/kids/english-course",
+        href: "/groupe_kids",
         title: "Kids English Course",
         description: "Main structured group course for children. 8 weeks, 3 classes per week.",
       },

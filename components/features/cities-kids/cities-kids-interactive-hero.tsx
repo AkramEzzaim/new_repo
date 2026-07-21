@@ -13,7 +13,7 @@ import kidHover from "@/public/cities-kids/kid-hover.png";
 import { Button } from "@/components/core/button";
 import { SplitText } from "@/components/core/split-text";
 
-const START_HREF = "/kids/english-course";
+const START_HREF = "/groupe_kids";
 const TALK_HREF = "mailto:hello@bridgeway.md";
 
 export function CitiesKidsInteractiveHero() {

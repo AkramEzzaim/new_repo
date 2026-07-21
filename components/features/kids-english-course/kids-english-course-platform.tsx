@@ -1,109 +1,171 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
-import { HedCursorEntry } from "@/components/core/hed-cursor-entry";
+import { useEffect, useRef, type ComponentType, type CSSProperties } from "react";
+import { LuEye, LuLink, LuMousePointerClick } from "react-icons/lu";
 import { PageRail } from "@/components/core/page-rail";
-import ScrollReveal from "@/components/core/scroll-reveal";
-import { KidsPlatformBackdrop } from "@/components/features/kids-shared/kids-platform-backdrop";
-import { KidsLabelDetailReveal } from "@/components/features/kids-shared/kids-label-detail-reveal";
-import { MissionBadge, KidsStarShineStyles, SpaceStarfield } from "@/components/features/kids-shared/kids-space-decor";
+import { MissionBadge, SpaceStarfield } from "@/components/features/kids-shared/kids-space-decor";
 import { KEC_PLATFORM_GAINS } from "@/components/features/kids-english-course/_kids-english-course-data";
-import { registerGsap, gsap, useGSAP, useScrollReveal, scrubDrift, MQ } from "@/lib/motion";
+import platformPlanet from "@/public/kids/illustrations/planet.png";
+import styles from "./kids-english-course-platform.module.css";
 
-registerGsap();
+const GAIN_ICONS: ComponentType<{ className?: string; strokeWidth?: number }>[] = [
+  LuEye,
+  LuLink,
+  LuMousePointerClick,
+];
+
+type StackStyle = CSSProperties & {
+  "--stack-y": string;
+  "--card-accent": string;
+};
+
+const CARD_ACCENTS = ["#93c5fd", "#60a5fa", "#2563eb"] as const;
+
+const clamp = (value: number, minimum = 0, maximum = 1) =>
+  Math.min(maximum, Math.max(minimum, value));
 
 export function KidsEnglishCoursePlatform() {
-  const scopeRef = useScrollReveal<HTMLElement>();
-  const [subPlay, setSubPlay] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const introRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLLIElement | null)[]>([]);
 
-  useGSAP(
-    () => {
-      const root = scopeRef.current;
-      if (!root) return;
+  useEffect(() => {
+    const section = sectionRef.current;
+    const intro = introRef.current;
+    const cards = cardRefs.current.filter((card): card is HTMLLIElement => Boolean(card));
 
-      // Raw matchMedia kept: single width-independent motion-only branch
-      // (the viewport drift runs on mobile too) — useMotionMedia's desktop
-      // branch is width-gated. The drift itself is scrubDrift (start/end
-      // equal its defaults).
-      const mm = gsap.matchMedia();
-      mm.add(MQ.motionOk, () => {
-        const viewport = root.querySelector<HTMLElement>("[data-kec-viewport]");
-        if (!viewport) return;
+    if (!section || cards.length === 0) return;
 
-        return scrubDrift(viewport, {
-          from: { y: 24, scale: 0.94 },
-          to: { y: -12, scale: 1 },
-          trigger: root,
-          scrub: 0.8,
-        });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      cards.forEach((card) => {
+        card.style.opacity = "1";
+        card.style.transform = `translate3d(0, ${card.dataset.stackY ?? "0px"}, 0)`;
       });
+      return;
+    }
 
-      return () => mm.revert();
-    },
-    { scope: scopeRef },
-  );
+    if (intro) {
+      intro.classList.add(styles.introWaiting);
+    }
+
+    const introObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || !intro) return;
+        intro.classList.add(styles.introVisible);
+        introObserver.disconnect();
+      },
+      { threshold: 0.2 },
+    );
+
+    if (intro) introObserver.observe(intro);
+
+    let animationFrame = 0;
+
+    const update = () => {
+      animationFrame = 0;
+      const rect = section.getBoundingClientRect();
+      const scrollDistance = Math.max(1, section.offsetHeight - window.innerHeight);
+      const sectionProgress = clamp(-rect.top / scrollDistance);
+      const entryStarts = [0.06, 0.32, 0.58];
+
+      cards.forEach((card, index) => {
+        const cardProgress = clamp((sectionProgress - entryStarts[index]) / 0.18);
+        const nextProgress = index < cards.length - 1
+          ? clamp((sectionProgress - entryStarts[index + 1]) / 0.18)
+          : 0;
+        const horizontalDistance = Math.max(460, window.innerWidth * 0.82);
+        const x = (1 - cardProgress) * horizontalDistance;
+        const entryLift = (1 - cardProgress) * (index % 2 === 0 ? -30 : 42);
+        const stackY = index * 24 - nextProgress * 7;
+        const rotation = (1 - cardProgress) * (index % 2 === 0 ? -4.5 : 4.5);
+        const scale = 1 - nextProgress * 0.035;
+
+        card.style.opacity = String(cardProgress);
+        card.style.transform = `translate3d(${x.toFixed(1)}px, ${(stackY + entryLift).toFixed(1)}px, 0) rotate(${rotation.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      });
+    };
+
+    const requestUpdate = () => {
+      if (animationFrame) return;
+      animationFrame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+
+    return () => {
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+      introObserver.disconnect();
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    };
+  }, []);
 
   return (
-    <section
-      ref={scopeRef}
-      id="the-platform"
-      className="relative overflow-hidden rounded-[var(--radius-section)] bg-[linear-gradient(180deg,#070f24_0%,#0c1f4a_22%,#1e3a8a_52%,#2563eb_78%,#3b82f6_100%)] py-[clamp(80px,11vw,128px)] text-white"
-    >
-      <KidsPlatformBackdrop sectionRef={scopeRef} />
-      <KidsStarShineStyles />
-      <SpaceStarfield density={1.4} sparkles palette="blue" shine className="opacity-60" />
+    <section ref={sectionRef} id="the-platform" className={styles.section}>
+      <div className={styles.stickyStage}>
+        <SpaceStarfield density={0.62} sparkles palette="blue" className={styles.starfield} />
+        <PageRail className={styles.rail}>
+          <div ref={introRef} className={styles.intro}>
+            <div>
+              <div className={styles.badgeWrap}>
+                <MissionBadge>The platform</MissionBadge>
+              </div>
+              <h2>
+                A course you can follow, <span>not guess at</span>
+              </h2>
+              <p>It shouldn&apos;t disappear between lessons.</p>
+            </div>
 
-      <PageRail className="relative z-[1] grid grid-cols-1 items-center gap-[clamp(40px,6vw,56px)] min-[900px]:grid-cols-[minmax(0,1fr)_minmax(280px,400px)]">
-        <div>
-          <div data-reveal className="mb-5">
-            <MissionBadge>The platform</MissionBadge>
-          </div>
-          <div data-reveal>
-            <HedCursorEntry lead="A course you can follow," accent="not guess at" tone="dark" size="clamp(28px, 4.2vw, 48px)" onComplete={() => setSubPlay(true)} />
-          </div>
-          <div className="mt-5 max-w-[42ch]">
-            <ScrollReveal
-              play={subPlay}
-              as="div"
-              enableBlur
-              baseOpacity={0.15}
-              blurStrength={3}
-              size="clamp(16px,1.7vw,19px)"
-              color="#dbeafe"
-              containerClassName="w-full"
-              textClassName="!font-normal !leading-[1.62]"
-            >
-              It shouldn&apos;t disappear between lessons.
-            </ScrollReveal>
-          </div>
-
-          <p data-reveal className="mt-[clamp(32px,4vw,44px)] mb-3 font-[family-name:var(--font-inter)] text-[12px] font-bold uppercase tracking-[0.14em] text-[#93c5fd]">
-            Gains
-          </p>
-          <KidsLabelDetailReveal items={KEC_PLATFORM_GAINS} tone="dark" />
-        </div>
-
-        <div
-          data-kec-viewport
-          data-reveal
-          className="relative mx-auto aspect-square w-full max-w-[min(100%,380px)] will-change-transform"
-        >
-          <div className="absolute inset-[4%] rounded-full border border-[#93c5fd]/25 shadow-[0_0_80px_20px_rgba(59,130,246,0.2)]" aria-hidden />
-          <div className="kp-viewport-lens relative h-full w-full rounded-full p-[5px] shadow-[0_32px_80px_-20px_rgba(8,24,68,0.65)] [background:linear-gradient(145deg,rgba(255,255,255,0.85)_0%,rgba(191,219,254,0.6)_38%,rgba(96,165,250,0.45)_100%)]">
-            <div className="h-full w-full overflow-hidden rounded-full shadow-[inset_0_0_64px_rgba(15,40,120,0.45)]">
-              <Image
-                src="/kids/illustrations/planet.png"
-                alt="Earth through a mission viewport, keeping the course visible between lessons"
-                width={800}
-                height={532}
-                sizes="(max-width: 899px) 72vw, 380px"
-                className="h-full w-full scale-[1.08] object-cover object-center"
-              />
+            <div className={styles.planetWrap} aria-hidden>
+              <div className={styles.planetRing} />
+              <Image src={platformPlanet} alt="" className={styles.planet} sizes="220px" />
             </div>
           </div>
-        </div>
-      </PageRail>
+
+          <div className={styles.stackColumn}>
+            <p className={styles.gainsLabel}>Gains</p>
+            <ol className={styles.cardStack}>
+              {KEC_PLATFORM_GAINS.map((item, index) => {
+                const Icon = GAIN_ICONS[index] ?? LuEye;
+                const stackY = `${index * 24}px`;
+
+                return (
+                  <li
+                    ref={(element) => { cardRefs.current[index] = element; }}
+                    className={styles.gainCard}
+                    data-stack-y={stackY}
+                    style={
+                      {
+                        "--stack-y": stackY,
+                        "--card-accent": CARD_ACCENTS[index],
+                        zIndex: index + 1,
+                      } as StackStyle
+                    }
+                    key={item.label}
+                  >
+                    <div className={styles.cardTopline}>
+                      <span>Platform gain</span>
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                    </div>
+                    <div className={styles.cardBody}>
+                      <span className={styles.cardIcon}>
+                        <Icon aria-hidden strokeWidth={1.9} />
+                      </span>
+                      <div>
+                        <h3>{item.label}</h3>
+                        <p>{item.detail}</p>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </PageRail>
+      </div>
     </section>
   );
 }
