@@ -1,5 +1,102 @@
 .section {
   isolation: isolate;
+  border-radius: clamp(18px, 2.4vw, 32px) !important;
+  background: #edf2f8 !important;
+}
+
+.sectionKicker {
+  margin: 0 0 18px;
+  font-family: var(--font-inter);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+
+.faqList {
+  margin: clamp(36px, 4vw, 52px) 0 0;
+  padding: 0;
+  border-top: 1px solid rgb(10 22 76 / 18%);
+  list-style: none;
+}
+
+.faqItem {
+  overflow: hidden;
+  border-bottom: 1px solid rgb(10 22 76 / 18%);
+  background: transparent;
+}
+
+.questionButton {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 42px minmax(0, 1fr) 34px;
+  gap: 18px;
+  align-items: center;
+  padding: 23px 4px;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+}
+
+.questionNumber {
+  font-family: var(--font-inter);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #2563eb;
+}
+
+.questionText {
+  font-family: var(--font-gotham);
+  font-size: clamp(16px, 1.7vw, 20px);
+  font-weight: 650;
+  color: #0a164c;
+}
+
+.plusIcon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgb(37 99 235 / 22%);
+  border-radius: 4px;
+  color: #2563eb;
+  transition: transform 240ms ease, color 240ms ease, background-color 240ms ease;
+}
+
+.plusOpen {
+  color: #fff;
+  background: #2563eb;
+  transform: rotate(45deg);
+}
+
+.answerGrid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 280ms ease, opacity 240ms ease;
+}
+
+.answerOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.answerInner {
+  overflow: hidden;
+}
+
+.answerText {
+  max-width: 62ch;
+  margin: 0;
+  padding: 0 56px 24px 60px;
+  font-family: var(--font-inter);
+  font-size: 15px;
+  line-height: 1.65;
+  color: #60708e;
 }
 
 .handWrap {
@@ -64,5 +161,16 @@
     right: -112px;
     width: 245px;
     opacity: 0.82;
+  }
+
+  .questionButton {
+    grid-template-columns: 30px minmax(0, 1fr) 30px;
+    gap: 11px;
+    padding-block: 19px;
+  }
+
+  .answerText {
+    padding-right: 18px;
+    padding-left: 41px;
   }
 }

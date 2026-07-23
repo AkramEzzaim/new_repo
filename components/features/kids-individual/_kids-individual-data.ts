@@ -142,7 +142,7 @@ export const KIP_STEPS = [
     line: "Start with fit: free level test, or Get Started for the right starting point.",
     illustration: "children" as const,
     cardBg:
-      "[background:radial-gradient(130%_90%_at_12%_0%,#93c5fd_0%,#3b82f6_42%,#2563eb_100%)]",
+      "[background:radial-gradient(130%_90%_at_12%_0%,#60a5fa_0%,#2563eb_46%,#1e40af_100%)]",
     blobPos: "left-[6%] top-[16%]",
     blobClass: "bg-[#bfdbfe] shadow-[0_0_80px_24px_rgba(191,219,254,0.55)]",
     hideBlob: false,
@@ -154,7 +154,7 @@ export const KIP_STEPS = [
     line: "We confirm 1:1 is the best fit, and guide you if the group path makes more sense.",
     illustration: "astronaut" as const,
     cardBg:
-      "[background:radial-gradient(130%_90%_at_18%_0%,#7dd3fc_0%,#38bdf8_35%,#3b82f6_100%)]",
+      "[background:radial-gradient(130%_90%_at_18%_0%,#38bdf8_0%,#0284c7_42%,#1d4ed8_100%)]",
     blobPos: "left-[10%] top-[20%]",
     blobClass: "bg-[#e0f2fe] shadow-[0_0_80px_24px_rgba(224,242,254,0.6)]",
     hideBlob: false,
@@ -166,7 +166,7 @@ export const KIP_STEPS = [
     line: "Choose your option: a single 60-minute lesson, or the 10-lesson pack.",
     illustration: "rocket" as const,
     cardBg:
-      "[background:radial-gradient(130%_90%_at_10%_0%,#60a5fa_0%,#2563eb_48%,#1d4ed8_100%)]",
+      "[background:radial-gradient(130%_90%_at_10%_0%,#818cf8_0%,#4f46e5_48%,#1e40af_100%)]",
     blobPos: "left-[8%] top-[18%]",
     blobClass: "bg-[#dbeafe] shadow-[0_0_80px_24px_rgba(219,234,254,0.55)]",
     hideBlob: false,
@@ -178,7 +178,7 @@ export const KIP_STEPS = [
     line: "We confirm the schedule, and your child starts on a focused one-to-one route.",
     illustration: "rocket-launch" as const,
     cardBg:
-      "[background:radial-gradient(130%_90%_at_14%_0%,#bae6fd_0%,#60a5fa_38%,#3b82f6_100%)]",
+      "[background:radial-gradient(130%_90%_at_14%_0%,#7dd3fc_0%,#3b82f6_42%,#1e40af_100%)]",
     blobPos: "left-[12%] top-[14%]",
     blobClass: "bg-[#fde047]/35 shadow-[0_0_80px_24px_rgba(253,224,71,0.45)]",
     hideBlob: true,

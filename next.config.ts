@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
       { pathname: "/landing/**" },
       // Why Bridgeway slider / section imagery
       { pathname: "/why-bridgeway/**" },
+      // Individual Kids hero and section artwork
+      { pathname: "/individual-kids/**" },
     ],
     remotePatterns: [
       {

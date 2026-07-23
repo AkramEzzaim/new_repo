@@ -22,7 +22,6 @@ const PIN_HOLD = 420;
 const PIN_SCROLL = (STEP_COUNT - 1) * SCROLL_PER_STEP + PIN_HOLD;
 const STACK_PEEK = 20;
 const STACK_SCALE = 0.045;
-const BLUR_STEP = 6;
 const STAGE_HEIGHT = "h-[min(820px,calc(100svh-56px))]";
 const STACK_Z = ["z-[1]", "z-[2]", "z-[3]", "z-[4]", "z-[5]", "z-[6]"] as const;
 const CARD_TILTS = [-2, 2.5, -1.5, 2, -2.5, 1.5] as const;
@@ -140,43 +139,45 @@ export function KidsIndividualTargets() {
 
       mm.add(MQ.desktop, () => {
         const cardTilt = (i: number) => CARD_TILTS[i % CARD_TILTS.length] ?? 0;
+        const incomingY = () => Math.max(500, window.innerHeight * 0.72);
 
         cards.forEach((card, i) => {
           gsap.set(card, { transformOrigin: "50% 0%" });
         });
 
-        gsap.set(cards[0], { y: 0, scale: 1, rotation: cardTilt(0), filter: "blur(0px)", autoAlpha: 1 });
-        cards.slice(1).forEach((card, i) => {
+        gsap.set(cards[0], { y: 0, scale: 1, rotation: cardTilt(0), autoAlpha: 1 });
+        cards.slice(1).forEach((card) => {
           gsap.set(card, {
-            y: "118%",
-            scale: 0.92,
-            rotation: 3,
-            filter: "blur(12px)",
+            y: incomingY,
+            scale: 0.96,
+            rotation: 4,
             autoAlpha: 1,
           });
         });
-        gsap.set(quote, { y: "90%", scale: 0.92, autoAlpha: 0, filter: "blur(8px)" });
+        gsap.set(quote, { y: incomingY, scale: 0.94, autoAlpha: 0 });
 
-        const stepDur = 1;
+        const stepDur = 1.2;
         return pinnedTimeline({
           trigger: pin,
           end: `+=${PIN_SCROLL}`,
-          scrub: 0.55,
+          scrub: 0.72,
           build: (tl) => {
+            tl.to({}, { duration: 0.42 });
+
             for (let i = 1; i < cards.length; i++) {
               const label = `focus-${i}`;
-              tl.addLabel(label, (i - 1) * stepDur);
+              tl.addLabel(label, 0.42 + (i - 1) * stepDur);
               const incoming = cards[i];
 
               tl.fromTo(
                 incoming,
-                { y: "118%", scale: 0.92, rotation: 3, filter: "blur(12px)" },
+                { y: incomingY, scale: 0.96, rotation: 4, autoAlpha: 1 },
                 {
                   y: 0,
                   scale: 1,
                   rotation: cardTilt(i),
-                  filter: "blur(0px)",
-                  ease: M.easeOut,
+                  autoAlpha: 1,
+                  ease: "none",
                   duration: stepDur,
                 },
                 label,
@@ -191,9 +192,8 @@ export function KidsIndividualTargets() {
                     y: -depth * STACK_PEEK,
                     scale: 1 - depth * STACK_SCALE,
                     rotation: cardTilt(j) - depth * 2,
-                    filter: `blur(${Math.min(depth * BLUR_STEP, 20)}px)`,
-                    autoAlpha: Math.max(0.15, 1 - depth * 0.14),
-                    ease: M.easeInOut,
+                    autoAlpha: Math.max(0.28, 1 - depth * 0.12),
+                    ease: "none",
                     duration: stepDur,
                   },
                   label,
@@ -210,7 +210,6 @@ export function KidsIndividualTargets() {
                 y: "-28%",
                 scale: 0.88,
                 autoAlpha: 0,
-                filter: "blur(10px)",
                 stagger: 0.04,
                 ease: "power2.in",
                 duration: stepDur * 0.72,
@@ -220,12 +219,11 @@ export function KidsIndividualTargets() {
 
             tl.fromTo(
               quote,
-              { y: "70%", scale: 0.9, autoAlpha: 0, filter: "blur(10px)" },
+              { y: incomingY, scale: 0.94, autoAlpha: 0 },
               {
                 y: 0,
                 scale: 1,
                 autoAlpha: 1,
-                filter: "blur(0px)",
                 ease: M.easeOut,
                 duration: stepDur * 0.78,
               },
@@ -238,8 +236,8 @@ export function KidsIndividualTargets() {
       });
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(cards, { autoAlpha: 1, y: 0, scale: 1, rotation: 0, filter: "blur(0px)" });
-        gsap.set(quote, { autoAlpha: 1, y: 0, scale: 1, filter: "blur(0px)" });
+        gsap.set(cards, { autoAlpha: 1, y: 0, scale: 1, rotation: 0 });
+        gsap.set(quote, { autoAlpha: 1, y: 0, scale: 1 });
       });
 
       return () => mm.revert();

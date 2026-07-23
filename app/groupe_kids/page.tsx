@@ -9,6 +9,7 @@ import { KidsEnglishCourseStructure } from "@/components/features/kids-english-c
 import { KidsEnglishCourseWho } from "@/components/features/kids-english-course/kids-english-course-who";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { GroupeKidsScrollCard } from "./groupe-kids-scroll-card";
+import { GroupeKidsCardTiltController } from "./groupe-kids-card-tilt";
 import styles from "./groupe-kids-page.module.css";
 
 export const metadata: Metadata = {
@@ -19,7 +20,8 @@ export const metadata: Metadata = {
 
 export default function GroupeKidsPage() {
   return (
-    <main className="page-stack">
+    <main className="page-stack" data-groupe-kids-page>
+      <GroupeKidsCardTiltController />
       <div className={styles.heroCardStack}>
         <KidsEnglishCourseHero />
         <GroupeKidsScrollCard className={styles.scrollCard}>

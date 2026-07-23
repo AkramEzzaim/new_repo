@@ -1,6 +1,7 @@
 .section {
   isolation: isolate;
   padding-block: clamp(48px, 6vw, 72px);
+  border-radius: clamp(18px, 2.4vw, 32px) !important;
 }
 
 .introGrid {
@@ -24,58 +25,121 @@
   overflow: hidden;
 }
 
+.courseVisual::after {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 24%;
+  background: linear-gradient(180deg, rgb(233 238 248 / 0%) 0%, #e9eef7 88%);
+  content: "";
+  pointer-events: none;
+}
+
 .audienceImage {
   position: absolute;
+  z-index: 1;
   left: 50%;
   top: 50%;
   width: 126%;
   max-width: none;
   height: auto;
-  filter: drop-shadow(0 20px 28px rgb(37 99 235 / 14%));
+  filter: drop-shadow(0 16px 22px rgb(37 99 235 / 10%));
   transform: translate(-50%, -50%);
 }
 
 .audienceGrid {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-bottom: clamp(48px, 6vw, 72px);
-  overflow: hidden;
-  border: 1px solid rgb(10 22 76 / 10%);
-  border-radius: 10px;
-  box-shadow: 0 32px 70px -48px rgb(10 22 76 / 42%);
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: clamp(18px, 2.8vw, 38px);
+  align-items: start;
+  margin-bottom: clamp(42px, 5vw, 64px);
+  padding: clamp(8px, 1vw, 14px);
+}
+
+.audienceRoute {
+  position: absolute;
+  z-index: 0;
+  top: -15%;
+  left: 50%;
+  width: 100vw;
+  height: 130%;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+  transform: translate3d(-50%, 0, 0);
+  pointer-events: none;
+}
+
+.audienceRouteLine {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.audienceRouteLine {
+  stroke: url("#who-card-route");
+  stroke-width: 82;
 }
 
 .audienceColumn {
+  position: relative;
+  z-index: 1;
   min-height: 100%;
-  padding: clamp(34px, 4.5vw, 56px);
+  padding: clamp(30px, 3.8vw, 48px);
+  border: 1px solid rgb(19 46 103 / 10%);
+  border-radius: 22px 22px 22px 7px;
+  box-shadow:
+    0 2px 0 rgb(255 255 255 / 86%) inset,
+    0 22px 42px -34px rgb(16 42 92 / 45%);
 }
 
 .childColumn {
-  color: #fff;
   background:
-    linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 4%) 1px, transparent 1px),
-    #0b225c;
-  background-size: 32px 32px;
+    linear-gradient(90deg, rgb(52 120 223 / 8%) 1px, transparent 1px),
+    #fffdf9;
+  background-size: 32px 100%;
 }
 
 .parentColumn {
-  border-left: 0;
-  background: #e2ecfb;
+  margin-top: clamp(38px, 5vw, 70px);
+  border-radius: 22px 7px 22px 22px;
+  background: #f8fbff;
+}
+
+.cardKicker {
+  display: inline-flex;
+  margin: 0 0 16px;
+  padding: 7px 11px 6px;
+  border-radius: 4px;
+  background: #dceaff;
+  font-family: var(--font-inter);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #1f5fc4;
+  transform: rotate(-1.2deg);
+}
+
+.parentColumn .cardKicker {
+  background: #fff0c7;
+  color: #805a00;
+  transform: rotate(1deg);
 }
 
 .audienceColumn h3 {
-  max-width: 25ch;
+  max-width: 24ch;
   margin: 0;
   font-family: var(--font-gotham);
-  font-size: clamp(19px, 2.1vw, 27px);
-  font-weight: 650;
-  line-height: 1.24;
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
   color: #0a164c;
-}
-
-.childColumn h3 {
-  color: #fff;
 }
 
 .audienceList {
@@ -86,34 +150,68 @@
 
 .audienceItem {
   display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
-  gap: 13px;
-  align-items: baseline;
-  padding-block: 14px;
-  border-top: 1px solid rgb(10 22 76 / 9%);
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding-block: 10px;
   font-family: var(--font-inter);
-  font-size: clamp(14px, 1.25vw, 16px);
-  line-height: 1.5;
-  color: #536382;
+  font-size: clamp(14px, 1.25vw, 16.5px);
+  line-height: 1.48;
+  color: #425475;
 }
 
-.childColumn .audienceItem {
-  border-color: rgb(255 255 255 / 14%);
-  color: #dbeafe;
+.audienceItem + .audienceItem {
+  border-top: 1px dashed rgb(47 83 145 / 13%);
 }
 
-.itemNumber {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #3478df;
+.itemMark {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  place-items: center;
+  border: 1px solid rgb(52 120 223 / 24%);
+  border-radius: 48% 52% 43% 57%;
+  background: #edf5ff;
+  transform: rotate(calc(var(--mark-rotation, 0) * 1deg));
 }
 
-.childColumn .itemNumber {
-  color: #93c5fd;
+.audienceItem:nth-child(2n) .itemMark {
+  transform: rotate(-6deg);
+}
+
+.audienceItem:nth-child(3n) .itemMark {
+  transform: rotate(5deg);
+}
+
+.parentColumn .itemMark {
+  border-color: rgb(218 160 24 / 28%);
+  background: #fff7df;
+}
+
+.itemMark svg {
+  width: 15px;
+  height: 15px;
+  overflow: visible;
+  fill: none;
+  stroke: #3478df;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.itemMark path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 460ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 180ms);
+}
+
+.parentColumn .itemMark svg {
+  stroke: #b78108;
 }
 
 .fitBlock {
+  max-width: 1080px;
   margin-top: 0;
 }
 
@@ -128,15 +226,33 @@
 }
 
 .fitStatement {
-  max-width: 76ch;
+  display: grid;
+  grid-template-columns: minmax(180px, 0.34fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 54px);
+  align-items: start;
+  max-width: none;
   margin: 0;
-  padding: clamp(24px, 3.5vw, 36px) 0;
-  border-top: 1px solid rgb(10 22 76 / 16%);
-  border-bottom: 1px solid rgb(10 22 76 / 16%);
+  padding: clamp(24px, 3vw, 32px);
+  border: 1px solid rgb(10 22 76 / 11%);
+  border-left: 4px solid #3478df;
+  border-radius: 3px 16px 16px 3px;
+  background: rgb(255 255 255 / 58%);
   font-family: var(--font-inter);
-  font-size: clamp(16px, 1.65vw, 21px);
-  line-height: 1.72;
   color: #405275;
+}
+
+.fitLead {
+  font-family: var(--font-gotham);
+  font-size: clamp(18px, 1.8vw, 23px);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  color: #0a164c;
+}
+
+.fitCopy {
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.66;
 }
 
 .fitLink {
@@ -212,10 +328,32 @@
   transform: translateY(24px);
 }
 
+.motionReady .fitLabelReveal {
+  filter: blur(9px);
+  transform: translateY(18px);
+}
+
+.motionReady .fitCardReveal {
+  filter: blur(16px);
+  transform: translateY(44px) scale(0.985);
+}
+
 .motionReady .listItemReveal {
   opacity: 0;
   filter: blur(8px);
-  transform: translateX(-16px);
+  transform: translateY(16px);
+}
+
+.motionReady .audienceItem .itemMark {
+  opacity: 0;
+  transform: scale(0.55) rotate(-16deg);
+  transition:
+    opacity 320ms ease calc(var(--reveal-delay, 0ms) + 80ms),
+    transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--reveal-delay, 0ms) + 80ms);
+}
+
+.motionReady .audienceItem .itemMark path {
+  stroke-dashoffset: 1;
 }
 
 .motionReady.revealed .splitWord,
@@ -223,12 +361,26 @@
 .motionReady.revealed .visualReveal,
 .motionReady.revealed .contentCardReveal,
 .motionReady.revealed .listItemReveal,
-.motionReady.revealed .fitLabelReveal,
-.motionReady.revealed .fitCardReveal,
 .motionReady.revealed .ctaReveal {
   opacity: 1;
   filter: blur(0);
   transform: translate(0) rotateX(0);
+}
+
+.motionReady .fitBlock.fitRevealed .fitLabelReveal,
+.motionReady .fitBlock.fitRevealed .fitCardReveal {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0) scale(1);
+}
+
+.motionReady.revealed .audienceItem .itemMark {
+  opacity: 1;
+  transform: scale(1) rotate(0);
+}
+
+.motionReady.revealed .audienceItem .itemMark path {
+  stroke-dashoffset: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -241,6 +393,15 @@
   .fitCardReveal,
   .ctaReveal {
     transition: none;
+  }
+
+  .itemMark,
+  .itemMark path {
+    transition: none;
+  }
+
+  .audienceRoute {
+    clip-path: none;
   }
 }
 
@@ -260,14 +421,19 @@
 
   .audienceGrid {
     grid-template-columns: 1fr;
+    padding-inline: 0;
   }
 
-  .audienceColumn {
-    padding-right: 0;
+  .audienceRouteLine {
+    stroke-width: 56;
   }
 
   .parentColumn {
-    border-top: 0;
-    border-left: 0;
+    margin-top: 0;
+  }
+
+  .fitStatement {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 }

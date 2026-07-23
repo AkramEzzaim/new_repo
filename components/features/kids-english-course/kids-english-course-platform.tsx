@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, type ComponentType, type CSSProperties } from "react";
 import { LuEye, LuLink, LuMousePointerClick } from "react-icons/lu";
 import { PageRail } from "@/components/core/page-rail";
-import { MissionBadge, SpaceStarfield } from "@/components/features/kids-shared/kids-space-decor";
+import { SpaceStarfield } from "@/components/features/kids-shared/kids-space-decor";
 import { KEC_PLATFORM_GAINS } from "@/components/features/kids-english-course/_kids-english-course-data";
 import platformPlanet from "@/public/kids/illustrations/planet.png";
 import styles from "./kids-english-course-platform.module.css";
@@ -110,9 +110,7 @@ export function KidsEnglishCoursePlatform() {
         <PageRail className={styles.rail}>
           <div ref={introRef} className={styles.intro}>
             <div>
-              <div className={styles.badgeWrap}>
-                <MissionBadge>The platform</MissionBadge>
-              </div>
+              <p className={styles.sectionKicker}>05 / Course platform</p>
               <h2>
                 A course you can follow, <span>not guess at</span>
               </h2>
@@ -135,6 +133,7 @@ export function KidsEnglishCoursePlatform() {
                 return (
                   <li
                     ref={(element) => { cardRefs.current[index] = element; }}
+                    data-kids-tilt
                     className={styles.gainCard}
                     data-stack-y={stackY}
                     style={

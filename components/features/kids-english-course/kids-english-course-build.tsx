@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { PageRail } from "@/components/core/page-rail";
-import { MissionBadge } from "@/components/features/kids-shared/kids-space-decor";
 import { KEC_SKILLS } from "@/components/features/kids-english-course/_kids-english-course-data";
 import styles from "./kids-english-course-build.module.css";
 
@@ -174,7 +173,7 @@ export function KidsEnglishCourseBuild() {
           <div className={styles.intro}>
             <div>
               <div className={styles.badgeReveal}>
-                <MissionBadge className={styles.badge}>What they build</MissionBadge>
+                <p className={styles.sectionKicker}>03 / Skills children build</p>
               </div>
               <h2>
                 <SplitWords text="A stronger base across" baseDelay={70} />{" "}
@@ -211,6 +210,7 @@ export function KidsEnglishCourseBuild() {
                 >
                   <article
                     className={styles.skillCard}
+                    data-kids-tilt
                     tabIndex={0}
                     aria-label={`${item.label}: ${item.detail}`}
                   >

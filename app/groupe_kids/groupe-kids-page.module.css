@@ -22,6 +22,11 @@
   will-change: transform;
 }
 
+:global([data-groupe-kids-page] [data-kids-tilt]) {
+  transform-origin: center;
+  transform-style: preserve-3d;
+}
+
 @media (max-width: 720px) {
   .scrollCard {
     --card-offset: 110px;

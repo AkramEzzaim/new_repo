@@ -3,7 +3,7 @@
   isolation: isolate;
   overflow: hidden;
   min-height: 100svh;
-  border-radius: var(--radius-section);
+  border-radius: clamp(18px, 2.4vw, 32px);
   padding-block: clamp(72px, 9vw, 118px);
   color: #fff;
   background:

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { LuClipboardCheck, LuUsers, LuCreditCard, LuRocket } from "react-icons/lu";
 import { PageRail } from "@/components/core/page-rail";
-import { MissionBadge } from "@/components/features/kids-shared/kids-space-decor";
 import { KEC_STEPS } from "@/components/features/kids-english-course/_kids-english-course-data";
 import styles from "./kids-english-course-how.module.css";
 
@@ -53,9 +52,7 @@ export function KidsEnglishCourseHow() {
     >
       <PageRail className={styles.rail}>
         <header className={styles.header} data-timeline-reveal>
-          <div className={styles.badgeWrap}>
-            <MissionBadge className={styles.badge}>How it works</MissionBadge>
-          </div>
+          <p className={styles.sectionKicker}>04 / Enrollment</p>
           <h2>
             How enrollment <span>works</span>
           </h2>
@@ -75,7 +72,7 @@ export function KidsEnglishCourseHow() {
                     <span>{String(index + 1).padStart(2, "0")}</span>
                   </div>
 
-                  <article className={`${styles.stepCard} ${dark ? styles.darkCard : styles.lightCard}`}>
+                  <article data-kids-tilt className={`${styles.stepCard} ${dark ? styles.darkCard : styles.lightCard}`}>
                     <span className={styles.ghostNumber} aria-hidden>
                       {String(index + 1).padStart(2, "0")}
                     </span>

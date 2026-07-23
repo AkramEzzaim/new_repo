@@ -9,7 +9,7 @@
   height: 100svh;
   min-height: 680px;
   overflow: hidden;
-  border-radius: var(--radius-section);
+  border-radius: clamp(18px, 2.4vw, 32px);
   color: #fff;
   background:
     radial-gradient(circle at 78% 40%, rgb(59 130 246 / 28%), transparent 31%),
@@ -55,8 +55,14 @@
   transform: translateY(0);
 }
 
-.badgeWrap {
-  margin-bottom: 20px;
+.sectionKicker {
+  margin: 0 0 20px;
+  font-family: var(--font-inter);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #93c5fd;
 }
 
 .intro h2 {
@@ -139,7 +145,7 @@
   overflow: hidden;
   border: 1px solid rgb(10 22 76 / 12%);
   border-top: 6px solid var(--card-accent);
-  border-radius: 22px;
+  border-radius: 14px;
   opacity: 0;
   color: #0a164c;
   background:
@@ -147,7 +153,7 @@
     linear-gradient(rgb(37 99 235 / 5%) 1px, transparent 1px),
     #f8fbff;
   background-size: 28px 28px;
-  box-shadow: 0 34px 74px -30px rgb(0 8 40 / 62%);
+  box-shadow: 0 30px 62px -34px rgb(0 8 40 / 54%);
   transform: translate3d(85vw, var(--stack-y), 0);
   transform-origin: center;
   will-change: transform, opacity;

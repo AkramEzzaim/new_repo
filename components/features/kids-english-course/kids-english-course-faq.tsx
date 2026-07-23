@@ -100,6 +100,7 @@ export function KidsEnglishCourseFaq() {
       </div>
       <PageRail className="relative z-[1] max-w-[860px]">
         <div className={`${styles.headerReveal} max-w-[640px]`}>
+          <p className={styles.sectionKicker}>06 / Practical questions</p>
           <h2 className="font-[family-name:var(--font-gotham)] text-[clamp(28px,4vw,46px)] font-medium leading-[1.08] tracking-[-0.035em] text-navy">
             A few answers <span className="text-[#3478df]">before you enroll</span>
           </h2>
@@ -112,31 +113,34 @@ export function KidsEnglishCourseFaq() {
           </p>
         </div>
 
-        <ul className="mt-[clamp(36px,4vw,52px)] m-0 flex list-none flex-col gap-3 p-0">
+        <ul className={styles.faqList}>
           {KEC_FAQ.map((item, i) => {
             const isOpen = open === i;
             return (
               <li
                 key={item.q}
-                className={`${styles.itemReveal} overflow-hidden rounded-[18px] border border-[rgba(10,15,76,0.08)] bg-white/80`}
+                data-kids-tilt
+                data-kids-glow="off"
+                className={`${styles.itemReveal} ${styles.faqItem}`}
                 style={{ "--reveal-delay": `${220 + i * 75}ms` } as RevealStyle}
               >
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                  className={styles.questionButton}
                 >
-                  <span className="font-[family-name:var(--font-gotham)] text-[clamp(15px,1.6vw,18px)] font-bold text-navy">
+                  <span className={styles.questionNumber}>{String(i + 1).padStart(2, "0")}</span>
+                  <span className={styles.questionText}>
                     {item.q}
                   </span>
-                  <span className={`grid size-7 shrink-0 place-items-center rounded-full bg-[rgba(37,99,235,0.08)] text-primary transition-transform duration-300 ${isOpen ? "rotate-45" : "rotate-0"}`}>
+                  <span className={`${styles.plusIcon} ${isOpen ? styles.plusOpen : ""}`}>
                     <LuPlus className="size-[15px]" strokeWidth={2.5} aria-hidden />
                   </span>
                 </button>
-                <div className={`grid transition-all duration-300 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                  <div className="overflow-hidden">
-                    <p className="px-6 pb-5 font-[family-name:var(--font-inter)] text-[15px] leading-[1.6] text-[var(--color-text-muted)]">
+                <div className={`${styles.answerGrid} ${isOpen ? styles.answerOpen : ""}`}>
+                  <div className={styles.answerInner}>
+                    <p className={styles.answerText}>
                       {item.a}
                     </p>
                   </div>

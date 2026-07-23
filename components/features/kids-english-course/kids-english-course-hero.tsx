@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, type PointerEvent } from "react";
+import { useEffect, useRef, type PointerEvent } from "react";
 import { LuArrowRight } from "react-icons/lu";
 import { Button } from "@/components/core/button";
 import { SiteHeader } from "@/components/layout/site-header";
 import { VerifiedIcon } from "@/components/features/kids-hub/kids-icons";
+import heroKidImage from "@/components/features/kids-hub/img/KID-HERO.png";
 import backgroundImage from "@/public/cities-kids/hero-space.png";
 import { LEVEL_TEST_HREF } from "@/lib/level-test-href";
 import { KEC_SPEC_CHIPS } from "@/components/features/kids-english-course/_kids-english-course-data";
@@ -21,7 +22,30 @@ const HERO_DETAIL_TEXT = [
 
 export function KidsEnglishCourseHero() {
   const factsRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const pointerFrameRef = useRef<number | null>(null);
+  const pointerTransformRef = useRef({ x: 0, y: 0, rotate: 0 });
+
+  useEffect(() => {
+    return () => {
+      if (pointerFrameRef.current !== null) {
+        window.cancelAnimationFrame(pointerFrameRef.current);
+      }
+    };
+  }, []);
+
+  function renderPointerTransform() {
+    pointerFrameRef.current = null;
+    const facts = factsRef.current;
+    if (!facts) return;
+
+    const { x, y, rotate } = pointerTransformRef.current;
+    facts.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rotate}deg)`;
+  }
+
+  function requestPointerTransform() {
+    if (pointerFrameRef.current !== null) return;
+    pointerFrameRef.current = window.requestAnimationFrame(renderPointerTransform);
+  }
 
   function handlePointerMove(event: PointerEvent<HTMLElement>) {
     if (event.pointerType === "touch") return;
@@ -30,25 +54,17 @@ export function KidsEnglishCourseHero() {
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
 
-    factsRef.current?.style.setProperty("--facts-x", `${x * 18}px`);
-    factsRef.current?.style.setProperty("--facts-y", `${y * 12}px`);
-    factsRef.current?.style.setProperty("--facts-rotate", `${x * 1.1}deg`);
+    pointerTransformRef.current = {
+      x: x * 18,
+      y: y * 12,
+      rotate: x * 1.1,
+    };
+    requestPointerTransform();
   }
 
   function handlePointerLeave() {
-    factsRef.current?.style.setProperty("--facts-x", "0px");
-    factsRef.current?.style.setProperty("--facts-y", "0px");
-    factsRef.current?.style.setProperty("--facts-rotate", "0deg");
-  }
-
-  function playAnimation() {
-    const video = videoRef.current;
-    if (!video) return;
-    void video.play();
-  }
-
-  function pauseAnimation() {
-    videoRef.current?.pause();
+    pointerTransformRef.current = { x: 0, y: 0, rotate: 0 };
+    requestPointerTransform();
   }
 
   return (
@@ -132,24 +148,17 @@ export function KidsEnglishCourseHero() {
             tabIndex={0}
             role="img"
             aria-label="A child flying a rocket. Hover or focus to reveal the course details."
-            onPointerEnter={playAnimation}
-            onPointerLeave={pauseAnimation}
-            onFocus={playAnimation}
-            onBlur={pauseAnimation}
           >
             <div className={styles.jetMotion}>
               <div className={styles.jetGlow} aria-hidden="true" />
-              <video
-                ref={videoRef}
-                className={styles.jetVideo}
-                loop
-                muted
-                playsInline
-                preload="metadata"
+              <Image
+                className={styles.jetImage}
+                src={heroKidImage}
+                alt=""
+                priority
+                sizes="(max-width: 720px) 145vw, (max-width: 1100px) 100vw, 58vw"
                 aria-hidden="true"
-              >
-                <source src="/kids/kid-jet.webm" type="video/webm" />
-              </video>
+              />
             </div>
           </div>
 

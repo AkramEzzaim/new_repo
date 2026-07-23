@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { HedCursorEntry } from "@/components/core/hed-cursor-entry";
 import { PageRail } from "@/components/core/page-rail";
 import { KidsHowItWorksBackdrop } from "@/components/features/kids-shared/kids-how-it-works-backdrop";
@@ -77,7 +77,7 @@ function StepIllustration({ type }: { type: (typeof STEPS)[number]["illustration
         <img
           src="/kids/illustrations/children.svg"
           alt=""
-          className="relative z-[2] h-auto max-h-[min(58vh,520px)] w-[min(68vw,480px)] object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.35)]"
+          className="relative z-[2] h-auto max-h-[min(58vh,520px)] w-[min(68vw,480px)] object-contain object-bottom drop-shadow-[0_24px_48px_rgba(7,26,66,0.24)]"
         />
       );
     case "astronaut":
@@ -88,7 +88,7 @@ function StepIllustration({ type }: { type: (typeof STEPS)[number]["illustration
           width={600}
           height={800}
           sizes="(max-width: 899px) 52vw, 380px"
-          className="relative z-[2] h-auto max-h-[min(64vh,560px)] w-[min(52vw,380px)] object-contain object-bottom drop-shadow-[0_28px_56px_rgba(0,0,0,0.38)]"
+          className="relative z-[2] h-auto max-h-[min(64vh,560px)] w-[min(52vw,380px)] object-contain object-bottom drop-shadow-[0_28px_56px_rgba(7,26,66,0.25)]"
           style={{ height: "auto" }}
         />
       );
@@ -100,7 +100,7 @@ function StepIllustration({ type }: { type: (typeof STEPS)[number]["illustration
           width={800}
           height={1000}
           sizes="(max-width: 899px) 68vw, 480px"
-          className="relative z-[2] h-auto max-h-[min(62vh,540px)] w-[min(68vw,480px)] object-contain object-bottom drop-shadow-[0_28px_56px_rgba(0,0,0,0.4)]"
+          className="relative z-[2] h-auto max-h-[min(62vh,540px)] w-[min(68vw,480px)] object-contain object-bottom drop-shadow-[0_28px_56px_rgba(7,26,66,0.26)]"
           style={{ height: "auto" }}
         />
       );
@@ -113,7 +113,7 @@ function StepIllustration({ type }: { type: (typeof STEPS)[number]["illustration
           height={1000}
           priority={false}
           sizes="(max-width: 899px) 68vw, 480px"
-          className="relative z-[2] h-auto max-h-[min(62vh,540px)] w-[min(68vw,480px)] object-contain object-bottom drop-shadow-[0_28px_56px_rgba(0,0,0,0.4)]"
+          className="relative z-[2] h-auto max-h-[min(62vh,540px)] w-[min(68vw,480px)] object-contain object-bottom drop-shadow-[0_28px_56px_rgba(7,26,66,0.26)]"
         />
       );
   }
@@ -139,31 +139,49 @@ function StepCard({
       }`}
     >
       <div
-        className={`relative grid h-full w-full overflow-hidden rounded-[clamp(28px,3vw,40px)] border-[3px] border-white/25 ${step.cardBg} min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)_minmax(240px,22%)] min-[900px]:items-stretch`}
+        className={`relative isolate grid h-full w-full overflow-hidden rounded-[clamp(28px,3vw,40px)] border border-white/55 shadow-[0_34px_90px_-34px_rgba(7,26,66,0.52),inset_0_1px_0_rgba(255,255,255,0.45)] ${step.cardBg} min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)_minmax(260px,24%)] min-[900px]:items-stretch`}
       >
+        <div
+          className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(105deg,rgba(7,26,66,0.24)_0%,rgba(7,26,66,0.04)_48%,rgba(7,26,66,0.18)_100%)]"
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute inset-0 z-[1] opacity-[0.14] [background-image:linear-gradient(rgba(255,255,255,0.45)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.45)_1px,transparent_1px)] [background-size:72px_72px]"
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute inset-[10px] z-[2] rounded-[clamp(21px,2.4vw,32px)] border border-white/15"
+          aria-hidden
+        />
+
         <WaveSquiggle className="kihiw-squiggle absolute left-[4%] top-[8%] w-32 text-white/90 max-[899px]:hidden" />
         <WaveSquiggle className="kihiw-squiggle absolute bottom-[12%] right-[38%] w-40 rotate-12 text-[#dbeafe] max-[899px]:hidden" />
         <PlayfulStar className="kihiw-squiggle pointer-events-none absolute right-[28%] top-[6%] size-5 text-[#fde047]/80 max-[899px]:hidden" />
 
         <div className="kihiw-headline relative z-[3] flex min-w-0 flex-col justify-center px-[clamp(28px,5vw,64px)] py-[clamp(32px,5vh,48px)]">
-          <p className="kihiw-eyebrow m-0 font-[family-name:var(--font-inter)] text-[12px] font-semibold uppercase tracking-[0.2em] text-white/55">
+          <p className="kihiw-eyebrow m-0 inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-[#071a42]/20 px-3.5 py-2 font-[family-name:var(--font-inter)] text-[10px] font-bold uppercase tracking-[0.18em] text-white/85 shadow-[0_12px_28px_-16px_rgba(7,26,66,0.65)] backdrop-blur-md">
+            <span className="size-1.5 rounded-full bg-[#fde047] shadow-[0_0_10px_rgba(253,224,71,0.85)]" aria-hidden />
             Step {index + 1} of {STEP_COUNT}
           </p>
-          <h3 className="kihiw-title mt-4 m-0 font-[family-name:var(--font-gotham)] text-[clamp(28px,3.8vw,52px)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
+          <h3 className="kihiw-title mt-5 m-0 max-w-[12ch] font-[family-name:var(--font-gotham)] text-[clamp(30px,3.8vw,54px)] font-bold leading-[1.04] tracking-[-0.04em] text-white [text-shadow:0_4px_28px_rgba(7,26,66,0.24)]">
             {step.lead}{" "}
             <HandDrawnOval>
               <span className="text-white">{step.highlight}</span>
             </HandDrawnOval>
           </h3>
-          <p className="kihiw-sub mt-5 m-0 max-w-[34ch] font-[family-name:var(--font-inter)] text-[clamp(15px,1.5vw,18px)] leading-[1.62] text-white/70">
+          <p className="kihiw-sub mt-6 m-0 max-w-[34ch] border-l-2 border-[#fde047]/80 pl-4 font-[family-name:var(--font-inter)] text-[clamp(14px,1.4vw,17px)] leading-[1.6] text-white/82">
             {step.tail}
           </p>
         </div>
 
         <div
-          className="relative flex min-h-[280px] min-w-0 items-end justify-center overflow-visible px-[clamp(12px,2vw,24px)] pb-[clamp(16px,3vh,32px)] min-[900px]:min-h-0"
+          className="relative z-[2] flex min-h-[280px] min-w-0 items-end justify-center overflow-visible px-[clamp(12px,2vw,24px)] pb-[clamp(16px,3vh,32px)] min-[900px]:min-h-0"
           aria-hidden
         >
+          <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(68vw,390px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/30">
+            <span className="absolute -right-2 top-[42%] size-4 rounded-full border-[3px] border-white/70 bg-[#fde047] shadow-[0_0_22px_rgba(253,224,71,0.72)]" />
+          </div>
+          <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(46vw,270px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/20" />
           {!step.hideBlob ? (
             <div
               className={`kihiw-accent-blob pointer-events-none absolute aspect-square w-[min(72vw,420px)] rounded-full ${step.blobClass} ${step.blobPos}`}
@@ -175,25 +193,49 @@ function StepCard({
         </div>
 
         <div className="relative z-[4] flex min-w-0 items-center px-[clamp(20px,3vw,40px)] py-[clamp(24px,4vh,40px)] min-[900px]:px-[clamp(16px,2vw,28px)] min-[900px]:py-8">
-          <div className="kihiw-glass-panel w-full rounded-[clamp(24px,2.5vw,32px)] border border-white/35 bg-white/20 p-[clamp(24px,3vw,36px)] shadow-[0_24px_64px_-16px_rgba(37,99,235,0.35)] backdrop-blur-xl">
-            <div className="flex items-start justify-between gap-3">
-              <span className="kihiw-glass-num font-[family-name:var(--font-gotham)] text-[clamp(40px,5vw,56px)] font-bold leading-none tracking-[-0.04em] text-white">
-                {stepNum}
+          <div className="kihiw-glass-panel relative isolate w-full overflow-hidden rounded-[clamp(24px,2.5vw,32px)] border border-white/80 bg-[linear-gradient(155deg,rgba(255,255,255,0.98)_0%,rgba(235,244,255,0.96)_100%)] p-[clamp(22px,2.6vw,32px)] shadow-[0_30px_80px_-30px_rgba(7,26,66,0.55),inset_0_1px_0_rgba(255,255,255,1)]">
+            <div className="pointer-events-none absolute -right-14 -top-14 size-36 rounded-full bg-[#8fc4ff]/30 blur-2xl" aria-hidden />
+            <div className="pointer-events-none absolute bottom-0 left-0 h-1 w-full bg-[linear-gradient(90deg,#2563eb_0%,#60a5fa_62%,#fde047_100%)]" aria-hidden />
+
+            <div className="relative z-[1] flex items-start justify-between gap-3">
+              <div>
+                <span className="block font-[family-name:var(--font-inter)] text-[9px] font-extrabold uppercase tracking-[0.18em] text-[#2f73e8]">
+                  Private path
+                </span>
+                <span className="kihiw-glass-num mt-2 block font-[family-name:var(--font-gotham)] text-[clamp(42px,5vw,58px)] font-bold leading-none tracking-[-0.055em] text-[#071a42]">
+                  {stepNum}
+                </span>
+              </div>
+              <span className="grid size-11 shrink-0 place-items-center rounded-2xl border border-[#f0ca36]/35 bg-[#fde047]/25 text-[#d6a900] shadow-[0_10px_24px_-14px_rgba(214,169,0,0.7)]">
+                <SparkleDoodle className="size-6" />
               </span>
-              <SparkleDoodle className="size-8 shrink-0 text-[#fde047]/90" />
             </div>
-            <p className="kihiw-glass-line mt-5 m-0 font-[family-name:var(--font-inter)] text-[clamp(14px,1.35vw,16px)] leading-[1.62] text-white/85">
+
+            <div className="relative z-[1] my-5 h-px bg-[linear-gradient(90deg,rgba(37,99,235,0.26),rgba(37,99,235,0.04))]" aria-hidden />
+
+            <p className="kihiw-glass-line relative z-[1] m-0 font-[family-name:var(--font-inter)] text-[clamp(13px,1.2vw,15px)] font-medium leading-[1.62] text-[#3f557e]">
               {step.line}
             </p>
-            <div className="kihiw-glass-dots mt-6 flex items-center gap-2">
+
+            <div className="kihiw-glass-dots relative z-[1] mt-7">
+              <div className="mb-2.5 flex items-center justify-between font-[family-name:var(--font-inter)] text-[8px] font-extrabold uppercase tracking-[0.16em] text-[#7184a8]">
+                <span>Route progress</span>
+                <span>{stepNum} / {String(STEP_COUNT).padStart(2, "0")}</span>
+              </div>
+              <div className="flex items-center gap-2">
               {STEPS.map((_, i) => (
                 <span
                   key={i}
-                  className={`h-2.5 rounded-full transition-all duration-300 ${
-                    i === index ? "w-7 bg-[#fde047]" : "w-2.5 bg-white/35"
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    i === index
+                      ? "flex-[1.55] bg-[#2563eb] shadow-[0_4px_14px_rgba(37,99,235,0.35)]"
+                      : i < index
+                        ? "flex-1 bg-[#8fc4ff]"
+                        : "flex-1 bg-[#ccdbef]"
                   }`}
                 />
               ))}
+              </div>
             </div>
           </div>
         </div>
@@ -202,23 +244,25 @@ function StepCard({
   );
 }
 
-export function KidsIndividualHow() {
+export function KidsIndividualHow({
+  appearance = "dark",
+}: {
+  appearance?: "dark" | "light";
+}) {
   const revealRef = useScrollReveal<HTMLElement>();
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const stackRef = useRef<HTMLDivElement>(null);
   const rocketTrailRef = useRef<SVGPathElement>(null);
   const rocketShipRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const isLight = appearance === "light";
 
   useMotionMedia(
     pinRef,
     {
       static: () => {
         const stack = stackRef.current;
-        if (!stack || !mounted) return;
+        if (!stack) return;
         gsap.set(
           stack.querySelectorAll(
             ".kihiw-card, .kihiw-headline > *, .kihiw-glass-panel, .kihiw-accent-blob, .kihiw-decor-hero, .kihiw-squiggle",
@@ -230,7 +274,7 @@ export function KidsIndividualHow() {
       desktop: () => {
         const pin = pinRef.current;
         const stack = stackRef.current;
-        if (!pin || !stack || !mounted) return;
+        if (!pin || !stack) return;
         const cards = gsap.utils.toArray<HTMLElement>(".kihiw-card", stack);
         if (cards.length < 2) return;
 
@@ -466,7 +510,7 @@ export function KidsIndividualHow() {
         return pinCleanup;
       },
     },
-    [mounted],
+    [],
   );
 
   return (
@@ -476,29 +520,59 @@ export function KidsIndividualHow() {
         sectionRef.current = node;
       }}
       id="how-it-works"
-      className="relative overflow-x-clip rounded-[var(--radius-section)] bg-[linear-gradient(180deg,#1e40af_0%,#2563eb_38%,#60a5fa_72%,#bfdbfe_100%)] pb-[clamp(48px,8vw,80px)] pt-[clamp(72px,10vw,120px)] text-white"
+      className={`relative overflow-x-clip rounded-[var(--radius-section)] pb-[clamp(48px,8vw,80px)] pt-[clamp(72px,10vw,120px)] ${
+        isLight
+          ? "bg-[linear-gradient(180deg,#f0f7ff_0%,#e8f1ff_48%,#eef1f8_100%)] text-navy"
+          : "bg-[linear-gradient(180deg,#1e40af_0%,#2563eb_38%,#60a5fa_72%,#bfdbfe_100%)] text-white"
+      }`}
     >
       <KidsHowItWorksBackdrop sectionRef={sectionRef} />
-      <SpaceStarfield density={1.45} sparkles shine />
+      <SpaceStarfield
+        density={1.45}
+        sparkles
+        palette={isLight ? "blue" : "default"}
+        shine
+        className={isLight ? "opacity-45" : ""}
+      />
 
-      <KidCloud className="pointer-events-none absolute left-[2%] top-[8%] w-[min(22vw,130px)] text-white/70" />
-      <KidComet className="pointer-events-none absolute right-[4%] top-[14%] w-[min(16vw,96px)] text-[#6366f1]/50" />
+      <KidCloud
+        className={`pointer-events-none absolute left-[2%] top-[8%] w-[min(22vw,130px)] ${
+          isLight ? "text-white/90" : "text-white/70"
+        }`}
+      />
+      <KidComet
+        className={`pointer-events-none absolute right-[4%] top-[14%] w-[min(16vw,96px)] ${
+          isLight ? "text-[#2563eb]/35" : "text-[#6366f1]/50"
+        }`}
+      />
 
       <div
-        className="pointer-events-none absolute inset-0 opacity-50 [background-image:radial-gradient(circle_at_15%_20%,rgba(255,255,255,0.12)_0%,transparent_40%),radial-gradient(circle_at_85%_60%,rgba(147,197,253,0.35)_0%,transparent_45%)]"
+        className={`pointer-events-none absolute inset-0 opacity-50 ${
+          isLight
+            ? "[background-image:radial-gradient(circle_at_15%_20%,rgba(255,255,255,0.8)_0%,transparent_40%),radial-gradient(circle_at_85%_60%,rgba(147,197,253,0.28)_0%,transparent_45%)]"
+            : "[background-image:radial-gradient(circle_at_15%_20%,rgba(255,255,255,0.12)_0%,transparent_40%),radial-gradient(circle_at_85%_60%,rgba(147,197,253,0.35)_0%,transparent_45%)]"
+        }`}
         aria-hidden
       />
 
       <PageRail className="relative z-[1]">
         <div data-reveal className="mb-5">
-          <MissionBadge>How it works</MissionBadge>
+          <MissionBadge
+            className={
+              isLight
+                ? "!border-[#2563eb]/25 !bg-white/85 !text-[#1e3a8a] [&_.size-2]:!bg-[#2563eb]"
+                : ""
+            }
+          >
+            How it works
+          </MissionBadge>
         </div>
 
         <div data-reveal className="max-w-[640px]">
           <HedCursorEntry
             lead="How enrollment"
             accent="works"
-            tone="dark"
+            tone={isLight ? "light" : "dark"}
             size="clamp(30px, 4.5vw, 52px)"
           />
         </div>
@@ -512,52 +586,50 @@ export function KidsIndividualHow() {
         </div>
       </PageRail>
 
-      {mounted && (
-        <div
-          ref={pinRef}
-          className="kihiw-pin relative z-[1] mt-[clamp(40px,6vw,64px)] hidden min-h-[100svh] w-full items-center justify-center py-6 min-[900px]:flex"
+      <div
+        ref={pinRef}
+        className="kihiw-pin relative z-[1] mt-[clamp(40px,6vw,64px)] hidden min-h-[100svh] w-full items-center justify-center py-6 min-[900px]:flex"
+      >
+        <svg
+          className="pointer-events-none absolute left-[clamp(12px,2vw,28px)] top-1/2 z-[5] hidden h-[min(72vh,640px)] w-[clamp(80px,10vw,120px)] -translate-y-1/2 min-[1100px]:block"
+          viewBox="0 0 120 640"
+          fill="none"
+          aria-hidden
         >
-          <svg
-            className="pointer-events-none absolute left-[clamp(12px,2vw,28px)] top-1/2 z-[5] hidden h-[min(72vh,640px)] w-[clamp(80px,10vw,120px)] -translate-y-1/2 min-[1100px]:block"
-            viewBox="0 0 120 640"
-            fill="none"
-            aria-hidden
-          >
-            <path
-              ref={rocketTrailRef}
-              d="M60 20 C 20 120, 100 220, 60 320 S 20 520, 60 620"
-              stroke="rgba(253,224,71,0.55)"
-              strokeWidth="3"
-              strokeDasharray="8 10"
-              strokeLinecap="round"
-            />
-          </svg>
+          <path
+            ref={rocketTrailRef}
+            d="M60 20 C 20 120, 100 220, 60 320 S 20 520, 60 620"
+            stroke="rgba(253,224,71,0.55)"
+            strokeWidth="3"
+            strokeDasharray="8 10"
+            strokeLinecap="round"
+          />
+        </svg>
 
-          <div
-            ref={rocketShipRef}
-            className="pointer-events-none absolute left-[clamp(28px,3vw,48px)] top-[18%] z-[6] hidden w-[clamp(56px,7vw,80px)] min-[1100px]:block"
-            aria-hidden
-          >
-            <Image
-              src="/rocket_no-bg.png"
-              alt=""
-              width={80}
-              height={100}
-              className="h-auto w-full -rotate-[55deg] drop-shadow-[0_8px_20px_rgba(37,99,235,0.45)]"
-              style={{ height: "auto" }}
-            />
-          </div>
-
-          <div
-            ref={stackRef}
-            className={`relative mx-auto ${CARD_STACK_HEIGHT_CLASS} w-full max-w-[100vw] px-[clamp(20px,3vw,48px)] min-[1100px]:pl-[clamp(100px,12vw,140px)]`}
-          >
-            {STEPS.map((step, i) => (
-              <StepCard key={step.line} step={step} index={i} stacked />
-            ))}
-          </div>
+        <div
+          ref={rocketShipRef}
+          className="pointer-events-none absolute left-[clamp(28px,3vw,48px)] top-[18%] z-[6] hidden w-[clamp(56px,7vw,80px)] min-[1100px]:block"
+          aria-hidden
+        >
+          <Image
+            src="/rocket_no-bg.png"
+            alt=""
+            width={80}
+            height={100}
+            className="h-auto w-full -rotate-[55deg] drop-shadow-[0_8px_20px_rgba(37,99,235,0.45)]"
+            style={{ height: "auto" }}
+          />
         </div>
-      )}
+
+        <div
+          ref={stackRef}
+          className={`relative mx-auto ${CARD_STACK_HEIGHT_CLASS} w-full max-w-[100vw] px-[clamp(20px,3vw,48px)] min-[1100px]:pl-[clamp(100px,12vw,140px)]`}
+        >
+          {STEPS.map((step, i) => (
+            <StepCard key={step.line} step={step} index={i} stacked />
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

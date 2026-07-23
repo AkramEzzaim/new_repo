@@ -151,7 +151,7 @@ export function KidsEnglishCourseStructure() {
                 }
                 key={card.label}
               >
-                <div className={styles.cardUpright}>
+                <div className={styles.cardUpright} data-kids-tilt>
                   <CourseCard {...card} index={index} />
                 </div>
               </div>

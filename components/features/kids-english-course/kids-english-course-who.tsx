@@ -8,6 +8,7 @@ import courseAudienceKids from "@/public/kids/course-audience-kids.png";
 import { PageRail } from "@/components/core/page-rail";
 import { Button } from "@/components/core/button";
 import { LEVEL_TEST_HREF } from "@/lib/level-test-href";
+import { gsap, registerGsap, useGSAP } from "@/lib/motion";
 import { MissionBadge } from "@/components/features/kids-shared/kids-space-decor";
 import styles from "./kids-english-course-who.module.css";
 
@@ -69,8 +70,90 @@ const PARENT_FIT_POINTS = [
 
 export function KidsEnglishCourseWho() {
   const sectionRef = useRef<HTMLElement>(null);
+  const audienceGridRef = useRef<HTMLDivElement>(null);
+  const childCardRef = useRef<HTMLElement>(null);
+  const parentCardRef = useRef<HTMLElement>(null);
+  const routeLineRef = useRef<SVGPathElement>(null);
+  const fitBlockRef = useRef<HTMLDivElement>(null);
   const [motionReady, setMotionReady] = useState(false);
   const [revealed, setRevealed] = useState(false);
+  const [fitRevealed, setFitRevealed] = useState(false);
+
+  useGSAP(
+    () => {
+      registerGsap();
+
+      const grid = audienceGridRef.current;
+      const childCard = childCardRef.current;
+      const parentCard = parentCardRef.current;
+      const routeLine = routeLineRef.current;
+      const fitBlock = fitBlockRef.current;
+
+      if (!grid || !childCard || !parentCard || !routeLine || !fitBlock) return;
+
+      const media = gsap.matchMedia();
+
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        const routeLength = routeLine.getTotalLength();
+
+        const cards = gsap.timeline({
+          scrollTrigger: {
+            trigger: grid,
+            start: "top 90%",
+            end: "top 34%",
+            scrub: 0.7,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        cards.fromTo(
+          childCard,
+          { x: 220, y: 16, rotation: 2 },
+          { x: 0, y: 0, rotation: 0, ease: "none" },
+          0,
+        );
+        cards.fromTo(
+          parentCard,
+          { x: -220, y: 16, rotation: -2 },
+          { x: 0, y: 0, rotation: 0, ease: "none" },
+          0,
+        );
+
+        gsap.set(routeLine, {
+          strokeDasharray: routeLength,
+          strokeDashoffset: routeLength,
+        });
+
+        const route = gsap.to(routeLine, {
+          strokeDashoffset: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: grid,
+            start: "top 76%",
+            endTrigger: fitBlock,
+            end: "top 84%",
+            scrub: 0.9,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        return () => {
+          cards.scrollTrigger?.kill();
+          cards.kill();
+          route.scrollTrigger?.kill();
+          route.kill();
+        };
+      });
+
+      media.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set([childCard, parentCard], { clearProps: "transform" });
+        gsap.set(routeLine, { strokeDasharray: "none", strokeDashoffset: 0 });
+      });
+
+      return () => media.revert();
+    },
+    { scope: sectionRef },
+  );
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -79,6 +162,7 @@ export function KidsEnglishCourseWho() {
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setRevealed(true);
+      setFitRevealed(true);
       return;
     }
 
@@ -94,7 +178,22 @@ export function KidsEnglishCourseWho() {
     );
 
     observer.observe(section);
-    return () => observer.disconnect();
+
+    const fitObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setFitRevealed(true);
+        fitObserver.disconnect();
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
+    );
+
+    if (fitBlockRef.current) fitObserver.observe(fitBlockRef.current);
+
+    return () => {
+      observer.disconnect();
+      fitObserver.disconnect();
+    };
   }, []);
 
   return (
@@ -147,11 +246,34 @@ export function KidsEnglishCourseWho() {
           </div>
         </div>
 
-        <div className={styles.audienceGrid}>
+        <div ref={audienceGridRef} className={styles.audienceGrid}>
+          <svg
+            className={styles.audienceRoute}
+            viewBox="0 0 1440 620"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="who-card-route" x1="0" y1="0" x2="1440" y2="620" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#2854ff" />
+                <stop offset="0.56" stopColor="#4b5dff" />
+                <stop offset="1" stopColor="#4e70ff" />
+              </linearGradient>
+            </defs>
+            <path
+              ref={routeLineRef}
+              className={styles.audienceRouteLine}
+              d="M-140 340 C135 42 344 574 655 292 C888 80 1110 516 1800 220"
+            />
+          </svg>
+
           <article
-            className={`${styles.contentCardReveal} ${styles.audienceColumn} ${styles.childColumn}`}
+            ref={childCardRef}
+            data-kids-tilt
+            className={`${styles.audienceColumn} ${styles.childColumn}`}
             style={{ "--reveal-delay": "530ms" } as RevealStyle}
           >
+            <p className={styles.cardKicker}>For your child</p>
             <h3>
               <SplitWords text="This course is right for children who:" baseDelay={610} step={28} />
             </h3>
@@ -162,7 +284,11 @@ export function KidsEnglishCourseWho() {
                   className={`${styles.listItemReveal} ${styles.audienceItem}`}
                   style={{ "--reveal-delay": `${790 + index * 68}ms` } as RevealStyle}
                 >
-                  <span className={styles.itemNumber}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={styles.itemMark} aria-hidden>
+                    <svg viewBox="0 0 24 24">
+                      <path pathLength="1" d="M5.5 12.6 9.4 16.2 18.8 7.4" />
+                    </svg>
+                  </span>
                   <span>{point}</span>
                 </li>
               ))}
@@ -170,9 +296,12 @@ export function KidsEnglishCourseWho() {
           </article>
 
           <article
-            className={`${styles.contentCardReveal} ${styles.audienceColumn} ${styles.parentColumn}`}
+            ref={parentCardRef}
+            data-kids-tilt
+            className={`${styles.audienceColumn} ${styles.parentColumn}`}
             style={{ "--reveal-delay": "610ms" } as RevealStyle}
           >
+            <p className={styles.cardKicker}>For you as a parent</p>
             <h3>
               <SplitWords text="It is especially right for parents who want:" baseDelay={690} step={28} />
             </h3>
@@ -183,7 +312,11 @@ export function KidsEnglishCourseWho() {
                   className={`${styles.listItemReveal} ${styles.audienceItem}`}
                   style={{ "--reveal-delay": `${870 + index * 68}ms` } as RevealStyle}
                 >
-                  <span className={styles.itemNumber}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={styles.itemMark} aria-hidden>
+                    <svg viewBox="0 0 24 24">
+                      <path pathLength="1" d="M5.5 12.6 9.4 16.2 18.8 7.4" />
+                    </svg>
+                  </span>
                   <span>{point}</span>
                 </li>
               ))}
@@ -191,24 +324,30 @@ export function KidsEnglishCourseWho() {
           </article>
         </div>
 
-        <div className={styles.fitBlock}>
+        <div
+          ref={fitBlockRef}
+          className={`${styles.fitBlock} ${fitRevealed ? styles.fitRevealed : ""}`}
+        >
           <div
             className={styles.fitLabelReveal}
-            style={{ "--reveal-delay": "1030ms" } as RevealStyle}
+            style={{ "--reveal-delay": "0ms" } as RevealStyle}
           >
             <p className={styles.fitLabel}>Choosing the right format</p>
           </div>
 
           <p
+            data-kids-tilt
             className={`${styles.fitCardReveal} ${styles.fitStatement}`}
-            style={{ "--reveal-delay": "1100ms" } as RevealStyle}
+            style={{ "--reveal-delay": "110ms" } as RevealStyle}
           >
-            This group course is the best fit if you want the main, structured Bridgeway path for your child. If you need one-to-one flexibility or a highly specific personal focus right now,{" "}
-            <Link href="/kids/individual" className={styles.fitLink}>
-              Individual Kids is the better fit
-              <LuArrowUpRight aria-hidden />
-            </Link>
-            .
+            <span className={styles.fitLead}>Choose the group course</span>
+            <span className={styles.fitCopy}>
+              It is the best fit if you want the main, structured Bridgeway path for your child. Need one-to-one flexibility or a highly specific personal focus?{" "}
+              <Link href="/kids/individual" className={styles.fitLink}>
+                Explore Individual Kids
+                <LuArrowUpRight aria-hidden />
+              </Link>
+            </span>
           </p>
         </div>
 
