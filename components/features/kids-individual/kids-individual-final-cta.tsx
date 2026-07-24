@@ -1,12 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/core/button";
 import { LEVEL_TEST_HREF } from "@/lib/level-test-href";
 import { HedCursorEntry } from "@/components/core/hed-cursor-entry";
 import { PageRail } from "@/components/core/page-rail";
 import ScrollReveal from "@/components/core/scroll-reveal";
+import kidHeroImage from "@/components/features/kids-hub/img/KID-HERO.png";
 import {
   KidsStarShineStyles,
   MissionBadge,
@@ -14,15 +16,39 @@ import {
   SparkleDoodle,
 } from "@/components/features/kids-shared/kids-space-decor";
 import { useScrollReveal } from "@/lib/motion";
+import styles from "./kids-individual-final-cta.module.css";
 
 export function KidsIndividualFinalCta({
   appearance = "dark",
+  visual = "orbit",
 }: {
   appearance?: "dark" | "light";
+  visual?: "orbit" | "rocket-kid";
 }) {
   const root = useScrollReveal<HTMLElement>();
+  const rocketSceneRef = useRef<HTMLDivElement>(null);
   const [subPlay, setSubPlay] = useState(false);
+  const [rocketVisible, setRocketVisible] = useState(false);
   const isLight = appearance === "light";
+
+  useEffect(() => {
+    if (visual !== "rocket-kid") return;
+
+    const scene = rocketSceneRef.current;
+    if (!scene) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setRocketVisible(true);
+        observer.disconnect();
+      },
+      { threshold: 0.28 },
+    );
+
+    observer.observe(scene);
+    return () => observer.disconnect();
+  }, [visual]);
 
   return (
     <section
@@ -52,7 +78,13 @@ export function KidsIndividualFinalCta({
         aria-hidden
       />
 
-      <PageRail className="relative z-[1] grid grid-cols-1 items-center gap-[clamp(40px,6vw,72px)] min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(240px,360px)]">
+      <PageRail
+        className={`relative z-[1] grid grid-cols-1 items-center gap-[clamp(40px,6vw,72px)] ${
+          visual === "rocket-kid"
+            ? "min-[900px]:grid-cols-[minmax(0,0.9fr)_minmax(410px,1.1fr)]"
+            : "min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(240px,360px)]"
+        }`}
+      >
         <div data-reveal className="min-w-0 text-center min-[900px]:text-left">
           <div className="mb-5 flex justify-center min-[900px]:justify-start">
             <MissionBadge
@@ -111,22 +143,107 @@ export function KidsIndividualFinalCta({
           </p>
         </div>
 
-        <div data-reveal className="relative flex items-center justify-center">
-          <div className="relative aspect-square w-full max-w-[min(100%,300px)]">
-            <SparkleDoodle className="absolute -right-2 top-[8%] size-6 text-[#fde047]" />
-            <SparkleDoodle
-              className={`absolute bottom-[12%] left-0 size-4 rotate-12 ${
-                isLight ? "text-[#2563eb]/55" : "text-[#bfdbfe]/80"
-              }`}
-            />
-            <svg className="h-full w-full" viewBox="0 0 200 200" fill="none" aria-hidden>
-              <ellipse cx="100" cy="100" rx="78" ry="34" stroke={isLight ? "#2563eb" : "#bfdbfe"} strokeWidth="2" strokeDasharray="5 7" opacity="0.45" transform="rotate(-14 100 100)" />
-              <circle cx="100" cy="100" r="22" fill={isLight ? "rgba(37,99,235,0.1)" : "rgba(255,255,255,0.12)"} stroke={isLight ? "rgba(37,99,235,0.35)" : "rgba(255,255,255,0.35)"} strokeWidth="1.5" />
-              <circle cx="100" cy="58" r="12" fill="#fde047" opacity="0.95" />
-              <circle cx="100" cy="58" r="5" fill="white" opacity="0.9" />
-            </svg>
+        {visual === "rocket-kid" ? (
+          <div
+            ref={rocketSceneRef}
+            data-reveal
+            className="relative flex items-center justify-center"
+          >
+            <div className={styles.rocketScene} aria-hidden>
+              <svg
+                className={styles.spaceShape}
+                viewBox="0 0 920 690"
+                fill="none"
+                aria-hidden
+              >
+                <defs>
+                  <linearGradient id="ctaShapeBlue" x1="156" y1="68" x2="720" y2="635" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#f7faff" />
+                    <stop offset="0.52" stopColor="#e4edff" />
+                    <stop offset="1" stopColor="#cddcff" />
+                  </linearGradient>
+                  <linearGradient id="ctaShapeGold" x1="126" y1="220" x2="450" y2="635" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#fff8df" />
+                    <stop offset="1" stopColor="#ffe4a1" />
+                  </linearGradient>
+                  <filter id="ctaShapeShadow" x="-20%" y="-20%" width="140%" height="150%">
+                    <feDropShadow dx="0" dy="24" stdDeviation="24" floodColor="#071a42" floodOpacity="0.18" />
+                  </filter>
+                </defs>
+
+                <path
+                  d="M115 178C136 82 222 24 315 61L495 153C584 198 655 206 737 172C823 136 902 190 899 285L886 431C877 539 803 622 698 649L485 686C362 707 239 673 157 584L90 508C20 428 35 305 115 178Z"
+                  fill="url(#ctaShapeGold)"
+                  opacity="0.98"
+                />
+                <path
+                  d="M159 111C191 26 280 15 361 61L504 145C598 200 692 215 782 181C869 148 920 220 898 318L871 438C847 545 770 622 664 651L452 680C334 696 224 649 160 561L98 475C43 398 63 274 118 199L159 111Z"
+                  fill="url(#ctaShapeBlue)"
+                  filter="url(#ctaShapeShadow)"
+                />
+
+                <path
+                  d="M58 337C98 199 199 160 310 154C455 146 542 99 664 113C778 126 832 213 894 244C938 266 944 342 901 386C844 444 795 489 790 555C784 639 676 676 582 648C488 621 413 631 335 672C258 712 135 669 91 575C43 472 24 455 58 337Z"
+                  stroke="#6f9df3"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  strokeDasharray="15 18"
+                  opacity="0.76"
+                />
+
+                <g className={styles.shapePlanet}>
+                  <ellipse cx="254" cy="154" rx="46" ry="17" fill="#7da8f5" opacity="0.55" transform="rotate(-16 254 154)" />
+                  <circle cx="254" cy="154" r="29" fill="#8bb4ff" />
+                  <path d="M228 153C246 162 265 163 282 154" stroke="#f7fbff" strokeWidth="6" strokeLinecap="round" opacity="0.78" />
+                </g>
+                <g className={styles.shapeMoon}>
+                  <path d="M775 215C744 218 724 248 733 278C742 308 777 322 802 305C782 304 766 290 761 271C756 251 762 232 775 215Z" fill="#f9fbff" stroke="#8db2f5" strokeWidth="2" />
+                </g>
+                <g fill="#fff9d9">
+                  <path d="M342 105L348 122L365 128L348 134L342 151L336 134L319 128L336 122L342 105Z" />
+                  <path d="M679 278L684 292L698 297L684 302L679 316L674 302L660 297L674 292L679 278Z" />
+                  <path d="M742 502L748 519L765 525L748 531L742 548L736 531L719 525L736 519L742 502Z" />
+                </g>
+                <path d="M694 246L703 268L727 270L708 285L713 309L694 296L674 309L680 285L660 270L685 268L694 246Z" fill="#ffd764" stroke="#f5b930" strokeWidth="3" />
+                <circle cx="200" cy="431" r="14" fill="#6b9cf3" />
+                <circle cx="827" cy="451" r="10" fill="#ffd764" />
+              </svg>
+
+              <div
+                className={`${styles.rocketEntrance} ${
+                  rocketVisible ? styles.rocketVisible : ""
+                }`}
+              >
+                <div className={styles.rocketFloat}>
+                  <Image
+                    src={kidHeroImage}
+                    alt=""
+                    sizes="(max-width: 899px) 88vw, 48vw"
+                    className={styles.rocketImage}
+                    draggable={false}
+                  />
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div data-reveal className="relative flex items-center justify-center">
+            <div className="relative aspect-square w-full max-w-[min(100%,300px)]">
+              <SparkleDoodle className="absolute -right-2 top-[8%] size-6 text-[#fde047]" />
+              <SparkleDoodle
+                className={`absolute bottom-[12%] left-0 size-4 rotate-12 ${
+                  isLight ? "text-[#2563eb]/55" : "text-[#bfdbfe]/80"
+                }`}
+              />
+              <svg className="h-full w-full" viewBox="0 0 200 200" fill="none" aria-hidden>
+                <ellipse cx="100" cy="100" rx="78" ry="34" stroke={isLight ? "#2563eb" : "#bfdbfe"} strokeWidth="2" strokeDasharray="5 7" opacity="0.45" transform="rotate(-14 100 100)" />
+                <circle cx="100" cy="100" r="22" fill={isLight ? "rgba(37,99,235,0.1)" : "rgba(255,255,255,0.12)"} stroke={isLight ? "rgba(37,99,235,0.35)" : "rgba(255,255,255,0.35)"} strokeWidth="1.5" />
+                <circle cx="100" cy="58" r="12" fill="#fde047" opacity="0.95" />
+                <circle cx="100" cy="58" r="5" fill="white" opacity="0.9" />
+              </svg>
+            </div>
+          </div>
+        )}
       </PageRail>
 
       <p

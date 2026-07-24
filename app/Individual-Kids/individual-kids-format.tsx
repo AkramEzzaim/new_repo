@@ -26,6 +26,7 @@ export function IndividualKidsFormat() {
   const sceneRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
+  const mobilePathRef = useRef<SVGPathElement>(null);
 
   useGSAP(
     () => {
@@ -34,7 +35,8 @@ export function IndividualKidsFormat() {
       const scene = sceneRef.current;
       const track = trackRef.current;
       const path = pathRef.current;
-      if (!section || !stage || !scene || !track || !path) return;
+      const mobilePath = mobilePathRef.current;
+      if (!section || !stage || !scene || !track || !path || !mobilePath) return;
 
       const cards = gsap.utils.toArray<HTMLElement>("[data-format-card]", track);
       const mm = gsap.matchMedia();
@@ -144,9 +146,124 @@ export function IndividualKidsFormat() {
         };
       });
 
-      mm.add(MQ.staticFallback, () => {
-        gsap.set([scene, track, path, ...cards], { clearProps: "all" });
-      });
+      mm.add(
+        {
+          mobile: MQ.mobile,
+          reduced: MQ.reduced,
+        },
+        (context) => {
+          const isMobile = Boolean(context.conditions?.mobile);
+          const prefersReducedMotion = Boolean(context.conditions?.reduced);
+
+          if (prefersReducedMotion) {
+            gsap.set([scene, track, path, mobilePath, ...cards], {
+              clearProps: "all",
+            });
+            return;
+          }
+
+          if (!isMobile) return;
+
+          const header = scene.querySelector<HTMLElement>(
+            `.${styles.header}`,
+          );
+          const reassurance = scene.querySelector<HTMLElement>(
+            `.${styles.reassurance}`,
+          );
+          const mobilePathLength = mobilePath.getTotalLength();
+
+          gsap.set(mobilePath, {
+            strokeDasharray: mobilePathLength,
+            strokeDashoffset: mobilePathLength,
+          });
+          gsap.set(cards, {
+            y: 68,
+            x: (index) => (index % 2 === 0 ? -12 : 12),
+            scale: 0.96,
+            rotation: (index) => (index % 2 === 0 ? -1.4 : 1.4),
+            autoAlpha: 0,
+            transformOrigin: "50% 72%",
+            force3D: true,
+          });
+
+          const headerTween = header
+            ? gsap.fromTo(
+                header,
+                { y: 24, autoAlpha: 0 },
+                {
+                  y: 0,
+                  autoAlpha: 1,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: header,
+                    start: "top 92%",
+                    end: "top 72%",
+                    scrub: 0.35,
+                  },
+                },
+              )
+            : null;
+
+          const pathTween = gsap.to(mobilePath, {
+            strokeDashoffset: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: track,
+              start: "top 90%",
+              end: "bottom 28%",
+              scrub: 0.4,
+            },
+          });
+
+          const cardTweens = cards.map((card) =>
+            gsap.to(card, {
+              y: 0,
+              x: 0,
+              scale: 1,
+              rotation: 0,
+              autoAlpha: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 92%",
+                end: "top 64%",
+                scrub: 0.4,
+              },
+            }),
+          );
+
+          const reassuranceTween = reassurance
+            ? gsap.fromTo(
+                reassurance,
+                { y: 20, autoAlpha: 0 },
+                {
+                  y: 0,
+                  autoAlpha: 1,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: reassurance,
+                    start: "top 94%",
+                    end: "top 80%",
+                    scrub: 0.3,
+                  },
+                },
+              )
+            : null;
+
+          return () => {
+            headerTween?.scrollTrigger?.kill();
+            headerTween?.kill();
+            pathTween.scrollTrigger?.kill();
+            pathTween.kill();
+            cardTweens.forEach((tween) => {
+              tween.scrollTrigger?.kill();
+              tween.kill();
+            });
+            reassuranceTween?.scrollTrigger?.kill();
+            reassuranceTween?.kill();
+          };
+        },
+      );
 
       return () => mm.revert();
     },
@@ -185,6 +302,19 @@ export function IndividualKidsFormat() {
             <svg className={styles.route} viewBox="0 0 4100 420" preserveAspectRatio="none" aria-hidden>
               <path className={styles.routeTrack} d="M0 206C300 70 590 322 900 190C1210 58 1490 318 1810 184C2110 58 2410 310 2720 178C3030 48 3330 304 3650 172C3830 98 3975 122 4100 160" />
               <path ref={pathRef} className={styles.routeProgress} d="M0 206C300 70 590 322 900 190C1210 58 1490 318 1810 184C2110 58 2410 310 2720 178C3030 48 3330 304 3650 172C3830 98 3975 122 4100 160" />
+            </svg>
+            <svg
+              className={styles.mobileRoute}
+              viewBox="0 0 4 1000"
+              preserveAspectRatio="none"
+              aria-hidden
+            >
+              <path className={styles.mobileRouteTrack} d="M2 0V1000" />
+              <path
+                ref={mobilePathRef}
+                className={styles.mobileRouteProgress}
+                d="M2 0V1000"
+              />
             </svg>
 
             {KIP_FORMAT_CARDS.map((item, index) => {

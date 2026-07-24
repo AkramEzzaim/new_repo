@@ -1,6 +1,6 @@
 .section {
   position: relative;
-  height: 380svh;
+  height: 200svh;
   color: #071a42;
   background: #eaf4ff;
 }
@@ -306,9 +306,6 @@
     width: min(100%, 470px);
     min-height: 480px;
     margin-inline: auto;
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: none !important;
   }
 
   .instruction {
@@ -319,5 +316,11 @@
 @media (prefers-reduced-motion: reduce) {
   .stars {
     animation: none;
+  }
+
+  .card {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
   }
 }

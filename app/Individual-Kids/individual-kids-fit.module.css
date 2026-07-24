@@ -394,8 +394,6 @@
     position: relative;
     inset: auto;
     min-height: 460px;
-    transform: none !important;
-    opacity: 1 !important;
   }
 }
 
@@ -430,5 +428,12 @@
 
   .cardThree {
     min-height: 570px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

@@ -73,10 +73,10 @@ export function IndividualKidsPlatform() {
         const frontScaleTo = gsap.quickTo(frontCard, "scale", { duration: 0.9, ease: "power2.out" });
 
         const renderDeck = (progress: number, immediate = false) => {
-          // Keep the yellow card completely alone for the first half of the
-          // pinned section. The rear cards then arrive in separate phases.
-          const leftProgress = clamp((progress - 0.46) / 0.25);
-          const rightProgress = clamp((progress - 0.7) / 0.25);
+          // Give the yellow card a short reading beat, then open the deck
+          // without making the pinned section feel longer than the story.
+          const leftProgress = clamp((progress - 0.25) / 0.27);
+          const rightProgress = clamp((progress - 0.53) / 0.27);
           const distance = fanDistance();
           const below = startY();
           const leftVars = {
@@ -142,7 +142,55 @@ export function IndividualKidsPlatform() {
         };
       });
 
-      mm.add(MQ.staticFallback, () => {
+      mm.add(
+        {
+          isMobile: MQ.mobile,
+          motionAllowed: MQ.motionOk,
+        },
+        (context) => {
+          const { isMobile, motionAllowed } = context.conditions ?? {};
+          if (!isMobile || !motionAllowed) return;
+
+          gsap.set(cards, { clearProps: "all" });
+
+          const reveals = cards.map((card, index) =>
+            gsap.fromTo(
+              card,
+              {
+                autoAlpha: 0,
+                y: 72,
+                scale: 0.965,
+                rotation: index % 2 === 0 ? -1.25 : 1.25,
+              },
+              {
+                autoAlpha: 1,
+                y: 0,
+                scale: 1,
+                rotation: 0,
+                duration: 0.82,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top 88%",
+                  once: true,
+                  invalidateOnRefresh: true,
+                },
+              },
+            ),
+          );
+
+          ScrollTrigger.refresh();
+
+          return () => {
+            reveals.forEach((reveal) => {
+              reveal.scrollTrigger?.kill();
+              reveal.kill();
+            });
+          };
+        },
+      );
+
+      mm.add(MQ.reduced, () => {
         gsap.set(cards, { clearProps: "all" });
       });
 

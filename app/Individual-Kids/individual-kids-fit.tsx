@@ -121,9 +121,80 @@ export function IndividualKidsFit() {
         };
       });
 
-      mm.add(MQ.staticFallback, () => {
-        gsap.set(cards, { clearProps: "all" });
-      });
+      mm.add(
+        {
+          mobile: MQ.mobile,
+          reduced: MQ.reduced,
+        },
+        (context) => {
+          const isMobile = Boolean(context.conditions?.mobile);
+          const prefersReducedMotion = Boolean(context.conditions?.reduced);
+
+          if (prefersReducedMotion) {
+            gsap.set(cards, { clearProps: "all" });
+            return;
+          }
+
+          if (!isMobile) return;
+
+          const header = section.querySelector<HTMLElement>(
+            `.${styles.header}`,
+          );
+          const headerTween = header
+            ? gsap.fromTo(
+                header,
+                { y: 24, autoAlpha: 0 },
+                {
+                  y: 0,
+                  autoAlpha: 1,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: header,
+                    start: "top 92%",
+                    end: "top 72%",
+                    scrub: 0.35,
+                  },
+                },
+              )
+            : null;
+
+          gsap.set(cards, {
+            y: 72,
+            x: (index) => [-14, 14, -10][index] ?? 0,
+            rotation: (index) => [-1.8, 1.6, -1.2][index] ?? 0,
+            scale: 0.96,
+            autoAlpha: 0,
+            transformOrigin: "50% 16%",
+            force3D: true,
+          });
+
+          const cardTweens = cards.map((card) =>
+            gsap.to(card, {
+              y: 0,
+              x: 0,
+              rotation: 0,
+              scale: 1,
+              autoAlpha: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 92%",
+                end: "top 64%",
+                scrub: 0.4,
+              },
+            }),
+          );
+
+          return () => {
+            headerTween?.scrollTrigger?.kill();
+            headerTween?.kill();
+            cardTweens.forEach((tween) => {
+              tween.scrollTrigger?.kill();
+              tween.kill();
+            });
+          };
+        },
+      );
 
       return () => mm.revert();
     },

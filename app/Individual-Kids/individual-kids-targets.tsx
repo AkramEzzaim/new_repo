@@ -95,7 +95,100 @@ export function IndividualKidsTargets() {
         };
       });
 
-      mm.add(MQ.staticFallback, () => {
+      mm.add("(max-width: 899px) and (prefers-reduced-motion: no-preference)", () => {
+        const headerBits = gsap.utils.toArray<HTMLElement>(
+          `.${styles.header} > p, .${styles.header} > h2, .${styles.header} > div`,
+          stage,
+        );
+        const closing = stage.querySelector<HTMLElement>(`.${styles.closing}`);
+        const timelines: gsap.core.Timeline[] = [];
+
+        gsap.set(headerBits, { y: 24, autoAlpha: 0, filter: "blur(6px)" });
+        const headerTimeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: stage,
+            start: "top 88%",
+            end: "top 58%",
+            scrub: 0.35,
+          },
+        });
+        headerTimeline.to(headerBits, {
+          y: 0,
+          autoAlpha: 1,
+          filter: "blur(0px)",
+          stagger: 0.08,
+          duration: 1,
+          ease: "none",
+        });
+        timelines.push(headerTimeline);
+
+        cards.forEach((card, index) => {
+          const direction = index % 2 === 0 ? -1 : 1;
+          gsap.set(card, {
+            y: 64,
+            x: direction * 18,
+            scale: 0.965,
+            rotation: direction * 1.8,
+            autoAlpha: 0,
+            filter: "blur(7px)",
+            transformOrigin: "50% 70%",
+            force3D: true,
+          });
+
+          const timeline = gsap.timeline({
+            scrollTrigger: {
+              trigger: card,
+              start: "top 92%",
+              end: "top 62%",
+              scrub: 0.38,
+            },
+          });
+
+          timeline.to(card, {
+            y: 0,
+            x: 0,
+            scale: 1,
+            rotation: 0,
+            autoAlpha: 1,
+            filter: "blur(0px)",
+            duration: 1,
+            ease: "none",
+          });
+          timelines.push(timeline);
+        });
+
+        if (closing) {
+          gsap.set(closing, { y: 28, autoAlpha: 0, filter: "blur(6px)" });
+          const closingTimeline = gsap.timeline({
+            scrollTrigger: {
+              trigger: closing,
+              start: "top 94%",
+              end: "top 76%",
+              scrub: 0.32,
+            },
+          });
+          closingTimeline.to(closing, {
+            y: 0,
+            autoAlpha: 1,
+            filter: "blur(0px)",
+            duration: 1,
+            ease: "none",
+          });
+          timelines.push(closingTimeline);
+        }
+
+        return () => {
+          timelines.forEach((timeline) => {
+            timeline.scrollTrigger?.kill();
+            timeline.kill();
+          });
+          gsap.set([...headerBits, ...cards, ...(closing ? [closing] : [])], {
+            clearProps: "all",
+          });
+        };
+      });
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
         gsap.set(cards, { clearProps: "all" });
       });
 

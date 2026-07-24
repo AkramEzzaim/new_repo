@@ -25,7 +25,7 @@ export default function IndividualKidsPage() {
       <KidsIndividualHow appearance="light" />
       <IndividualKidsPlatform />
       <KidsIndividualFaq />
-      <KidsIndividualFinalCta />
+      <KidsIndividualFinalCta visual="rocket-kid" />
       <SiteFooter />
     </main>
   );

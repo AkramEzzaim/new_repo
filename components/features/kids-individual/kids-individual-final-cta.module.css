@@ -1,0 +1,148 @@
+.rocketScene {
+  position: relative;
+  width: min(100%, 650px);
+  aspect-ratio: 1.34;
+  isolation: isolate;
+}
+
+.spaceShape {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.shapePlanet {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shapePlanetFloat 6.4s ease-in-out infinite;
+}
+
+.shapeMoon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shapeMoonFloat 7.2s 500ms ease-in-out infinite;
+}
+
+.rocketEntrance {
+  position: absolute;
+  z-index: 2;
+  right: -8%;
+  bottom: 0;
+  width: 112%;
+  opacity: 0;
+  transform-origin: 65% 70%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.rocketVisible {
+  animation: rocketArrive 1.35s 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.rocketFloat {
+  position: relative;
+  animation: none;
+  will-change: transform;
+}
+
+.rocketVisible .rocketFloat {
+  animation: rocketFloat 4.8s 1.55s ease-in-out infinite;
+}
+
+.rocketImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 26px 26px rgba(24, 71, 151, 0.25));
+  user-select: none;
+}
+
+@keyframes rocketArrive {
+  0% {
+    opacity: 0;
+    transform: translate3d(74%, 14%, 0) rotate(6deg) scale(0.94);
+  }
+
+  72% {
+    opacity: 1;
+    transform: translate3d(-2.5%, -1%, 0) rotate(-0.8deg) scale(1.01);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0) scale(1);
+  }
+}
+
+@keyframes rocketFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+
+  50% {
+    transform: translate3d(-7px, -10px, 0) rotate(-0.7deg);
+  }
+}
+
+@keyframes shapePlanetFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(3deg);
+  }
+}
+
+@keyframes shapeMoonFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+
+  50% {
+    transform: translate3d(-5px, 7px, 0) rotate(-3deg);
+  }
+}
+
+@media (max-width: 899px) {
+  .rocketScene {
+    width: min(100%, 620px);
+  }
+
+  .rocketEntrance {
+    right: -5%;
+    width: 108%;
+  }
+}
+
+@media (max-width: 599px) {
+  .rocketScene {
+    width: 115%;
+    margin-inline: -7.5%;
+  }
+
+  .rocketEntrance {
+    right: -13%;
+    width: 124%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shapePlanet,
+  .shapeMoon,
+  .rocketVisible,
+  .rocketVisible .rocketFloat {
+    animation: none;
+  }
+
+  .rocketEntrance {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -253,6 +253,7 @@ export function KidsIndividualHow({
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const stackRef = useRef<HTMLDivElement>(null);
+  const mobileListRef = useRef<HTMLDivElement>(null);
   const rocketTrailRef = useRef<SVGPathElement>(null);
   const rocketShipRef = useRef<HTMLDivElement>(null);
   const isLight = appearance === "light";
@@ -509,6 +510,111 @@ export function KidsIndividualHow({
 
         return pinCleanup;
       },
+
+      compact: () => {
+        if (!window.matchMedia("(max-width: 899px)").matches) return;
+        const list = mobileListRef.current;
+        if (!list) return;
+
+        const cards = gsap.utils.toArray<HTMLElement>(".kihiw-mobile-card", list);
+        const timelines: gsap.core.Timeline[] = [];
+
+        cards.forEach((card, index) => {
+          const headlineBits = card.querySelectorAll<HTMLElement>(
+            ".kihiw-eyebrow, .kihiw-title, .kihiw-sub",
+          );
+          const glassBits = card.querySelectorAll<HTMLElement>(
+            ".kihiw-glass-num, .kihiw-glass-line, .kihiw-glass-dots",
+          );
+          const panel = card.querySelector<HTMLElement>(".kihiw-glass-panel");
+          const blob = card.querySelector<HTMLElement>(".kihiw-accent-blob");
+          const hero = card.querySelector<HTMLElement>(".kihiw-decor-hero");
+          const direction = index % 2 === 0 ? -1 : 1;
+
+          gsap.set(card, {
+            y: 70,
+            x: direction * 16,
+            scale: 0.965,
+            rotation: direction * 1.2,
+            autoAlpha: 0,
+            filter: "blur(7px)",
+            force3D: true,
+          });
+          gsap.set(headlineBits, { y: 24, autoAlpha: 0 });
+          gsap.set(glassBits, { y: 18, autoAlpha: 0 });
+          if (panel) gsap.set(panel, { y: 20, scale: 0.96, autoAlpha: 0 });
+          if (blob) gsap.set(blob, { scale: 0.84, autoAlpha: 0 });
+          if (hero) gsap.set(hero, { y: 36, scale: 0.92, rotation: direction * 2 });
+
+          const timeline = gsap.timeline({
+            scrollTrigger: {
+              trigger: card,
+              start: "top 94%",
+              end: "top 58%",
+              scrub: 0.38,
+            },
+          });
+
+          timeline
+            .to(card, {
+              y: 0,
+              x: 0,
+              scale: 1,
+              rotation: 0,
+              autoAlpha: 1,
+              filter: "blur(0px)",
+              duration: 1,
+              ease: "none",
+            })
+            .to(
+              headlineBits,
+              { y: 0, autoAlpha: 1, stagger: 0.06, duration: 0.7, ease: "none" },
+              0.12,
+            );
+
+          if (panel) {
+            timeline.to(
+              panel,
+              { y: 0, scale: 1, autoAlpha: 1, duration: 0.72, ease: "none" },
+              0.18,
+            );
+          }
+          timeline.to(
+            glassBits,
+            { y: 0, autoAlpha: 1, stagger: 0.05, duration: 0.6, ease: "none" },
+            0.28,
+          );
+          if (blob) {
+            timeline.to(
+              blob,
+              { scale: 1, autoAlpha: 1, duration: 0.72, ease: "none" },
+              0.12,
+            );
+          }
+          if (hero) {
+            timeline.to(
+              hero,
+              { y: 0, scale: 1, rotation: 0, duration: 0.78, ease: "none" },
+              0.12,
+            );
+          }
+
+          timelines.push(timeline);
+        });
+
+        return () => {
+          timelines.forEach((timeline) => {
+            timeline.scrollTrigger?.kill();
+            timeline.kill();
+          });
+          gsap.set(
+            list.querySelectorAll(
+              ".kihiw-mobile-card, .kihiw-headline > *, .kihiw-glass-panel, .kihiw-glass-panel > *, .kihiw-accent-blob, .kihiw-decor-hero",
+            ),
+            { clearProps: "all" },
+          );
+        };
+      },
     },
     [],
   );
@@ -520,10 +626,10 @@ export function KidsIndividualHow({
         sectionRef.current = node;
       }}
       id="how-it-works"
-      className={`relative overflow-x-clip rounded-[var(--radius-section)] pb-[clamp(48px,8vw,80px)] pt-[clamp(72px,10vw,120px)] ${
+      className={`relative isolate overflow-clip rounded-[clamp(32px,4vw,56px)] border pb-[clamp(48px,8vw,80px)] pt-[clamp(72px,10vw,120px)] shadow-[0_28px_90px_-58px_rgba(37,99,235,0.45)] ${
         isLight
-          ? "bg-[linear-gradient(180deg,#f0f7ff_0%,#e8f1ff_48%,#eef1f8_100%)] text-navy"
-          : "bg-[linear-gradient(180deg,#1e40af_0%,#2563eb_38%,#60a5fa_72%,#bfdbfe_100%)] text-white"
+          ? "border-[#2563eb]/10 bg-[linear-gradient(180deg,#f0f7ff_0%,#e8f1ff_48%,#eef1f8_100%)] text-navy"
+          : "border-white/15 bg-[linear-gradient(180deg,#1e40af_0%,#2563eb_38%,#60a5fa_72%,#bfdbfe_100%)] text-white"
       }`}
     >
       <KidsHowItWorksBackdrop sectionRef={sectionRef} />
@@ -579,9 +685,11 @@ export function KidsIndividualHow({
       </PageRail>
 
       <PageRail className="relative z-[1] mt-[clamp(40px,6vw,64px)] min-[900px]:hidden">
-        <div className="flex flex-col gap-6">
+        <div ref={mobileListRef} className="flex flex-col gap-6">
           {STEPS.map((step, i) => (
-            <StepCard key={step.line} step={step} index={i} />
+            <div key={step.line} className="kihiw-mobile-card">
+              <StepCard step={step} index={i} />
+            </div>
           ))}
         </div>
       </PageRail>
