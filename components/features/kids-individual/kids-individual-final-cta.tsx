@@ -163,8 +163,8 @@ export function KidsIndividualFinalCta({
                     <stop offset="1" stopColor="#cddcff" />
                   </linearGradient>
                   <linearGradient id="ctaShapeGold" x1="126" y1="220" x2="450" y2="635" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#fff8df" />
-                    <stop offset="1" stopColor="#ffe4a1" />
+                    <stop stopColor="#eff6ff" />
+                    <stop offset="1" stopColor="#bfdbfe" />
                   </linearGradient>
                   <filter id="ctaShapeShadow" x="-20%" y="-20%" width="140%" height="150%">
                     <feDropShadow dx="0" dy="24" stdDeviation="24" floodColor="#071a42" floodOpacity="0.18" />
@@ -199,14 +199,14 @@ export function KidsIndividualFinalCta({
                 <g className={styles.shapeMoon}>
                   <path d="M775 215C744 218 724 248 733 278C742 308 777 322 802 305C782 304 766 290 761 271C756 251 762 232 775 215Z" fill="#f9fbff" stroke="#8db2f5" strokeWidth="2" />
                 </g>
-                <g fill="#fff9d9">
+                <g fill="#dbeafe">
                   <path d="M342 105L348 122L365 128L348 134L342 151L336 134L319 128L336 122L342 105Z" />
                   <path d="M679 278L684 292L698 297L684 302L679 316L674 302L660 297L674 292L679 278Z" />
                   <path d="M742 502L748 519L765 525L748 531L742 548L736 531L719 525L736 519L742 502Z" />
                 </g>
-                <path d="M694 246L703 268L727 270L708 285L713 309L694 296L674 309L680 285L660 270L685 268L694 246Z" fill="#ffd764" stroke="#f5b930" strokeWidth="3" />
+                <path d="M694 246L703 268L727 270L708 285L713 309L694 296L674 309L680 285L660 270L685 268L694 246Z" fill="#93c5fd" stroke="#60a5fa" strokeWidth="3" />
                 <circle cx="200" cy="431" r="14" fill="#6b9cf3" />
-                <circle cx="827" cy="451" r="10" fill="#ffd764" />
+                <circle cx="827" cy="451" r="10" fill="#93c5fd" />
               </svg>
 
               <div
@@ -229,7 +229,7 @@ export function KidsIndividualFinalCta({
         ) : (
           <div data-reveal className="relative flex items-center justify-center">
             <div className="relative aspect-square w-full max-w-[min(100%,300px)]">
-              <SparkleDoodle className="absolute -right-2 top-[8%] size-6 text-[#fde047]" />
+              <SparkleDoodle className="absolute -right-2 top-[8%] size-6 text-[#93c5fd]" />
               <SparkleDoodle
                 className={`absolute bottom-[12%] left-0 size-4 rotate-12 ${
                   isLight ? "text-[#2563eb]/55" : "text-[#bfdbfe]/80"
@@ -238,7 +238,7 @@ export function KidsIndividualFinalCta({
               <svg className="h-full w-full" viewBox="0 0 200 200" fill="none" aria-hidden>
                 <ellipse cx="100" cy="100" rx="78" ry="34" stroke={isLight ? "#2563eb" : "#bfdbfe"} strokeWidth="2" strokeDasharray="5 7" opacity="0.45" transform="rotate(-14 100 100)" />
                 <circle cx="100" cy="100" r="22" fill={isLight ? "rgba(37,99,235,0.1)" : "rgba(255,255,255,0.12)"} stroke={isLight ? "rgba(37,99,235,0.35)" : "rgba(255,255,255,0.35)"} strokeWidth="1.5" />
-                <circle cx="100" cy="58" r="12" fill="#fde047" opacity="0.95" />
+                <circle cx="100" cy="58" r="12" fill="#93c5fd" opacity="0.95" />
                 <circle cx="100" cy="58" r="5" fill="white" opacity="0.9" />
               </svg>
             </div>

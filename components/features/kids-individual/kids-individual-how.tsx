@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useRef } from "react";
 import { HedCursorEntry } from "@/components/core/hed-cursor-entry";
 import { PageRail } from "@/components/core/page-rail";
+import kidAstronautImage from "@/components/features/kids-hub/kid_astro.png";
+import kidsHeroImage from "@/components/features/kids-hub/img/KID-HERO.png";
 import { KidsHowItWorksBackdrop } from "@/components/features/kids-shared/kids-how-it-works-backdrop";
 import {
   KidCloud,
@@ -25,10 +27,9 @@ const PIN_HOLD = 380;
 const PIN_SCROLL = (STEP_COUNT - 1) * SCROLL_PER_STEP + PIN_HOLD;
 const STACK_PEEK = 24;
 const STACK_SCALE = 0.05;
-const BLUR_STEP = 7;
 const STACK_Z = ["z-[1]", "z-[2]", "z-[3]", "z-[4]"] as const;
 const CARD_STACK_HEIGHT_CLASS = "h-[min(880px,calc(100svh-48px))]";
-const ACCENT_YELLOW = "#fde047";
+const ACCENT_BLUE = "#93c5fd";
 
 function WaveSquiggle({ className = "" }: { className?: string }) {
   return (
@@ -59,7 +60,7 @@ function HandDrawnOval({ children }: { children: React.ReactNode }) {
           rx="56"
           ry="20"
           fill="none"
-          stroke={ACCENT_YELLOW}
+          stroke={ACCENT_BLUE}
           strokeWidth="3"
           transform="rotate(-3 60 24)"
         />
@@ -83,12 +84,10 @@ function StepIllustration({ type }: { type: (typeof STEPS)[number]["illustration
     case "astronaut":
       return (
         <Image
-          src="/small-astronaut.png"
+          src={kidAstronautImage}
           alt=""
-          width={600}
-          height={800}
-          sizes="(max-width: 899px) 52vw, 380px"
-          className="relative z-[2] h-auto max-h-[min(64vh,560px)] w-[min(52vw,380px)] object-contain object-bottom drop-shadow-[0_28px_56px_rgba(7,26,66,0.25)]"
+          sizes="(max-width: 899px) 68vw, 500px"
+          className="relative z-[2] h-auto max-h-[min(70vh,640px)] w-[min(68vw,500px)] origin-bottom scale-[1.28] object-contain object-bottom drop-shadow-[0_24px_40px_rgba(7,26,66,0.2)]"
           style={{ height: "auto" }}
         />
       );
@@ -97,8 +96,8 @@ function StepIllustration({ type }: { type: (typeof STEPS)[number]["illustration
         <Image
           src="/rocket_no-bg.png"
           alt=""
-          width={800}
-          height={1000}
+          width={784}
+          height={1349}
           sizes="(max-width: 899px) 68vw, 480px"
           className="relative z-[2] h-auto max-h-[min(62vh,540px)] w-[min(68vw,480px)] object-contain object-bottom drop-shadow-[0_28px_56px_rgba(7,26,66,0.26)]"
           style={{ height: "auto" }}
@@ -107,13 +106,11 @@ function StepIllustration({ type }: { type: (typeof STEPS)[number]["illustration
     case "rocket-launch":
       return (
         <Image
-          src="/rocket_kid.png"
+          src={kidsHeroImage}
           alt=""
-          width={800}
-          height={1000}
           priority={false}
-          sizes="(max-width: 899px) 68vw, 480px"
-          className="relative z-[2] h-auto max-h-[min(62vh,540px)] w-[min(68vw,480px)] object-contain object-bottom drop-shadow-[0_28px_56px_rgba(7,26,66,0.26)]"
+          sizes="(max-width: 899px) 112vw, 58vw"
+          className="relative z-[2] h-auto max-h-[min(74vh,660px)] w-[min(112vw,1100px)] max-w-none object-contain object-bottom drop-shadow-[0_28px_56px_rgba(7,26,66,0.26)] min-[900px]:w-[min(58vw,1100px)]"
         />
       );
   }
@@ -139,28 +136,28 @@ function StepCard({
       }`}
     >
       <div
-        className={`relative isolate grid h-full w-full overflow-hidden rounded-[clamp(28px,3vw,40px)] border border-white/55 shadow-[0_34px_90px_-34px_rgba(7,26,66,0.52),inset_0_1px_0_rgba(255,255,255,0.45)] ${step.cardBg} min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)_minmax(260px,24%)] min-[900px]:items-stretch`}
+        className={`relative isolate grid h-full w-full overflow-hidden rounded-[clamp(20px,2vw,26px)] border border-white/30 shadow-[0_18px_48px_-36px_rgba(7,26,66,0.72)] ${step.cardBg} min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)_minmax(260px,24%)] min-[900px]:items-stretch`}
       >
         <div
-          className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(105deg,rgba(7,26,66,0.24)_0%,rgba(7,26,66,0.04)_48%,rgba(7,26,66,0.18)_100%)]"
+          className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(105deg,rgba(7,26,66,0.16)_0%,rgba(7,26,66,0.02)_52%,rgba(7,26,66,0.1)_100%)]"
           aria-hidden
         />
         <div
-          className="pointer-events-none absolute inset-0 z-[1] opacity-[0.14] [background-image:linear-gradient(rgba(255,255,255,0.45)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.45)_1px,transparent_1px)] [background-size:72px_72px]"
+          className="pointer-events-none absolute inset-0 z-[1] opacity-[0.07] [background-image:linear-gradient(rgba(255,255,255,0.45)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.45)_1px,transparent_1px)] [background-size:72px_72px]"
           aria-hidden
         />
         <div
-          className="pointer-events-none absolute inset-[10px] z-[2] rounded-[clamp(21px,2.4vw,32px)] border border-white/15"
+          className="hidden"
           aria-hidden
         />
 
-        <WaveSquiggle className="kihiw-squiggle absolute left-[4%] top-[8%] w-32 text-white/90 max-[899px]:hidden" />
-        <WaveSquiggle className="kihiw-squiggle absolute bottom-[12%] right-[38%] w-40 rotate-12 text-[#dbeafe] max-[899px]:hidden" />
-        <PlayfulStar className="kihiw-squiggle pointer-events-none absolute right-[28%] top-[6%] size-5 text-[#fde047]/80 max-[899px]:hidden" />
+        <WaveSquiggle className="kihiw-squiggle hidden" />
+        <WaveSquiggle className="kihiw-squiggle hidden" />
+        <PlayfulStar className="kihiw-squiggle hidden" />
 
         <div className="kihiw-headline relative z-[3] flex min-w-0 flex-col justify-center px-[clamp(28px,5vw,64px)] py-[clamp(32px,5vh,48px)]">
-          <p className="kihiw-eyebrow m-0 inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-[#071a42]/20 px-3.5 py-2 font-[family-name:var(--font-inter)] text-[10px] font-bold uppercase tracking-[0.18em] text-white/85 shadow-[0_12px_28px_-16px_rgba(7,26,66,0.65)] backdrop-blur-md">
-            <span className="size-1.5 rounded-full bg-[#fde047] shadow-[0_0_10px_rgba(253,224,71,0.85)]" aria-hidden />
+          <p className="kihiw-eyebrow m-0 inline-flex w-fit items-center gap-2 rounded-lg border border-white/25 bg-[#071a42]/12 px-3.5 py-2 font-[family-name:var(--font-inter)] text-[10px] font-bold uppercase tracking-[0.18em] text-white/85">
+            <span className="size-1.5 rounded-full bg-[#93c5fd]" aria-hidden />
             Step {index + 1} of {STEP_COUNT}
           </p>
           <h3 className="kihiw-title mt-5 m-0 max-w-[12ch] font-[family-name:var(--font-gotham)] text-[clamp(30px,3.8vw,54px)] font-bold leading-[1.04] tracking-[-0.04em] text-white [text-shadow:0_4px_28px_rgba(7,26,66,0.24)]">
@@ -169,7 +166,7 @@ function StepCard({
               <span className="text-white">{step.highlight}</span>
             </HandDrawnOval>
           </h3>
-          <p className="kihiw-sub mt-6 m-0 max-w-[34ch] border-l-2 border-[#fde047]/80 pl-4 font-[family-name:var(--font-inter)] text-[clamp(14px,1.4vw,17px)] leading-[1.6] text-white/82">
+          <p className="kihiw-sub mt-6 m-0 max-w-[34ch] border-l-2 border-[#93c5fd]/85 pl-4 font-[family-name:var(--font-inter)] text-[clamp(14px,1.4vw,17px)] leading-[1.6] text-white/82">
             {step.tail}
           </p>
         </div>
@@ -178,24 +175,18 @@ function StepCard({
           className="relative z-[2] flex min-h-[280px] min-w-0 items-end justify-center overflow-visible px-[clamp(12px,2vw,24px)] pb-[clamp(16px,3vh,32px)] min-[900px]:min-h-0"
           aria-hidden
         >
-          <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(68vw,390px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/30">
-            <span className="absolute -right-2 top-[42%] size-4 rounded-full border-[3px] border-white/70 bg-[#fde047] shadow-[0_0_22px_rgba(253,224,71,0.72)]" />
+          <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(68vw,390px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/18">
+            <span className="absolute -right-2 top-[42%] size-3 rounded-full border-2 border-white/70 bg-[#93c5fd]" />
           </div>
           <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(46vw,270px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/20" />
-          {!step.hideBlob ? (
-            <div
-              className={`kihiw-accent-blob pointer-events-none absolute aspect-square w-[min(72vw,420px)] rounded-full ${step.blobClass} ${step.blobPos}`}
-            />
-          ) : null}
           <div className="kihiw-decor-hero relative flex h-full w-full items-end justify-center">
             <StepIllustration type={step.illustration} />
           </div>
         </div>
 
         <div className="relative z-[4] flex min-w-0 items-center px-[clamp(20px,3vw,40px)] py-[clamp(24px,4vh,40px)] min-[900px]:px-[clamp(16px,2vw,28px)] min-[900px]:py-8">
-          <div className="kihiw-glass-panel relative isolate w-full overflow-hidden rounded-[clamp(24px,2.5vw,32px)] border border-white/80 bg-[linear-gradient(155deg,rgba(255,255,255,0.98)_0%,rgba(235,244,255,0.96)_100%)] p-[clamp(22px,2.6vw,32px)] shadow-[0_30px_80px_-30px_rgba(7,26,66,0.55),inset_0_1px_0_rgba(255,255,255,1)]">
-            <div className="pointer-events-none absolute -right-14 -top-14 size-36 rounded-full bg-[#8fc4ff]/30 blur-2xl" aria-hidden />
-            <div className="pointer-events-none absolute bottom-0 left-0 h-1 w-full bg-[linear-gradient(90deg,#2563eb_0%,#60a5fa_62%,#fde047_100%)]" aria-hidden />
+          <div className="kihiw-glass-panel relative isolate w-full overflow-hidden rounded-[clamp(14px,1.5vw,18px)] border border-[#d7e1ef] bg-white p-[clamp(22px,2.6vw,32px)] shadow-[0_14px_36px_-30px_rgba(7,26,66,0.58)]">
+            <div className="pointer-events-none absolute bottom-0 left-0 h-1 w-full bg-[linear-gradient(90deg,#2563eb_0%,#60a5fa_62%,#bfdbfe_100%)]" aria-hidden />
 
             <div className="relative z-[1] flex items-start justify-between gap-3">
               <div>
@@ -206,7 +197,7 @@ function StepCard({
                   {stepNum}
                 </span>
               </div>
-              <span className="grid size-11 shrink-0 place-items-center rounded-2xl border border-[#f0ca36]/35 bg-[#fde047]/25 text-[#d6a900] shadow-[0_10px_24px_-14px_rgba(214,169,0,0.7)]">
+              <span className="grid size-11 shrink-0 place-items-center rounded-[10px] border border-[#93c5fd]/45 bg-[#eff6ff] text-[#2563eb]">
                 <SparkleDoodle className="size-6" />
               </span>
             </div>
@@ -228,7 +219,7 @@ function StepCard({
                   key={i}
                   className={`h-2 rounded-full transition-all duration-300 ${
                     i === index
-                      ? "flex-[1.55] bg-[#2563eb] shadow-[0_4px_14px_rgba(37,99,235,0.35)]"
+                      ? "flex-[1.55] bg-[#2563eb]"
                       : i < index
                         ? "flex-1 bg-[#8fc4ff]"
                         : "flex-1 bg-[#ccdbef]"
@@ -288,16 +279,16 @@ export function KidsIndividualHow({
           gsap.set(card, { transformOrigin: "50% 0%" });
           gsap.set(headlineBits(card), { y: 40, autoAlpha: 0 });
           gsap.set(glassBits(card), { y: 32, autoAlpha: 0 });
-          gsap.set(card.querySelector(".kihiw-glass-panel"), { scale: 0.9 });
+          gsap.set(card.querySelector(".kihiw-glass-panel"), { scale: 0.98 });
           const blob = card.querySelector<HTMLElement>(".kihiw-accent-blob");
           const hero = card.querySelector<HTMLElement>(".kihiw-decor-hero");
           const squiggles = card.querySelectorAll<HTMLElement>(".kihiw-squiggle");
-          if (blob) gsap.set(blob, { scale: 0.7, autoAlpha: 0 });
-          if (hero) gsap.set(hero, { y: 64, scale: 0.86, rotation: -4 });
+          if (blob) gsap.set(blob, { scale: 0.96, autoAlpha: 0 });
+          if (hero) gsap.set(hero, { y: 48, scale: 0.96, rotation: 0 });
           gsap.set(squiggles, { autoAlpha: 0, x: -24, rotation: -8 });
         });
 
-        gsap.set(cards[0], { y: 0, scale: 1, rotation: 0, filter: "blur(0px)", autoAlpha: 1 });
+        gsap.set(cards[0], { y: 0, scale: 1, rotation: 0, autoAlpha: 1 });
         gsap.set(headlineBits(cards[0]), { y: 0, autoAlpha: 1 });
         gsap.set(glassBits(cards[0]), { y: 0, autoAlpha: 1 });
         gsap.set(cards[0].querySelector(".kihiw-glass-panel"), { scale: 1 });
@@ -310,9 +301,8 @@ export function KidsIndividualHow({
         cards.slice(1).forEach((card) => {
           gsap.set(card, {
             y: "118%",
-            scale: 0.92,
-            rotation: 3,
-            filter: "blur(12px)",
+            scale: 0.99,
+            rotation: 0,
             autoAlpha: 1,
           });
         });
@@ -364,13 +354,12 @@ export function KidsIndividualHow({
 
               tl.fromTo(
                 incoming,
-                { y: "118%", scale: 0.92, rotation: 3, filter: "blur(12px)" },
+                { y: "118%", scale: 0.99, rotation: 0 },
                 {
                   y: 0,
                   scale: 1,
                   rotation: 0,
-                  filter: "blur(0px)",
-                  ease: M.easeOut,
+                  ease: "power2.out",
                   duration: stepDur,
                 },
                 label,
@@ -385,7 +374,7 @@ export function KidsIndividualHow({
               if (panel) {
                 tl.to(
                   panel,
-                  { scale: 1, ease: "back.out(1.5)", duration: stepDur * 0.72 },
+                  { scale: 1, ease: "power2.out", duration: stepDur * 0.72 },
                   `${label}+=${stepDur * 0.14}`,
                 );
               }
@@ -399,8 +388,8 @@ export function KidsIndividualHow({
               if (accentBlob) {
                 tl.fromTo(
                   accentBlob,
-                  { scale: 0.7, autoAlpha: 0 },
-                  { scale: 1, autoAlpha: 1, ease: "back.out(1.7)", duration: stepDur * 0.88 },
+                  { scale: 0.96, autoAlpha: 0 },
+                  { scale: 1, autoAlpha: 1, ease: "power2.out", duration: stepDur * 0.88 },
                   label,
                 );
               }
@@ -408,8 +397,8 @@ export function KidsIndividualHow({
               if (decorHero) {
                 tl.fromTo(
                   decorHero,
-                  { y: 64, scale: 0.86, rotation: -4 },
-                  { y: 0, scale: 1, rotation: 0, ease: M.easeOut, duration: stepDur * 0.92 },
+                  { y: 48, scale: 0.96, rotation: 0 },
+                  { y: 0, scale: 1, rotation: 0, ease: "power2.out", duration: stepDur * 0.92 },
                   `${label}+=${stepDur * 0.06}`,
                 );
               }
@@ -428,8 +417,7 @@ export function KidsIndividualHow({
                   {
                     y: -depth * STACK_PEEK,
                     scale: 1 - depth * STACK_SCALE,
-                    rotation: depth * -2,
-                    filter: `blur(${Math.min(depth * BLUR_STEP, 22)}px)`,
+                    rotation: 0,
                     autoAlpha: 1 - depth * 0.12,
                     ease: M.easeInOut,
                     duration: stepDur,
@@ -465,7 +453,7 @@ export function KidsIndividualHow({
                 if (buriedHero) {
                   tl.to(
                     buriedHero,
-                    { y: -16 * depth, scale: 1 - depth * 0.06, rotation: depth * 2, ease: "none", duration: stepDur },
+                    { y: -16 * depth, scale: 1 - depth * 0.06, rotation: 0, ease: "none", duration: stepDur },
                     label,
                   );
                 }
@@ -483,31 +471,6 @@ export function KidsIndividualHow({
           },
         });
 
-        cards.forEach((card, ci) => {
-          const blob = card.querySelector<HTMLElement>(".kihiw-accent-blob");
-          if (blob) {
-            gsap.to(blob, {
-              scale: "+=0.05",
-              duration: 3.4 + ci * 0.35,
-              repeat: -1,
-              yoyo: true,
-              ease: "sine.inOut",
-            });
-          }
-          const hero = card.querySelector<HTMLElement>(".kihiw-decor-hero");
-          if (hero) {
-            gsap.to(hero, {
-              y: "+=10",
-              rotation: "+=1.5",
-              duration: 3.1 + ci * 0.25,
-              repeat: -1,
-              yoyo: true,
-              ease: "sine.inOut",
-              delay: ci * 0.15,
-            });
-          }
-        });
-
         return pinCleanup;
       },
 
@@ -519,7 +482,7 @@ export function KidsIndividualHow({
         const cards = gsap.utils.toArray<HTMLElement>(".kihiw-mobile-card", list);
         const timelines: gsap.core.Timeline[] = [];
 
-        cards.forEach((card, index) => {
+        cards.forEach((card) => {
           const headlineBits = card.querySelectorAll<HTMLElement>(
             ".kihiw-eyebrow, .kihiw-title, .kihiw-sub",
           );
@@ -529,22 +492,19 @@ export function KidsIndividualHow({
           const panel = card.querySelector<HTMLElement>(".kihiw-glass-panel");
           const blob = card.querySelector<HTMLElement>(".kihiw-accent-blob");
           const hero = card.querySelector<HTMLElement>(".kihiw-decor-hero");
-          const direction = index % 2 === 0 ? -1 : 1;
-
           gsap.set(card, {
             y: 70,
-            x: direction * 16,
-            scale: 0.965,
-            rotation: direction * 1.2,
+            x: 0,
+            scale: 0.99,
+            rotation: 0,
             autoAlpha: 0,
-            filter: "blur(7px)",
             force3D: true,
           });
           gsap.set(headlineBits, { y: 24, autoAlpha: 0 });
           gsap.set(glassBits, { y: 18, autoAlpha: 0 });
-          if (panel) gsap.set(panel, { y: 20, scale: 0.96, autoAlpha: 0 });
+          if (panel) gsap.set(panel, { y: 20, scale: 0.99, autoAlpha: 0 });
           if (blob) gsap.set(blob, { scale: 0.84, autoAlpha: 0 });
-          if (hero) gsap.set(hero, { y: 36, scale: 0.92, rotation: direction * 2 });
+          if (hero) gsap.set(hero, { y: 36, scale: 0.97, rotation: 0 });
 
           const timeline = gsap.timeline({
             scrollTrigger: {
@@ -562,7 +522,6 @@ export function KidsIndividualHow({
               scale: 1,
               rotation: 0,
               autoAlpha: 1,
-              filter: "blur(0px)",
               duration: 1,
               ease: "none",
             })
@@ -707,7 +666,7 @@ export function KidsIndividualHow({
           <path
             ref={rocketTrailRef}
             d="M60 20 C 20 120, 100 220, 60 320 S 20 520, 60 620"
-            stroke="rgba(253,224,71,0.55)"
+            stroke="rgba(147,197,253,0.72)"
             strokeWidth="3"
             strokeDasharray="8 10"
             strokeLinecap="round"
@@ -722,8 +681,8 @@ export function KidsIndividualHow({
           <Image
             src="/rocket_no-bg.png"
             alt=""
-            width={80}
-            height={100}
+            width={784}
+            height={1349}
             className="h-auto w-full -rotate-[55deg] drop-shadow-[0_8px_20px_rgba(37,99,235,0.45)]"
             style={{ height: "auto" }}
           />

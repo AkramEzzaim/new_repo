@@ -11,7 +11,7 @@
   height: 100svh;
   overflow: hidden;
   background:
-    radial-gradient(circle at 84% 22%, rgba(245, 214, 79, 0.24), transparent 24%),
+    radial-gradient(circle at 84% 22%, rgba(147, 197, 253, 0.3), transparent 26%),
     radial-gradient(circle at 12% 76%, rgba(77, 142, 232, 0.14), transparent 28%),
     linear-gradient(180deg, #f8fbff, #dcecff);
 }
@@ -83,7 +83,7 @@
   top: clamp(230px, 32vh, 300px);
   left: 50%;
   width: min(76vw, 700px);
-  height: min(51svh, 460px);
+  height: min(48svh, 420px);
   transform: translateX(-50%);
 }
 
@@ -91,9 +91,10 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border: 2px solid rgba(37, 99, 235, 0.14);
-  border-radius: clamp(26px, 3vw, 38px);
-  box-shadow: 0 24px 64px rgba(58, 105, 179, 0.16);
+  border: 1px solid #d7e1ef;
+  border-radius: clamp(18px, 2vw, 24px);
+  background: #ffffff;
+  box-shadow: 0 18px 44px -34px rgba(7, 26, 66, 0.5);
   will-change: transform, opacity;
 }
 
@@ -108,7 +109,7 @@
   box-shadow:
     0 0 0 28px rgba(37, 99, 235, 0.045),
     0 0 0 62px rgba(37, 99, 235, 0.025);
-  content: "";
+  content: none;
   pointer-events: none;
 }
 
@@ -119,36 +120,30 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #fde047;
+  background: #93c5fd;
   box-shadow:
     -94px -220px 0 1px rgba(37, 99, 235, 0.32),
     -420px -36px 0 rgba(77, 142, 232, 0.3),
-    -260px -250px 0 1px rgba(245, 214, 79, 0.72),
+    -260px -250px 0 1px rgba(147, 197, 253, 0.72),
     38px -174px 0 rgba(37, 99, 235, 0.28),
     -510px -185px 0 rgba(77, 142, 232, 0.24);
-  content: "";
+  content: none;
   pointer-events: none;
 }
 
 .cardOne {
   z-index: 1;
-  background:
-    radial-gradient(circle at 80% 14%, rgba(245, 214, 79, 0.2), transparent 23%),
-    linear-gradient(135deg, #fff 0%, #edf6ff 52%, #dcecff 100%);
+  background: #ffffff;
 }
 
 .cardTwo {
   z-index: 2;
-  background:
-    radial-gradient(circle at 18% 100%, rgba(196, 181, 253, 0.24), transparent 28%),
-    linear-gradient(135deg, #fff 0%, #f4f2ff 48%, #e2edff 100%);
+  background: #ffffff;
 }
 
 .cardThree {
   z-index: 3;
-  background:
-    radial-gradient(circle at 86% 8%, rgba(96, 165, 250, 0.22), transparent 26%),
-    linear-gradient(135deg, #fbfdff 0%, #e8f2ff 52%, #d3e7ff 100%);
+  background: #ffffff;
 }
 
 .cardLabel {
@@ -165,11 +160,10 @@
   min-height: 38px;
   padding: 8px 13px;
   border: 1px solid rgba(37, 99, 235, 0.2);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.76);
+  border-radius: 8px;
+  background: #f4f8fd;
   color: #17356f;
-  box-shadow: 0 8px 22px rgba(58, 105, 179, 0.1);
-  backdrop-filter: blur(8px);
+  box-shadow: none;
   font-family: var(--font-inter), sans-serif;
   font-size: clamp(10px, 1vw, 12px);
   font-weight: 800;
@@ -180,12 +174,12 @@
 }
 
 .cardTwo .cardLabel {
-  background: rgba(250, 248, 255, 0.82);
+  background: #f4f8fd;
   transform: none;
 }
 
 .cardThree .cardLabel {
-  background: rgba(247, 251, 255, 0.82);
+  background: #f4f8fd;
   transform: none;
 }
 
@@ -193,8 +187,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #fde047;
-  box-shadow: 0 0 12px rgba(253, 224, 71, 0.78);
+  background: #93c5fd;
+  box-shadow: none;
 }
 
 .cardBody {
@@ -211,10 +205,10 @@
   height: clamp(25px, 2.6vw, 34px);
   padding: 12px;
   border: 1px solid rgba(37, 99, 235, 0.2);
-  border-radius: 18px;
+  border-radius: 12px;
   color: #2563eb;
-  background: rgba(255, 255, 255, 0.76);
-  box-shadow: 0 12px 30px rgba(58, 105, 179, 0.12);
+  background: #eef5ff;
+  box-shadow: none;
   stroke-width: 1.7;
 }
 

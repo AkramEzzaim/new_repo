@@ -11,7 +11,7 @@
   height: 100svh;
   overflow: hidden;
   background:
-    radial-gradient(circle at 86% 18%, rgba(245, 214, 79, 0.3), transparent 24%),
+    radial-gradient(circle at 86% 18%, rgba(147, 197, 253, 0.34), transparent 26%),
     radial-gradient(circle at 12% 86%, rgba(77, 142, 232, 0.2), transparent 30%),
     linear-gradient(180deg, #f8fbff 0%, #e5f1ff 100%);
 }
@@ -21,7 +21,7 @@
   inset: 0;
   background-image:
     radial-gradient(circle at 12% 18%, #4d8ee8 0 1px, transparent 2px),
-    radial-gradient(circle at 82% 26%, #e8bf28 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 26%, #93c5fd 0 1px, transparent 2px),
     radial-gradient(circle at 42% 76%, #77aef2 0 1.5px, transparent 2.5px),
     radial-gradient(circle at 68% 62%, #2563eb 0 1px, transparent 2px);
   background-size: 320px 270px, 480px 360px, 410px 330px, 370px 290px;
@@ -88,19 +88,17 @@
   gap: clamp(18px, 3vw, 34px);
   height: clamp(132px, 17vh, 168px);
   padding: clamp(20px, 3vw, 30px);
-  border: 1px solid rgba(37, 99, 235, 0.16);
-  border-radius: 28px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(226, 240, 255, 0.98)) !important;
-  box-shadow:
-    0 24px 54px rgba(50, 100, 171, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  border: 1px solid #d7e1ef;
+  border-radius: 18px;
+  background: #ffffff !important;
+  box-shadow: 0 16px 40px -32px rgba(7, 26, 66, 0.52);
   color: #071a42;
   will-change: transform, opacity;
 }
 
 .card:nth-child(even) {
-  border-color: rgba(224, 183, 30, 0.26);
-  background: linear-gradient(135deg, #fff 0%, #fffdf5 62%, #fff4b8 100%) !important;
+  border-color: #d7e1ef;
+  background: #ffffff !important;
 }
 
 .card::after {
@@ -108,12 +106,12 @@
   inset: 0;
   border-radius: inherit;
   background: radial-gradient(circle at 10% 0%, rgba(77, 142, 232, 0.14), transparent 48%);
-  content: "";
+  content: none;
   pointer-events: none;
 }
 
 .card:nth-child(even)::after {
-  background: radial-gradient(circle at 10% 0%, rgba(245, 214, 79, 0.22), transparent 48%);
+  background: radial-gradient(circle at 10% 0%, rgba(147, 197, 253, 0.24), transparent 48%);
 }
 
 .icon {
@@ -124,16 +122,16 @@
   height: clamp(52px, 6vw, 68px);
   place-items: center;
   border: 1px solid rgba(37, 99, 235, 0.16);
-  border-radius: 20px;
-  background: rgba(219, 234, 254, 0.76);
+  border-radius: 12px;
+  background: #eef5ff;
   color: #2563eb;
-  box-shadow: 0 10px 24px rgba(54, 108, 184, 0.1);
+  box-shadow: none;
 }
 
 .card:nth-child(even) .icon {
-  border-color: rgba(224, 183, 30, 0.24);
-  background: rgba(253, 224, 71, 0.24);
-  color: #17356f;
+  border-color: rgba(37, 99, 235, 0.16);
+  background: #eef5ff;
+  color: #2563eb;
 }
 
 .icon svg {
@@ -156,7 +154,7 @@
 }
 
 .card:nth-child(even) .cardEyebrow {
-  color: rgba(133, 98, 0, 0.74);
+  color: rgba(30, 100, 216, 0.72);
 }
 
 .card h3 {

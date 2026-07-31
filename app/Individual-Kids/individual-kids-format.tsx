@@ -178,9 +178,9 @@ export function IndividualKidsFormat() {
           });
           gsap.set(cards, {
             y: 68,
-            x: (index) => (index % 2 === 0 ? -12 : 12),
-            scale: 0.96,
-            rotation: (index) => (index % 2 === 0 ? -1.4 : 1.4),
+            x: 0,
+            scale: 0.985,
+            rotation: 0,
             autoAlpha: 0,
             transformOrigin: "50% 72%",
             force3D: true,

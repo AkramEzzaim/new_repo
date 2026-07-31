@@ -14,7 +14,7 @@
   overflow: hidden;
   background:
     radial-gradient(circle at 72% 34%, rgba(77, 142, 232, 0.16), transparent 24%),
-    radial-gradient(circle at 10% 74%, rgba(245, 214, 79, 0.2), transparent 27%),
+    radial-gradient(circle at 10% 74%, rgba(147, 197, 253, 0.28), transparent 29%),
     linear-gradient(180deg, #f8fbff 0%, #eaf4ff 62%, #dcecff 100%);
 }
 
@@ -48,7 +48,7 @@
   background-image:
     radial-gradient(circle at 12% 18%, #2f73e8 0 1px, transparent 2px),
     radial-gradient(circle at 42% 72%, #6aa3ec 0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 77% 14%, #e7ba20 0 1px, transparent 2px),
+    radial-gradient(circle at 77% 14%, #93c5fd 0 1px, transparent 2px),
     radial-gradient(circle at 90% 62%, #2563eb 0 1px, transparent 2px),
     radial-gradient(circle at 24% 86%, #79aeea 0 1px, transparent 2px);
   background-size: 340px 260px, 420px 340px, 520px 390px, 380px 310px, 460px 370px;
@@ -228,10 +228,10 @@
   width: 28px;
   height: 28px;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.94);
+  border: 2px solid #ffffff;
   border-radius: 50%;
   background: #2563eb;
-  box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.14), 0 10px 24px rgba(77, 142, 232, 0.26);
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.22);
   transform: translateX(-50%);
 }
 
@@ -239,7 +239,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #fde047;
+  background: #bfdbfe;
 }
 
 .cardPanel {
@@ -247,13 +247,10 @@
   inset: 30px 0 0;
   overflow: hidden;
   padding: clamp(36px, 4.5vw, 62px);
-  border: 1px solid rgba(37, 99, 235, 0.16);
-  border-radius: 30px;
-  background:
-    radial-gradient(circle at 85% 6%, rgba(77, 142, 232, 0.14), transparent 24%),
-    rgba(255, 255, 255, 0.82);
-  box-shadow: 0 24px 60px rgba(58, 105, 179, 0.14);
-  backdrop-filter: blur(10px);
+  border: 1px solid #d7e1ef;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 18px 44px -34px rgba(7, 26, 66, 0.5);
 }
 
 .cardPanel::after {
@@ -265,14 +262,12 @@
   border: 1px dashed rgba(37, 99, 235, 0.2);
   border-radius: 50%;
   box-shadow: 0 0 0 24px rgba(37, 99, 235, 0.03);
-  content: "";
+  content: none;
 }
 
 .priceCard .cardPanel {
-  border-color: rgba(213, 167, 0, 0.28);
-  background:
-    radial-gradient(circle at 85% 6%, rgba(245, 214, 79, 0.24), transparent 24%),
-    rgba(255, 253, 241, 0.9);
+  border-color: rgba(37, 99, 235, 0.22);
+  background: #f9fbff;
 }
 
 .cardTopline {
@@ -299,9 +294,9 @@
   height: 28px;
   padding: 13px;
   border: 1px solid rgba(37, 99, 235, 0.18);
-  border-radius: 16px;
+  border-radius: 10px;
   color: #2563eb;
-  background: rgba(220, 236, 255, 0.72);
+  background: #eef5ff;
 }
 
 .cardPanel h3 {
@@ -328,7 +323,7 @@
 
 .priceCard .cardTopline,
 .priceCard .cardPanel p {
-  color: #8a6500;
+  color: #1e64d8;
 }
 
 .astronaut {

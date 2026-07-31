@@ -18,17 +18,15 @@ import styles from "./individual-kids-fit.module.css";
 registerGsap();
 
 const CHILD_POINTS = [
-  "benefits from more individual attention",
-  "needs support at a very specific level or pace",
-  "is not ready for the group environment yet",
-  "needs flexibility around scheduling",
-  "would progress better with a personalised focus",
+  "more individual attention",
+  "the right pace and level",
+  "flexible scheduling",
 ] as const;
 
 const PARENT_POINTS = [
-  "more control over pace",
-  "more tailored lesson focus",
-  "a format that adapts directly to the child",
+  "a pace that suits them",
+  "focus on current needs",
+  "lessons that adapt",
 ] as const;
 
 function PointList({ points }: { points: readonly string[] }) {
@@ -61,15 +59,15 @@ export function IndividualKidsFit() {
 
       mm.add(MQ.desktop, () => {
         const landingY = [0, 34, 68];
-        const landingRotation = [-1.6, 1.25, -0.7];
+        const landingRotation = [0, 0, 0];
         const fromBottom = () => window.innerHeight * 0.72;
 
         cards.forEach((card, index) => {
           gsap.set(card, {
             y: fromBottom,
-            x: index === 1 ? 20 : index === 2 ? -16 : 0,
-            rotation: landingRotation[index] + (index % 2 ? 4 : -4),
-            scale: 0.975,
+            x: 0,
+            rotation: 0,
+            scale: 0.99,
             autoAlpha: 1,
             transformOrigin: "50% 10%",
             force3D: true,
@@ -94,7 +92,7 @@ export function IndividualKidsFit() {
 
         timeline.addLabel("second-card");
         timeline.to(cards[0], {
-          y: -10, scale: 0.965, rotation: -2.1, duration: 1.35, ease: "none",
+          y: -10, scale: 0.975, rotation: 0, duration: 1.35, ease: "none",
         }, "second-card");
         timeline.to(cards[1], {
           y: landingY[1], x: 0, rotation: landingRotation[1], scale: 1, autoAlpha: 1,
@@ -104,10 +102,10 @@ export function IndividualKidsFit() {
 
         timeline.addLabel("third-card");
         timeline.to(cards[0], {
-          y: -20, scale: 0.93, rotation: -2.5, duration: 1.35, ease: "none",
+          y: -20, scale: 0.95, rotation: 0, duration: 1.35, ease: "none",
         }, "third-card");
         timeline.to(cards[1], {
-          y: 24, scale: 0.968, rotation: 1.8, duration: 1.35, ease: "none",
+          y: 24, scale: 0.975, rotation: 0, duration: 1.35, ease: "none",
         }, "third-card");
         timeline.to(cards[2], {
           y: landingY[2], x: 0, rotation: landingRotation[2], scale: 1, autoAlpha: 1,
@@ -160,9 +158,9 @@ export function IndividualKidsFit() {
 
           gsap.set(cards, {
             y: 72,
-            x: (index) => [-14, 14, -10][index] ?? 0,
-            rotation: (index) => [-1.8, 1.6, -1.2][index] ?? 0,
-            scale: 0.96,
+            x: 0,
+            rotation: 0,
+            scale: 0.985,
             autoAlpha: 0,
             transformOrigin: "50% 16%",
             force3D: true,
@@ -223,7 +221,7 @@ export function IndividualKidsFit() {
               <div className={styles.cardBody}>
                 <LuUserRound className={styles.cardIcon} aria-hidden />
                 <p className={styles.cardIndex}>01</p>
-                <h3>A lesson rhythm built more closely around them.</h3>
+                <h3>Built around your child.</h3>
                 <PointList points={CHILD_POINTS} />
               </div>
             </article>
@@ -237,7 +235,7 @@ export function IndividualKidsFit() {
               <div className={styles.cardBody}>
                 <LuSlidersHorizontal className={styles.cardIcon} aria-hidden />
                 <p className={styles.cardIndex}>02</p>
-                <h3>More control where personal attention matters.</h3>
+                <h3>More clarity and control.</h3>
                 <PointList points={PARENT_POINTS} />
               </div>
             </article>
@@ -251,12 +249,12 @@ export function IndividualKidsFit() {
               <div className={styles.cardBody}>
                 <LuRoute className={styles.cardIcon} aria-hidden />
                 <p className={styles.cardIndex}>03</p>
-                <h3>Choose 1:1 when the route needs to be more personal.</h3>
+                <h3>Choose the right learning path.</h3>
                 <p className={styles.comparison}>
-                  Want the main structured path with small-group rhythm and social learning? The Kids English Course is usually the better first option.
+                  Prefer group learning? Explore the Kids English Course.
                 </p>
                 <Link href="/groupe_kids" className={styles.courseLink}>
-                  Explore the group course <LuArrowUpRight aria-hidden />
+                  View group course <LuArrowUpRight aria-hidden />
                 </Link>
                 <div className={styles.cardActions}>
                   <Button variant="primary" href="#enroll">Enroll Now</Button>

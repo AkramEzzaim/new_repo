@@ -33,14 +33,14 @@ export function KidsIndividualFaq() {
           </p>
         </div>
 
-        <ul className="mt-[clamp(36px,4vw,52px)] m-0 flex list-none flex-col gap-3 p-0">
+        <ul className="mt-[clamp(36px,4vw,52px)] m-0 flex list-none flex-col gap-2.5 p-0">
           {KIP_FAQ.map((item, i) => {
             const isOpen = open === i;
             return (
               <li
                 key={item.q}
                 data-reveal
-                className="overflow-hidden rounded-[18px] border border-[rgba(10,15,76,0.08)] bg-white/80 backdrop-blur-sm"
+                className="overflow-hidden rounded-xl border border-[#d7e1ef] bg-white shadow-[0_10px_28px_-26px_rgba(7,26,66,0.5)]"
               >
                 <button
                   type="button"
@@ -52,7 +52,7 @@ export function KidsIndividualFaq() {
                     {item.q}
                   </span>
                   <span
-                    className={`grid size-7 shrink-0 place-items-center rounded-full bg-[rgba(37,99,235,0.08)] text-primary transition-transform duration-300 ${
+                    className={`grid size-7 shrink-0 place-items-center rounded-lg border border-[rgba(37,99,235,0.12)] bg-[#f4f8fd] text-primary transition-transform duration-200 ${
                       isOpen ? "rotate-45" : "rotate-0"
                     }`}
                   >
@@ -60,7 +60,7 @@ export function KidsIndividualFaq() {
                   </span>
                 </button>
                 <div
-                  className={`grid transition-all duration-300 ease-out ${
+                  className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
                     isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}
                 >

@@ -7,7 +7,7 @@ import styles from "./individual-kids-targets.module.css";
 
 registerGsap();
 
-const CARD_ROTATIONS = [-1.5, 1.2, -0.9, 1.4, -1.2, 0.8] as const;
+const CARD_ROTATIONS = [0, 0, 0, 0, 0, 0] as const;
 
 export function IndividualKidsTargets() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -31,7 +31,7 @@ export function IndividualKidsTargets() {
           gsap.set(card, {
             y: index === 0 ? 0 : fromBottom,
             scale: index === 0 ? 1 : 0.96,
-            rotation: index === 0 ? CARD_ROTATIONS[0] : 4,
+            rotation: 0,
             autoAlpha: 1,
             transformOrigin: "50% 8%",
             force3D: true,
@@ -61,7 +61,7 @@ export function IndividualKidsTargets() {
               {
                 y: -depth * 12,
                 scale: 1 - depth * 0.035,
-                rotation: (CARD_ROTATIONS[previousIndex] ?? 0) - depth * 0.7,
+                rotation: 0,
                 autoAlpha: Math.max(0.55, 1 - depth * 0.08),
                 duration: 1.15,
                 ease: "none",
@@ -72,11 +72,11 @@ export function IndividualKidsTargets() {
 
           timeline.fromTo(
             cards[index],
-            { y: fromBottom, scale: 0.96, rotation: 4, autoAlpha: 1 },
+            { y: fromBottom, scale: 0.98, rotation: 0, autoAlpha: 1 },
             {
               y: index * 12,
               scale: 1,
-              rotation: CARD_ROTATIONS[index] ?? 0,
+              rotation: 0,
               autoAlpha: 1,
               duration: 1.15,
               ease: "none",
@@ -103,7 +103,7 @@ export function IndividualKidsTargets() {
         const closing = stage.querySelector<HTMLElement>(`.${styles.closing}`);
         const timelines: gsap.core.Timeline[] = [];
 
-        gsap.set(headerBits, { y: 24, autoAlpha: 0, filter: "blur(6px)" });
+        gsap.set(headerBits, { y: 24, autoAlpha: 0 });
         const headerTimeline = gsap.timeline({
           scrollTrigger: {
             trigger: stage,
@@ -115,22 +115,19 @@ export function IndividualKidsTargets() {
         headerTimeline.to(headerBits, {
           y: 0,
           autoAlpha: 1,
-          filter: "blur(0px)",
           stagger: 0.08,
           duration: 1,
           ease: "none",
         });
         timelines.push(headerTimeline);
 
-        cards.forEach((card, index) => {
-          const direction = index % 2 === 0 ? -1 : 1;
+        cards.forEach((card) => {
           gsap.set(card, {
             y: 64,
-            x: direction * 18,
-            scale: 0.965,
-            rotation: direction * 1.8,
+            x: 0,
+            scale: 0.985,
+            rotation: 0,
             autoAlpha: 0,
-            filter: "blur(7px)",
             transformOrigin: "50% 70%",
             force3D: true,
           });
@@ -150,7 +147,6 @@ export function IndividualKidsTargets() {
             scale: 1,
             rotation: 0,
             autoAlpha: 1,
-            filter: "blur(0px)",
             duration: 1,
             ease: "none",
           });
@@ -158,7 +154,7 @@ export function IndividualKidsTargets() {
         });
 
         if (closing) {
-          gsap.set(closing, { y: 28, autoAlpha: 0, filter: "blur(6px)" });
+          gsap.set(closing, { y: 28, autoAlpha: 0 });
           const closingTimeline = gsap.timeline({
             scrollTrigger: {
               trigger: closing,
@@ -170,7 +166,6 @@ export function IndividualKidsTargets() {
           closingTimeline.to(closing, {
             y: 0,
             autoAlpha: 1,
-            filter: "blur(0px)",
             duration: 1,
             ease: "none",
           });

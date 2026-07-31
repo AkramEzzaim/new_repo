@@ -38,7 +38,6 @@ export function IndividualKidsPlatform() {
           x: 0,
           y: 0,
           rotation: 0,
-          scale: 1,
           autoAlpha: 1,
           transformOrigin: "50% 88%",
           force3D: true,
@@ -48,7 +47,6 @@ export function IndividualKidsPlatform() {
           x: 0,
           y: () => Math.max(window.innerHeight * 0.95, 720),
           rotation: 0,
-          scale: 0.9,
           autoAlpha: 0,
           transformOrigin: "50% 88%",
           force3D: true,
@@ -62,15 +60,12 @@ export function IndividualKidsPlatform() {
         const leftXTo = gsap.quickTo(leftCard, "x", { duration: 0.9, ease: "power2.out" });
         const leftYTo = gsap.quickTo(leftCard, "y", { duration: 0.9, ease: "power2.out" });
         const leftRotateTo = gsap.quickTo(leftCard, "rotation", { duration: 0.9, ease: "power2.out" });
-        const leftScaleTo = gsap.quickTo(leftCard, "scale", { duration: 0.9, ease: "power2.out" });
         const leftOpacityTo = gsap.quickTo(leftCard, "opacity", { duration: 0.48, ease: "power1.out" });
         const rightXTo = gsap.quickTo(rightCard, "x", { duration: 0.9, ease: "power2.out" });
         const rightYTo = gsap.quickTo(rightCard, "y", { duration: 0.9, ease: "power2.out" });
         const rightRotateTo = gsap.quickTo(rightCard, "rotation", { duration: 0.9, ease: "power2.out" });
-        const rightScaleTo = gsap.quickTo(rightCard, "scale", { duration: 0.9, ease: "power2.out" });
         const rightOpacityTo = gsap.quickTo(rightCard, "opacity", { duration: 0.48, ease: "power1.out" });
         const frontYTo = gsap.quickTo(frontCard, "y", { duration: 0.9, ease: "power2.out" });
-        const frontScaleTo = gsap.quickTo(frontCard, "scale", { duration: 0.9, ease: "power2.out" });
 
         const renderDeck = (progress: number, immediate = false) => {
           // Give the yellow card a short reading beat, then open the deck
@@ -82,21 +77,16 @@ export function IndividualKidsPlatform() {
           const leftVars = {
             x: -distance * leftProgress,
             y: below + (26 - below) * leftProgress,
-            rotation: -17 * leftProgress,
-            scale: 0.9 + 0.06 * leftProgress,
+            rotation: -7 * leftProgress,
             opacity: leftProgress > 0 ? 1 : 0,
           };
           const rightVars = {
             x: distance * rightProgress,
             y: below + (30 - below) * rightProgress,
-            rotation: 17 * rightProgress,
-            scale: 0.9 + 0.06 * rightProgress,
+            rotation: 7 * rightProgress,
             opacity: rightProgress > 0 ? 1 : 0,
           };
-          const frontVars = {
-            y: -12 * rightProgress,
-            scale: 1 + 0.015 * rightProgress,
-          };
+          const frontVars = { y: -12 * rightProgress };
 
           if (immediate) {
             gsap.set(leftCard, { ...leftVars, visibility: leftProgress > 0 ? "visible" : "hidden" });
@@ -110,15 +100,12 @@ export function IndividualKidsPlatform() {
           leftXTo(leftVars.x);
           leftYTo(leftVars.y);
           leftRotateTo(leftVars.rotation);
-          leftScaleTo(leftVars.scale);
           leftOpacityTo(leftVars.opacity);
           rightXTo(rightVars.x);
           rightYTo(rightVars.y);
           rightRotateTo(rightVars.rotation);
-          rightScaleTo(rightVars.scale);
           rightOpacityTo(rightVars.opacity);
           frontYTo(frontVars.y);
-          frontScaleTo(frontVars.scale);
         };
 
         const trigger = ScrollTrigger.create({
@@ -135,9 +122,9 @@ export function IndividualKidsPlatform() {
         return () => {
           trigger.kill();
           [
-            leftXTo, leftYTo, leftRotateTo, leftScaleTo, leftOpacityTo,
-            rightXTo, rightYTo, rightRotateTo, rightScaleTo, rightOpacityTo,
-            frontYTo, frontScaleTo,
+            leftXTo, leftYTo, leftRotateTo, leftOpacityTo,
+            rightXTo, rightYTo, rightRotateTo, rightOpacityTo,
+            frontYTo,
           ].forEach((quickTo) => quickTo.tween.kill());
         };
       });
@@ -153,14 +140,14 @@ export function IndividualKidsPlatform() {
 
           gsap.set(cards, { clearProps: "all" });
 
-          const reveals = cards.map((card, index) =>
+          const reveals = cards.map((card) =>
             gsap.fromTo(
               card,
               {
                 autoAlpha: 0,
                 y: 72,
-                scale: 0.965,
-                rotation: index % 2 === 0 ? -1.25 : 1.25,
+                scale: 0.99,
+                rotation: 0,
               },
               {
                 autoAlpha: 1,
