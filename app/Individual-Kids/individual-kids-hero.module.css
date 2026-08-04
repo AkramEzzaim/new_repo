@@ -56,7 +56,7 @@
   width: 100%;
   min-height: 100%;
   grid-template-rows: auto 1fr;
-  padding-top: clamp(126px, 13vh, 150px);
+  padding-top: clamp(166px, 17vh, 190px);
   padding-bottom: 0;
 }
 
@@ -370,28 +370,6 @@
   content: "";
 }
 
-.supportLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 14px;
-  color: #071a42;
-  font-family: var(--font-inter), sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.supportLink svg {
-  width: 14px;
-  height: 14px;
-  transition: transform 180ms ease;
-}
-
-.supportLink:hover svg {
-  transform: translate(3px, 3px);
-}
-
 @keyframes kidArrive {
   0% {
     opacity: 0;
@@ -547,8 +525,8 @@
   }
 
   .rail {
-    padding-top: 108px;
-    padding-bottom: 42px;
+    padding-top: 96px;
+    padding-bottom: 36px;
   }
 
   .heroIntro {
@@ -556,9 +534,13 @@
   }
 
   .title {
-    margin-top: 30px;
-    font-size: clamp(39px, 11.4vw, 55px);
-    line-height: 0.98;
+    margin-top: 18px;
+    font-size: clamp(38px, 10.8vw, 52px);
+    line-height: 1;
+  }
+
+  .titleLine {
+    display: block;
   }
 
   .subheadline {
@@ -571,16 +553,16 @@
   }
 
   .heroStage {
-    gap: 30px;
-    margin-top: 30px;
+    gap: 22px;
+    margin-top: 24px;
   }
 
   .centerVisual {
-    min-height: 390px;
+    min-height: 340px;
   }
 
   .kidVisual {
-    width: min(82vw, 320px);
+    width: min(82vw, 300px);
   }
 
   .pricing {
@@ -588,23 +570,30 @@
   }
 
   .priceCard {
-    min-height: 104px;
+    min-height: 94px;
+    align-items: center;
+    flex-direction: row;
   }
 
   .supportRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: auto;
     gap: 9px;
+  }
+
+  .supportRow span {
+    justify-content: center;
   }
 }
 
 @media (max-width: 479px) {
   .supportRow {
     align-items: stretch;
-    flex-direction: column;
   }
 
   .priceCard {
-    align-items: flex-start;
+    align-items: center;
   }
 }
 

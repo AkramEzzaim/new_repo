@@ -1,8 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
-import { LuArrowDownRight, LuClock3, LuUserRound } from "react-icons/lu";
+import { LuClock3, LuUserRound } from "react-icons/lu";
 import { Button } from "@/components/core/button";
 import { PageRail } from "@/components/core/page-rail";
+import { SplitText, SUB_SPLIT, TITLE_SPLIT } from "@/components/core/split-text";
 import { SiteHeader } from "@/components/layout/site-header";
 import kidHeroImage from "@/components/features/kids-hub/img/Kid_wearing_blue_pants_hoodie_202607241507.png";
 import lightSpaceBackground from "@/public/individual-kids/hero-space-light-v2.png";
@@ -32,17 +32,29 @@ export function IndividualKidsHero() {
         <PageRail className={styles.rail}>
           <div className={styles.heroIntro}>
             <h1 className={styles.title}>
+              <SplitText
+                {...TITLE_SPLIT}
+                tag="span"
+                text="English lessons,"
+                className={styles.titleLine}
+              />
               <span className={styles.titleLine}>
-                English lessons,
-              </span>
-              <span className={styles.titleLine}>
-                built around <strong className={styles.titleAccent}>your child.</strong>
+                <SplitText {...TITLE_SPLIT} tag="span" text="built around" />{" "}
+                <SplitText
+                  {...TITLE_SPLIT}
+                  tag="span"
+                  text="your child."
+                  className={styles.titleAccent}
+                />
               </span>
             </h1>
 
-            <p className={styles.subheadline}>
-              Flexible one-to-one support, matched to their pace and goals.
-            </p>
+            <SplitText
+              {...SUB_SPLIT}
+              tag="p"
+              text="Flexible one-to-one support, matched to their pace and goals."
+              className={styles.subheadline}
+            />
 
             <div className={styles.actions}>
               <Button variant="primary" href="#enroll">
@@ -53,9 +65,6 @@ export function IndividualKidsHero() {
               </Button>
             </div>
 
-            <Link href="#private-fit" className={styles.supportLink}>
-              Need help choosing? <LuArrowDownRight aria-hidden />
-            </Link>
           </div>
 
           <div className={styles.heroStage}>
@@ -73,7 +82,7 @@ export function IndividualKidsHero() {
                     src={kidHeroImage}
                     alt=""
                     priority
-                    sizes="(max-width: 899px) 0px, 24vw"
+                    sizes="(max-width: 699px) 82vw, (max-width: 899px) 45vw, 24vw"
                     className={styles.kidImage}
                     draggable={false}
                   />

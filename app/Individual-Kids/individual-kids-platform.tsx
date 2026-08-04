@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { LuArrowUpRight, LuBookOpenCheck, LuRoute, LuSparkles } from "react-icons/lu";
+import { SplitText, SUB_SPLIT, TITLE_SPLIT } from "@/components/core/split-text";
 import { KIP_PLATFORM_GAINS } from "@/components/features/kids-individual/_kids-individual-data";
 import { gsap, MQ, registerGsap, ScrollTrigger, useGSAP } from "@/lib/motion";
 import styles from "./individual-kids-platform.module.css";
@@ -32,100 +33,39 @@ export function IndividualKidsPlatform() {
       const mm = gsap.matchMedia();
 
       mm.add(MQ.desktop, () => {
-        const [frontCard, leftCard, rightCard] = cards;
-
-        gsap.set(frontCard, {
+        gsap.set(cards, {
           x: 0,
-          y: 0,
+          y: 18,
           rotation: 0,
-          autoAlpha: 1,
-          transformOrigin: "50% 88%",
-          force3D: true,
-        });
-
-        gsap.set([leftCard, rightCard], {
-          x: 0,
-          y: () => Math.max(window.innerHeight * 0.95, 720),
-          rotation: 0,
+          scale: 0.99,
           autoAlpha: 0,
-          transformOrigin: "50% 88%",
+          transformOrigin: "50% 50%",
           force3D: true,
         });
 
-        const fanDistance = () => Math.min(260, Math.max(170, window.innerWidth * 0.17));
-
-        const clamp = gsap.utils.clamp(0, 1);
-        const startY = () => Math.max(window.innerHeight * 0.95, 720);
-
-        const leftXTo = gsap.quickTo(leftCard, "x", { duration: 0.9, ease: "power2.out" });
-        const leftYTo = gsap.quickTo(leftCard, "y", { duration: 0.9, ease: "power2.out" });
-        const leftRotateTo = gsap.quickTo(leftCard, "rotation", { duration: 0.9, ease: "power2.out" });
-        const leftOpacityTo = gsap.quickTo(leftCard, "opacity", { duration: 0.48, ease: "power1.out" });
-        const rightXTo = gsap.quickTo(rightCard, "x", { duration: 0.9, ease: "power2.out" });
-        const rightYTo = gsap.quickTo(rightCard, "y", { duration: 0.9, ease: "power2.out" });
-        const rightRotateTo = gsap.quickTo(rightCard, "rotation", { duration: 0.9, ease: "power2.out" });
-        const rightOpacityTo = gsap.quickTo(rightCard, "opacity", { duration: 0.48, ease: "power1.out" });
-        const frontYTo = gsap.quickTo(frontCard, "y", { duration: 0.9, ease: "power2.out" });
-
-        const renderDeck = (progress: number, immediate = false) => {
-          // Give the yellow card a short reading beat, then open the deck
-          // without making the pinned section feel longer than the story.
-          const leftProgress = clamp((progress - 0.25) / 0.27);
-          const rightProgress = clamp((progress - 0.53) / 0.27);
-          const distance = fanDistance();
-          const below = startY();
-          const leftVars = {
-            x: -distance * leftProgress,
-            y: below + (26 - below) * leftProgress,
-            rotation: -7 * leftProgress,
-            opacity: leftProgress > 0 ? 1 : 0,
-          };
-          const rightVars = {
-            x: distance * rightProgress,
-            y: below + (30 - below) * rightProgress,
-            rotation: 7 * rightProgress,
-            opacity: rightProgress > 0 ? 1 : 0,
-          };
-          const frontVars = { y: -12 * rightProgress };
-
-          if (immediate) {
-            gsap.set(leftCard, { ...leftVars, visibility: leftProgress > 0 ? "visible" : "hidden" });
-            gsap.set(rightCard, { ...rightVars, visibility: rightProgress > 0 ? "visible" : "hidden" });
-            gsap.set(frontCard, frontVars);
-            return;
-          }
-
-          if (leftProgress > 0) leftCard.style.visibility = "visible";
-          if (rightProgress > 0) rightCard.style.visibility = "visible";
-          leftXTo(leftVars.x);
-          leftYTo(leftVars.y);
-          leftRotateTo(leftVars.rotation);
-          leftOpacityTo(leftVars.opacity);
-          rightXTo(rightVars.x);
-          rightYTo(rightVars.y);
-          rightRotateTo(rightVars.rotation);
-          rightOpacityTo(rightVars.opacity);
-          frontYTo(frontVars.y);
-        };
-
-        const trigger = ScrollTrigger.create({
-          trigger: section,
-          start: "top top",
-          end: "bottom bottom",
-          invalidateOnRefresh: true,
-          onUpdate: (self) => renderDeck(self.progress),
-          onRefresh: (self) => renderDeck(self.progress, true),
+        const reveal = gsap.timeline({
+          scrollTrigger: {
+            trigger: deck,
+            start: "top 88%",
+            end: "top 38%",
+            scrub: 0.25,
+            invalidateOnRefresh: true,
+          },
         });
 
-        renderDeck(trigger.progress, true);
+        cards.forEach((card, index) => {
+          reveal.to(card, {
+            y: 0,
+            scale: 1,
+            autoAlpha: 1,
+            duration: 0.28,
+            ease: "none",
+          }, index * 0.36);
+        });
 
         return () => {
-          trigger.kill();
-          [
-            leftXTo, leftYTo, leftRotateTo, leftOpacityTo,
-            rightXTo, rightYTo, rightRotateTo, rightOpacityTo,
-            frontYTo,
-          ].forEach((quickTo) => quickTo.tween.kill());
+          reveal.scrollTrigger?.kill();
+          reveal.kill();
         };
       });
 
@@ -145,8 +85,8 @@ export function IndividualKidsPlatform() {
               card,
               {
                 autoAlpha: 0,
-                y: 72,
-                scale: 0.99,
+                y: 18,
+                scale: 0.995,
                 rotation: 0,
               },
               {
@@ -154,12 +94,12 @@ export function IndividualKidsPlatform() {
                 y: 0,
                 scale: 1,
                 rotation: 0,
-                duration: 0.82,
-                ease: "power3.out",
+                ease: "none",
                 scrollTrigger: {
                   trigger: card,
-                  start: "top 88%",
-                  once: true,
+                  start: "top 92%",
+                  end: "top 70%",
+                  scrub: 0.25,
                   invalidateOnRefresh: true,
                 },
               },
@@ -193,8 +133,18 @@ export function IndividualKidsPlatform() {
 
         <header className={styles.header}>
           <p>06 / The platform</p>
-          <h2>Personal, but<br /><span>never improvised.</span></h2>
-          <div>One-to-one should still feel organised—for both the child and the parent.</div>
+          <h2>
+            <SplitText {...TITLE_SPLIT} tag="span" textAlign="left" text="Personal, but" className="!block" />
+            <SplitText {...TITLE_SPLIT} tag="span" textAlign="left" text="never improvised." className="!block" />
+          </h2>
+          <div>
+            <SplitText
+              {...SUB_SPLIT}
+              tag="span"
+              textAlign="left"
+              text="One-to-one should still feel organised—for both the child and the parent."
+            />
+          </div>
         </header>
 
         <div ref={deckRef} className={styles.deck} aria-label="What parents gain">
@@ -211,7 +161,6 @@ export function IndividualKidsPlatform() {
                   <span>{String(index + 1).padStart(2, "0")}</span>
                   <Icon aria-hidden />
                 </div>
-                <div className={styles.orbit} aria-hidden><i /></div>
                 <div className={styles.cardCopy}>
                   <p>What parents gain</p>
                   <h3>{gain.label}</h3>
@@ -224,7 +173,6 @@ export function IndividualKidsPlatform() {
           })}
         </div>
 
-        <p className={styles.instruction}>Keep scrolling to open the deck</p>
       </div>
     </section>
   );

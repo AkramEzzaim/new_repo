@@ -123,13 +123,13 @@
 
 @media (max-width: 599px) {
   .rocketScene {
-    width: 115%;
-    margin-inline: -7.5%;
+    width: 108%;
+    margin-inline: -4%;
   }
 
   .rocketEntrance {
-    right: -13%;
-    width: 124%;
+    right: -9%;
+    width: 116%;
   }
 }
 

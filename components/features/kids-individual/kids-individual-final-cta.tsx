@@ -5,9 +5,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/core/button";
 import { LEVEL_TEST_HREF } from "@/lib/level-test-href";
-import { HedCursorEntry } from "@/components/core/hed-cursor-entry";
 import { PageRail } from "@/components/core/page-rail";
-import ScrollReveal from "@/components/core/scroll-reveal";
+import { SplitText, SUB_SPLIT, TITLE_SPLIT } from "@/components/core/split-text";
 import kidHeroImage from "@/components/features/kids-hub/img/KID-HERO.png";
 import {
   KidsStarShineStyles,
@@ -27,7 +26,6 @@ export function KidsIndividualFinalCta({
 }) {
   const root = useScrollReveal<HTMLElement>();
   const rocketSceneRef = useRef<HTMLDivElement>(null);
-  const [subPlay, setSubPlay] = useState(false);
   const [rocketVisible, setRocketVisible] = useState(false);
   const isLight = appearance === "light";
 
@@ -85,8 +83,8 @@ export function KidsIndividualFinalCta({
             : "min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(240px,360px)]"
         }`}
       >
-        <div data-reveal className="min-w-0 text-center min-[900px]:text-left">
-          <div className="mb-5 flex justify-center min-[900px]:justify-start">
+        <div className="min-w-0 text-center min-[900px]:text-left">
+          <div data-reveal className="mb-5 flex justify-center min-[900px]:justify-start">
             <MissionBadge
               className={
                 isLight
@@ -98,34 +96,33 @@ export function KidsIndividualFinalCta({
             </MissionBadge>
           </div>
 
-          <HedCursorEntry
-            as="h2"
-            tone={isLight ? "light" : "dark"}
-            lead="One-to-one,"
-            accent="when they need it"
-            size="clamp(30px, 4.6vw, 54px)"
-            style={{ lineHeight: 1.08, letterSpacing: "-0.03em", textWrap: "balance" }}
-            onComplete={() => setSubPlay(true)}
-          />
+          <h2 className="m-0 font-[family-name:var(--font-gotham)] text-[clamp(30px,4.6vw,54px)] font-bold leading-[1.08] tracking-[-0.03em] [text-wrap:balance]">
+            <SplitText
+              {...TITLE_SPLIT}
+              tag="span"
+              text="One-to-one,"
+              className={`!block !text-center min-[900px]:!text-left ${isLight ? "text-[#071a42]" : "text-white"}`}
+            />
+            <SplitText
+              {...TITLE_SPLIT}
+              tag="span"
+              text="when they need it"
+              className={`!block !text-center min-[900px]:!text-left ${isLight ? "text-[#2f73e8]" : "text-[#bfdbfe]"}`}
+            />
+          </h2>
 
           <div className="mx-auto mt-6 max-w-[480px] min-[900px]:mx-0">
-            <ScrollReveal
-              play={subPlay}
-              as="div"
-              enableBlur
-              baseOpacity={0.2}
-              baseRotation={2}
-              blurStrength={3}
-              size="clamp(16px, 1.7vw, 19px)"
-              color={isLight ? "#475569" : "#dbeafe"}
-              containerClassName="w-full"
-              textClassName="!font-normal !leading-[1.62] text-center min-[900px]:!text-left"
-            >
-              Flexible lessons, personal attention, built around your child.
-            </ScrollReveal>
+            <SplitText
+              {...SUB_SPLIT}
+              tag="p"
+              text="Flexible lessons, personal attention, built around your child."
+              className={`w-full !text-center font-[family-name:var(--font-inter)] text-[clamp(16px,1.7vw,19px)] font-normal leading-[1.62] min-[900px]:!text-left ${
+                isLight ? "text-[#475569]" : "text-[#dbeafe]"
+              }`}
+            />
           </div>
 
-          <div className="mt-[clamp(32px,4vw,44px)] flex flex-wrap items-center justify-center gap-3.5 min-[900px]:justify-start">
+          <div data-reveal className="mt-[clamp(32px,4vw,44px)] flex flex-wrap items-center justify-center gap-3.5 min-[900px]:justify-start">
             <Button variant="primary">Enroll Now</Button>
             <Button variant="ghost" dark={!isLight} href={LEVEL_TEST_HREF}>
               Take Free Level Test
@@ -133,6 +130,7 @@ export function KidsIndividualFinalCta({
           </div>
 
           <p
+            data-reveal
             className={`mt-4 text-center font-[family-name:var(--font-inter)] text-[13px] min-[900px]:text-left ${
               isLight ? "text-[#475569]" : "text-[#dbeafe]/90"
             }`}

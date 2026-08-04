@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { SplitText, SUB_SPLIT, TITLE_SPLIT } from "@/components/core/split-text";
 import { KIP_FOCUS_TAGS } from "@/components/features/kids-individual/_kids-individual-data";
 import { gsap, MQ, registerGsap, useGSAP } from "@/lib/motion";
 import styles from "./individual-kids-targets.module.css";
@@ -108,8 +109,9 @@ export function IndividualKidsTargets() {
           scrollTrigger: {
             trigger: stage,
             start: "top 88%",
-            end: "top 58%",
-            scrub: 0.35,
+            end: "top 68%",
+            scrub: 0.28,
+            invalidateOnRefresh: true,
           },
         });
         headerTimeline.to(headerBits, {
@@ -136,8 +138,9 @@ export function IndividualKidsTargets() {
             scrollTrigger: {
               trigger: card,
               start: "top 92%",
-              end: "top 62%",
-              scrub: 0.38,
+              end: "top 72%",
+              scrub: 0.3,
+              invalidateOnRefresh: true,
             },
           });
 
@@ -159,8 +162,9 @@ export function IndividualKidsTargets() {
             scrollTrigger: {
               trigger: closing,
               start: "top 94%",
-              end: "top 76%",
-              scrub: 0.32,
+              end: "top 80%",
+              scrub: 0.26,
+              invalidateOnRefresh: true,
             },
           });
           closingTimeline.to(closing, {
@@ -199,9 +203,17 @@ export function IndividualKidsTargets() {
 
         <header className={styles.header}>
           <p>04 / What children work on</p>
-          <h2>Not more content.<br /><span>More precision.</span></h2>
+          <h2>
+            <SplitText {...TITLE_SPLIT} tag="span" textAlign="left" text="Not more content." className="!block" />
+            <SplitText {...TITLE_SPLIT} tag="span" textAlign="left" text="More precision." className="!block" />
+          </h2>
           <div>
-            Private lessons focus more directly on the child&apos;s current stage and what is slowing progress down.
+            <SplitText
+              {...SUB_SPLIT}
+              tag="span"
+              textAlign="left"
+              text="Private lessons focus more directly on the child's current stage and what is slowing progress down."
+            />
           </div>
         </header>
 

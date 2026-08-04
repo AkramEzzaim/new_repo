@@ -1,14 +1,13 @@
 .section {
   position: relative;
-  height: 200svh;
+  min-height: max(760px, 100svh);
   color: #071a42;
   background: #eaf4ff;
 }
 
 .stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
+  position: relative;
+  min-height: max(760px, 100svh);
   overflow: hidden;
   background:
     radial-gradient(circle at 50% 50%, rgba(77, 142, 232, 0.18), transparent 36%),
@@ -58,7 +57,7 @@
   line-height: 0.98;
 }
 
-.header h2 span {
+.header h2 > span:last-child {
   color: #2f73e8;
 }
 
@@ -73,18 +72,22 @@
 
 .deck {
   position: absolute;
-  top: 51%;
+  top: 54%;
   left: 50%;
   z-index: 4;
-  width: clamp(270px, 25vw, 350px);
-  height: clamp(410px, 58vh, 540px);
-  transform: translate(-50%, -42%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(92vw, 1180px);
+  height: auto;
+  gap: clamp(16px, 2vw, 28px);
+  transform: translate(-50%, -40%);
 }
 
 .card {
-  position: absolute;
-  inset: 0;
+  position: relative;
   display: flex;
+  min-width: 0;
+  height: auto;
   flex-direction: column;
   overflow: hidden;
   padding: clamp(24px, 3vw, 34px);
@@ -104,14 +107,14 @@
 
 .cardLeft {
   z-index: 2;
-  visibility: hidden;
+  visibility: visible;
   color: #12346e;
   background: #ffffff;
 }
 
 .cardRight {
   z-index: 1;
-  visibility: hidden;
+  visibility: visible;
   color: #17356f;
   background: #ffffff;
 }
@@ -149,40 +152,10 @@
   stroke-width: 1.65;
 }
 
-.orbit {
-  position: relative;
-  z-index: 2;
-  width: clamp(112px, 12vw, 150px);
-  height: clamp(112px, 12vw, 150px);
-  margin: clamp(30px, 5vh, 48px) auto 0;
-  border: 1px solid rgba(37, 99, 235, 0.2);
-  border-radius: 50%;
-  opacity: 0.52;
-}
-
-.orbit::before {
-  position: absolute;
-  inset: 21%;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  content: "";
-}
-
-.orbit i {
-  position: absolute;
-  top: 48%;
-  right: -7px;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: none;
-}
-
 .cardCopy {
   position: relative;
   z-index: 2;
-  margin-top: auto;
+  margin-top: clamp(44px, 5vh, 64px);
 }
 
 .cardCopy > p {
@@ -230,21 +203,6 @@
   opacity: 0.7;
 }
 
-.instruction {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(22px, 4vh, 40px);
-  z-index: 10;
-  margin: 0;
-  color: rgba(45, 66, 112, 0.62);
-  font-family: var(--font-inter), sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  transform: translateX(-50%);
-}
-
 @keyframes starsMove {
   from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
   to { background-position: 64px -38px, -48px 56px, 36px 62px, -58px -34px, 52px -46px; }
@@ -257,25 +215,21 @@
 
   .deck {
     top: 54%;
-    height: min(56vh, 430px);
   }
 
-  .orbit {
-    width: 96px;
-    height: 96px;
-    margin-top: 20px;
-  }
 }
 
 @media (max-width: 899px), (prefers-reduced-motion: reduce) {
   .section {
     height: auto;
+    min-height: 0;
     padding: clamp(80px, 12vw, 112px) clamp(16px, 4vw, 28px);
   }
 
   .stage {
     position: relative;
     height: auto;
+    min-height: 0;
     overflow: visible;
     background: transparent;
   }
@@ -291,11 +245,11 @@
     position: relative;
     top: auto;
     left: auto;
-    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
     height: auto;
-    gap: 18px;
-    margin-top: 46px;
+    gap: 14px;
+    margin-top: 40px;
     transform: none;
   }
 
@@ -303,12 +257,22 @@
     position: relative;
     inset: auto;
     width: min(100%, 470px);
-    min-height: 480px;
+    height: auto;
+    min-height: 0;
     margin-inline: auto;
+    transform: none;
   }
 
-  .instruction {
-    display: none;
+}
+
+@media (max-width: 520px) {
+  .card {
+    min-height: 0;
+    padding: 22px;
+  }
+
+  .cardCopy h3 {
+    font-size: 28px;
   }
 }
 

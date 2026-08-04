@@ -11,6 +11,7 @@ import {
 } from "react-icons/lu";
 import { Button } from "@/components/core/button";
 import { PageRail } from "@/components/core/page-rail";
+import { SplitText, SUB_SPLIT, TITLE_SPLIT } from "@/components/core/split-text";
 import { LEVEL_TEST_HREF } from "@/lib/level-test-href";
 import { gsap, MQ, registerGsap, useGSAP } from "@/lib/motion";
 import styles from "./individual-kids-fit.module.css";
@@ -149,8 +150,9 @@ export function IndividualKidsFit() {
                   scrollTrigger: {
                     trigger: header,
                     start: "top 92%",
-                    end: "top 72%",
-                    scrub: 0.35,
+                    end: "top 76%",
+                    scrub: 0.28,
+                    invalidateOnRefresh: true,
                   },
                 },
               )
@@ -177,8 +179,9 @@ export function IndividualKidsFit() {
               scrollTrigger: {
                 trigger: card,
                 start: "top 92%",
-                end: "top 64%",
-                scrub: 0.4,
+                end: "top 72%",
+                scrub: 0.3,
+                invalidateOnRefresh: true,
               },
             }),
           );
@@ -205,9 +208,17 @@ export function IndividualKidsFit() {
         <PageRail className={styles.rail}>
           <header className={styles.header}>
             <p>02 / The right fit</p>
-            <h2>Who private lessons<br /><span>are right for.</span></h2>
+            <h2>
+              <SplitText {...TITLE_SPLIT} tag="span" textAlign="left" text="Who private lessons" className="!block" />
+              <SplitText {...TITLE_SPLIT} tag="span" textAlign="left" text="are right for." className="!block" />
+            </h2>
             <div className={styles.headerNote}>
-              Not every child needs one-to-one learning. For the right child, it can be the strongest format.
+              <SplitText
+                {...SUB_SPLIT}
+                tag="span"
+                textAlign="left"
+                text="Not every child needs one-to-one learning. For the right child, it can be the strongest format."
+              />
             </div>
           </header>
 

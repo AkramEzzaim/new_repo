@@ -62,7 +62,7 @@
   line-height: 0.98;
 }
 
-.header h2 span {
+.header h2 > span:last-child {
   color: #2f73e8;
 }
 
@@ -379,15 +379,15 @@
     display: grid;
     width: 100%;
     height: auto;
-    gap: 48px;
-    margin-top: 70px;
+    gap: 22px;
+    margin-top: 48px;
     transform: none;
   }
 
   .card {
     position: relative;
     inset: auto;
-    min-height: 460px;
+    min-height: 360px;
   }
 }
 
@@ -417,11 +417,11 @@
   }
 
   .card {
-    min-height: 500px;
+    min-height: 340px;
   }
 
   .cardThree {
-    min-height: 570px;
+    min-height: 410px;
   }
 }
 

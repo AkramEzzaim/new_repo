@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, type CSSProperties } from "react";
+import { SplitText, SUB_SPLIT, TITLE_SPLIT } from "@/components/core/split-text";
 import { KIP_FORMAT_CARDS } from "@/components/features/kids-individual/_kids-individual-data";
 import { gsap, MQ, registerGsap, useGSAP } from "@/lib/motion";
 import styles from "./individual-kids-format.module.css";
@@ -197,8 +198,9 @@ export function IndividualKidsFormat() {
                   scrollTrigger: {
                     trigger: header,
                     start: "top 92%",
-                    end: "top 72%",
-                    scrub: 0.35,
+                    end: "top 76%",
+                    scrub: 0.28,
+                    invalidateOnRefresh: true,
                   },
                 },
               )
@@ -211,7 +213,8 @@ export function IndividualKidsFormat() {
               trigger: track,
               start: "top 90%",
               end: "bottom 28%",
-              scrub: 0.4,
+              scrub: 0.32,
+              invalidateOnRefresh: true,
             },
           });
 
@@ -226,8 +229,9 @@ export function IndividualKidsFormat() {
               scrollTrigger: {
                 trigger: card,
                 start: "top 92%",
-                end: "top 64%",
-                scrub: 0.4,
+                end: "top 72%",
+                scrub: 0.3,
+                invalidateOnRefresh: true,
               },
             }),
           );
@@ -243,8 +247,9 @@ export function IndividualKidsFormat() {
                   scrollTrigger: {
                     trigger: reassurance,
                     start: "top 94%",
-                    end: "top 80%",
-                    scrub: 0.3,
+                    end: "top 82%",
+                    scrub: 0.25,
+                    invalidateOnRefresh: true,
                   },
                 },
               )
@@ -292,9 +297,17 @@ export function IndividualKidsFormat() {
 
           <header className={styles.header}>
             <p>03 / Format &amp; pricing</p>
-            <h2>A private lesson route,<br /><span>mapped clearly.</span></h2>
+            <h2>
+              <SplitText {...TITLE_SPLIT} tag="span" textAlign="left" text="A private lesson route," className="!block" />
+              <SplitText {...TITLE_SPLIT} tag="span" textAlign="left" text="mapped clearly." className="!block" />
+            </h2>
             <div>
-              Live online lessons, 60 minutes, placed by age and level—with a timetable agreed around availability and fit.
+              <SplitText
+                {...SUB_SPLIT}
+                tag="span"
+                textAlign="left"
+                text="Live online lessons, 60 minutes, placed by age and level—with a timetable agreed around availability and fit."
+              />
             </div>
           </header>
 

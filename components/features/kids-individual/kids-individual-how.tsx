@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { HedCursorEntry } from "@/components/core/hed-cursor-entry";
 import { PageRail } from "@/components/core/page-rail";
+import { SplitText, TITLE_SPLIT } from "@/components/core/split-text";
 import kidAstronautImage from "@/components/features/kids-hub/kid_astro.png";
 import kidsHeroImage from "@/components/features/kids-hub/img/KID-HERO.png";
 import { KidsHowItWorksBackdrop } from "@/components/features/kids-shared/kids-how-it-works-backdrop";
@@ -132,7 +132,7 @@ function StepCard({
       className={`kihiw-card will-change-[transform,filter] ${
         stacked
           ? `absolute inset-0 ${STACK_Z[index] ?? "z-[1]"}`
-          : `relative ${CARD_STACK_HEIGHT_CLASS}`
+          : "relative min-h-[760px] max-[520px]:min-h-[720px]"
       }`}
     >
       <div
@@ -509,9 +509,10 @@ export function KidsIndividualHow({
           const timeline = gsap.timeline({
             scrollTrigger: {
               trigger: card,
-              start: "top 94%",
-              end: "top 58%",
-              scrub: 0.38,
+              start: "top 92%",
+              end: "top 70%",
+              scrub: 0.3,
+              invalidateOnRefresh: true,
             },
           });
 
@@ -633,13 +634,23 @@ export function KidsIndividualHow({
           </MissionBadge>
         </div>
 
-        <div data-reveal className="max-w-[640px]">
-          <HedCursorEntry
-            lead="How enrollment"
-            accent="works"
-            tone={isLight ? "light" : "dark"}
-            size="clamp(30px, 4.5vw, 52px)"
-          />
+        <div className="max-w-[640px]">
+          <h2 className="m-0 font-[family-name:var(--font-gotham)] text-[clamp(30px,4.5vw,52px)] font-bold leading-[1.08] tracking-[-0.02em]">
+            <SplitText
+              {...TITLE_SPLIT}
+              tag="span"
+              textAlign="left"
+              text="How enrollment"
+              className={`!block ${isLight ? "text-[#071a42]" : "text-white"}`}
+            />
+            <SplitText
+              {...TITLE_SPLIT}
+              tag="span"
+              textAlign="left"
+              text="works"
+              className={`!block ${isLight ? "text-[#2f73e8]" : "text-[#bfdbfe]"}`}
+            />
+          </h2>
         </div>
       </PageRail>
 

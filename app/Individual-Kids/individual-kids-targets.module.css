@@ -57,7 +57,7 @@
   line-height: 0.98;
 }
 
-.header h2 span {
+.header h2 > span:last-child {
   color: #2f73e8;
 }
 
@@ -237,8 +237,8 @@
     display: grid;
     width: 100%;
     height: auto;
-    gap: 16px;
-    margin-top: 48px;
+    gap: 12px;
+    margin-top: 40px;
     transform: none;
   }
 
@@ -246,7 +246,7 @@
     position: relative;
     inset: auto;
     height: auto;
-    min-height: 120px;
+    min-height: 108px;
   }
 
   .closing {
@@ -263,7 +263,15 @@
 @media (max-width: 520px) {
   .card {
     grid-template-columns: auto minmax(0, 1fr);
-    border-radius: 22px;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
   }
 
   .card > strong {
