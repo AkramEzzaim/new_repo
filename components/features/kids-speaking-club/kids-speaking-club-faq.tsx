@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import { LuPlus } from "react-icons/lu";
-import { HedCursorEntry } from "@/components/core/hed-cursor-entry";
 import { PageRail } from "@/components/core/page-rail";
+import {
+  KidsSpeakingClubSplitHeading,
+  KidsSpeakingClubSplitText,
+} from "@/components/features/kids-speaking-club/kids-speaking-club-split-text";
 import { KSC_FAQ } from "@/components/features/kids-speaking-club/_kids-speaking-club-data";
 import { useScrollReveal } from "@/lib/motion";
 
@@ -19,18 +22,23 @@ export function KidsSpeakingClubFaq() {
     >
       <PageRail className="relative z-[1] max-w-[860px]">
         <div data-reveal className="max-w-[640px]">
-          <HedCursorEntry
+          <KidsSpeakingClubSplitHeading
             lead="A few answers"
             accent="before you join"
             size="clamp(28px, 4vw, 46px)"
           />
-          <p className="mt-4 font-[family-name:var(--font-inter)] text-[clamp(15px,1.5vw,17px)] leading-[1.6] text-[var(--color-text-muted)]">
+          <KidsSpeakingClubSplitText
+            as="p"
+            split="words"
+            delay={0.18}
+            className="mt-4 font-[family-name:var(--font-inter)] text-[clamp(15px,1.5vw,17px)] leading-[1.6] text-[var(--color-text-muted)]"
+          >
             If the fit already feels clear, go straight to{" "}
             <Link href="#enroll" className="font-semibold text-[#2563eb] underline-offset-2 hover:underline">
               Enroll Now
             </Link>
             .
-          </p>
+          </KidsSpeakingClubSplitText>
         </div>
 
         <ul className="mt-[clamp(36px,4vw,52px)] m-0 flex list-none flex-col gap-3 p-0">
@@ -66,7 +74,18 @@ export function KidsSpeakingClubFaq() {
                 >
                   <div className="overflow-hidden">
                     <p className="px-6 pb-5 font-[family-name:var(--font-inter)] text-[15px] leading-[1.6] text-[var(--color-text-muted)]">
-                      {item.a.includes("Kids English Course") ? (
+                      {item.q === "Not sure your child is ready?" ? (
+                        <>
+                          Start with the free level test, or use{" "}
+                          <Link
+                            href="#speaking-fit"
+                            className="font-semibold text-[#2563eb] underline-offset-2 hover:underline"
+                          >
+                            Get Started
+                          </Link>
+                          .
+                        </>
+                      ) : item.a.includes("Kids English Course") ? (
                         <>
                           Usually not. For a full structured route from the beginning,{" "}
                           <Link

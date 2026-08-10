@@ -1,21 +1,16 @@
 "use client";
 
 import { useRef } from "react";
-import { LuPlay, LuCalendarDays, LuLayers, LuWallet, LuRadio } from "react-icons/lu";
+import { LuCalendarDays, LuLayers, LuWallet, LuRadio } from "react-icons/lu";
 import type { IconType } from "react-icons";
-import { Eyebrow } from "@/components/core/eyebrow";
-import ScrollReveal from "@/components/core/scroll-reveal";
-import { CaretScrub } from "@/components/core/caret-scrub";
-import { registerGsap, gsap, useGSAP, useMotionMedia, pinnedTimeline, M } from "@/lib/motion";
+import { registerGsap, gsap, useGSAP, useMotionMedia, M } from "@/lib/motion";
 
 registerGsap();
 
 /* ============================================================
-   "Our Features" — dark section. A media block + play button on
-   the left; a floating tilted frosted Speaking Club card on the
-   right with connector lines running out to labeled stat chips.
-   Inspired by the user's reference. Recolored to Bridgeway navy +
-   royal blue. Stacks on mobile.
+   "Our Features" — light section. A floating tilted Speaking Club
+   card is surrounded by connector lines and labeled stat chips.
+   Stacks on mobile.
 
    NOTE: All presentation is Tailwind utility classes (arbitrary
    values where exact tokens are needed). The `.ft-*` class hooks
@@ -109,9 +104,9 @@ function ChipRow({ big, small, detail, icon: Icon, side }: ChipDef) {
           {
             scale: 1.06,
             x: drift,
-            boxShadow: "0 24px 56px -22px rgba(37,99,235,0.62)",
-            borderColor: "rgba(160,178,255,0.72)",
-            backgroundColor: "rgba(217,228,252,0.14)",
+            boxShadow: "0 24px 56px -22px rgba(37,99,235,0.28)",
+            borderColor: "rgba(37,99,235,0.42)",
+            backgroundColor: "rgba(255,255,255,0.96)",
             duration: instant ? 0.01 : 0.48,
           },
           0,
@@ -119,7 +114,7 @@ function ChipRow({ big, small, detail, icon: Icon, side }: ChipDef) {
         if (icon) {
           tl.to(
             icon,
-            { scale: 1.1, backgroundColor: "rgba(120,140,255,0.24)", duration: instant ? 0.01 : 0.42 },
+            { scale: 1.1, backgroundColor: "rgba(37,99,235,0.16)", duration: instant ? 0.01 : 0.42 },
             0,
           );
         }
@@ -181,8 +176,8 @@ function ChipRow({ big, small, detail, icon: Icon, side }: ChipDef) {
             scale: 1,
             x: 0,
             boxShadow: "0 0 0 transparent",
-            borderColor: "rgba(120,140,255,0.45)",
-            backgroundColor: "rgba(217,228,252,0.06)",
+            borderColor: "rgba(37,99,235,0.18)",
+            backgroundColor: "rgba(255,255,255,0.78)",
             duration: instant ? 0.01 : 0.42,
           },
           0,
@@ -190,7 +185,7 @@ function ChipRow({ big, small, detail, icon: Icon, side }: ChipDef) {
         if (icon) {
           tl.to(
             icon,
-            { scale: 1, backgroundColor: "rgba(120,140,255,0.14)", duration: instant ? 0.01 : 0.35 },
+            { scale: 1, backgroundColor: "rgba(37,99,235,0.09)", duration: instant ? 0.01 : 0.35 },
             0,
           );
         }
@@ -281,22 +276,22 @@ function ChipRow({ big, small, detail, icon: Icon, side }: ChipDef) {
       <span
         ref={chipRef}
         tabIndex={0}
-        className={`ft-chip relative z-[1] inline-flex max-w-[220px] cursor-pointer items-start gap-3 rounded-xl border border-[rgba(120,140,255,0.45)] bg-[rgba(217,228,252,0.06)] px-[18px] py-2.5 backdrop-blur-[6px] will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(160,178,255,0.55)] ${left ? "" : "flex-row-reverse text-right"}`}
+        className={`ft-chip relative z-[1] inline-flex max-w-[220px] cursor-pointer items-start gap-3 rounded-xl border border-[rgba(37,99,235,0.18)] bg-[rgba(255,255,255,0.78)] px-[18px] py-2.5 shadow-[0_16px_45px_-30px_rgba(0,5,62,0.35)] backdrop-blur-[6px] will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(37,99,235,0.35)] ${left ? "" : "flex-row-reverse text-right"}`}
       >
         <span
           ref={iconRef}
-          className="grid h-9 w-9 shrink-0 place-content-center rounded-lg border border-[rgba(160,178,255,0.35)] bg-[rgba(120,140,255,0.14)] text-[#cdd8ff] will-change-transform"
+          className="grid h-9 w-9 shrink-0 place-content-center rounded-lg border border-[rgba(37,99,235,0.16)] bg-[rgba(37,99,235,0.09)] text-[var(--color-primary)] will-change-transform"
         >
           <Icon size={18} />
         </span>
         <span className={`flex min-w-0 flex-col gap-0.5 ${left ? "" : "items-end"}`}>
-          <span className="font-[var(--font-gotham),sans-serif] text-[15px] font-bold tracking-[-0.01em] text-white">
+          <span className="font-[var(--font-gotham),sans-serif] text-[15px] font-bold tracking-[-0.01em] text-[var(--color-navy)]">
             {big}
           </span>
-          <span className="text-xs text-[#9fb0e8]">{small}</span>
+          <span className="text-xs text-[#52628f]">{small}</span>
           <p
             ref={detailRef}
-            className={`ft-chip-detail overflow-hidden text-[13px] leading-[1.58] text-[#c5d4f5] ${left ? "text-left" : "text-right"}`}
+            className={`ft-chip-detail overflow-hidden text-[13px] leading-[1.58] text-[#445275] ${left ? "text-left" : "text-right"}`}
           >
             {detail.split("").map((char, i) => (
               <span key={i} className="ft-detail-char inline-block whitespace-pre">
@@ -314,6 +309,7 @@ function ChipRow({ big, small, detail, icon: Icon, side }: ChipDef) {
 export function ScFeature() {
   const root = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
+  const cardTrackRef = useRef<HTMLDivElement>(null);
   const cardViewportRef = useRef<HTMLDivElement>(null);
 
   // Five distinct queries live here (motion-only, mobile+motion,
@@ -440,6 +436,7 @@ export function ScFeature() {
         const scope = root.current;
         if (!scope) return;
 
+        const cardTrack = cardTrackRef.current;
         const cardViewport = cardViewportRef.current;
         const cardSpin = scope.querySelector<HTMLElement>(".ft-card-spin");
         const stageGlow = scope.querySelector<HTMLElement>(".ft-stage-glow");
@@ -470,8 +467,10 @@ export function ScFeature() {
 
         const cleanups: Array<() => void> = [];
 
-        // Pinned card stage — card in, then chips one-by-one.
-        if (cardViewport && rows.length) {
+        // Sticky card stage — card in, then chips one-by-one. The native sticky
+        // track keeps the stage continuously visible and avoids pin-spacer
+        // handoff jumps when earlier sections change height after hydration.
+        if (cardTrack && cardViewport && rows.length) {
           const nodePulse: gsap.core.Tween[] = [];
           const startNodePulse = () => {
             if (nodePulse.length) return;
@@ -501,19 +500,23 @@ export function ScFeature() {
             );
           };
 
-          const CARD_IN = 0.08;
-          const CARD_SPIN_START = 0.1;
-          const CARD_SPIN = 0.36;
-          const CHIP_START = CARD_SPIN_START + CARD_SPIN + 0.04;
+          const CARD_IN = 0.12;
+          const FRONT_HOLD = 0.1;
+          const CARD_FLIP_START = CARD_IN + FRONT_HOLD;
+          const CARD_FLIP = 0.2;
+          const BACK_HOLD = 0.06;
+          const CHIP_START = CARD_FLIP_START + CARD_FLIP + BACK_HOLD;
           const CHIP_END = 0.9;
           const CHIP_HOLD = 0.95;
           const chipStep = (CHIP_END - CHIP_START) / rows.length;
 
-          const pinCleanup = pinnedTimeline({
-            trigger: cardViewport,
-            end: "+=5400",
-            scrub: M.scrub,
-            vars: {
+          const stageTimeline = gsap.timeline({
+            scrollTrigger: {
+              trigger: cardTrack,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: M.scrub,
+              invalidateOnRefresh: true,
               onUpdate: (self) => {
                 const p =
                   (self.animation as gsap.core.Timeline | undefined)?.progress() ?? self.progress;
@@ -522,54 +525,64 @@ export function ScFeature() {
                 else stopNodePulse();
               },
             },
-            build: (tl) => {
-              if (stageGlow) {
-                tl.to(stageGlow, { autoAlpha: 1, scale: 1, ease: "none", duration: CARD_IN }, 0);
-              }
-              if (cardSpin) {
-                tl.to(
-                  cardSpin,
-                  { autoAlpha: 1, scale: 1, rotation: -8, ease: "none", duration: CARD_IN },
-                  0.02,
-                );
-                tl.to(
-                  cardSpin,
-                  { rotationY: "+=360", ease: "none", duration: CARD_SPIN },
-                  CARD_SPIN_START,
-                );
-              }
-
-              rows.forEach((_, i) => {
-                const at = CHIP_START + i * chipStep;
-                const d = chipStep;
-                const side = sides[i];
-                const line = lines[i];
-                const node = nodes[i];
-                const chip = chips[i];
-
-                if (line) {
-                  tl.to(
-                    line,
-                    {
-                      scaleX: 1,
-                      transformOrigin: side === "right" ? "right center" : "left center",
-                      ease: "none",
-                      duration: d * 0.4,
-                    },
-                    at,
-                  );
-                }
-                if (node) {
-                  tl.to(node, { scale: 1, autoAlpha: 1, ease: "none", duration: d * 0.3 }, at + d * 0.28);
-                }
-                if (chip) {
-                  tl.to(chip, { autoAlpha: 1, x: 0, ease: "none", duration: d * 0.42 }, at + d * 0.32);
-                }
-              });
-            },
           });
 
-          cleanups.push(pinCleanup);
+          if (stageGlow) {
+            stageTimeline.to(stageGlow, { autoAlpha: 1, scale: 1, ease: "none", duration: CARD_IN }, 0);
+          }
+          if (cardSpin) {
+            stageTimeline.to(
+              cardSpin,
+              { autoAlpha: 1, scale: 1, rotation: -8, ease: "none", duration: CARD_IN },
+              0.02,
+            );
+            stageTimeline.to(
+              cardSpin,
+              { rotationY: 180, ease: "none", duration: CARD_FLIP },
+              CARD_FLIP_START,
+            );
+          }
+
+          rows.forEach((_, i) => {
+            const at = CHIP_START + i * chipStep;
+            const d = chipStep;
+            const side = sides[i];
+            const line = lines[i];
+            const node = nodes[i];
+            const chip = chips[i];
+
+            if (line) {
+              stageTimeline.to(
+                line,
+                {
+                  scaleX: 1,
+                  transformOrigin: side === "right" ? "right center" : "left center",
+                  ease: "none",
+                  duration: d * 0.4,
+                },
+                at,
+              );
+            }
+            if (node) {
+              stageTimeline.to(
+                node,
+                { scale: 1, autoAlpha: 1, ease: "none", duration: d * 0.3 },
+                at + d * 0.28,
+              );
+            }
+            if (chip) {
+              stageTimeline.to(
+                chip,
+                { autoAlpha: 1, x: 0, ease: "none", duration: d * 0.42 },
+                at + d * 0.32,
+              );
+            }
+          });
+
+          cleanups.push(() => {
+            stageTimeline.scrollTrigger?.kill();
+            stageTimeline.kill();
+          });
 
           if (stageGlow) {
             gsap.to(stageGlow, {
@@ -635,75 +648,22 @@ export function ScFeature() {
   return (
     <section
       ref={root}
-      className="relative overflow-hidden rounded-[var(--radius-section)] bg-[#00053e] pt-[clamp(72px,10vw,130px)] pb-[clamp(120px,16vh,200px)] text-[#eaeefc]"
+      className="relative overflow-visible rounded-[var(--radius-section)] bg-[#f5f7ff] pt-[clamp(32px,5vw,64px)] pb-[clamp(96px,12vh,160px)] text-[var(--color-navy)]"
     >
-      {/* soft glow for depth — the radial lift is masked by a top-anchored fade
-          so S2's top edge is guaranteed pure #00053e (matching the hero's bottom,
-          no seam); the blue only ramps in below ~28% of the section's height. */}
+      {/* Soft blue wash keeps depth in the light treatment. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 [background:radial-gradient(70%_55%_at_55%_60%,rgba(37,99,235,0.16)_0%,transparent_68%)] [mask-image:linear-gradient(180deg,transparent_0%,#000_28%)] [-webkit-mask-image:linear-gradient(180deg,transparent_0%,#000_28%)]"
+        className="pointer-events-none absolute inset-0 [background:radial-gradient(70%_55%_at_55%_60%,rgba(37,99,235,0.11)_0%,transparent_68%)]"
       />
 
       {/* cursor-following glow — continuous with the hero's (see useGSAP above) */}
       <div ref={glowRef} className="hero-glow" aria-hidden />
 
-      <div className="relative z-[2] mx-auto w-full max-w-[1180px] px-[clamp(20px,5vw,80px)]">
-        <div>
-          {/* top: eyebrow + GIANT title alone in its row */}
-          <div data-reveal className="mb-[18px]">
-            <Eyebrow dark>Feature</Eyebrow>
-          </div>
-          <div className="max-w-[1100px]">
-            <CaretScrub
-              lead="More than a casual"
-              accent="conversation group"
-              tone="dark"
-              size="clamp(48px, 11vw, 120px)"
-              style={{
-                lineHeight: 0.98,
-                letterSpacing: "-0.035em",
-                textTransform: "uppercase",
-              }}
-            />
-          </div>
-
-          {/* supporting copy — bottom-right, below the title (scrub word reveal) */}
-          <div className="my-[clamp(28px,4vw,48px)] mb-[clamp(48px,7vw,84px)] flex justify-end">
-            <div className="max-w-[460px]">
-              <ScrollReveal
-                baseOpacity={0.1}
-                enableBlur
-                baseRotation={3}
-                blurStrength={4}
-                size="16.5px"
-                color="#aab2e0"
-                textClassName="ft-sub-text !font-normal !leading-[1.6] text-right max-[899px]:!text-left"
-              >
-                A speaking format with clearer level fit, stronger continuity, and a more serious environment than random drop-in conversation spaces.
-              </ScrollReveal>
-            </div>
-          </div>
-
-          {/* media block + play — full viewport height */}
-          <div
-            data-reveal
-            className="ft-media relative flex h-[90vh] min-h-[420px] items-center justify-center overflow-hidden rounded-[28px] [background:linear-gradient(150deg,#b7b3e6_0%,#9c98d8_100%)]"
-          >
-            <button
-              aria-label="Play"
-              className="ft-play grid h-24 w-24 cursor-pointer place-content-center rounded-full border border-[rgba(255,255,255,0.6)] bg-[rgba(255,255,255,0.18)] text-white backdrop-blur-[4px] transition-[transform,background] duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.06] hover:bg-[rgba(255,255,255,0.28)]"
-            >
-              <LuPlay size={30} fill="#fff" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Card viewport — pinned on desktop; chips scrub in one-by-one */}
+      {/* Native sticky runway keeps the animated stage continuously onscreen. */}
+      <div ref={cardTrackRef} className="relative h-[calc(100svh+5400px)] max-[899px]:h-auto">
       <div
         ref={cardViewportRef}
-        className="ft-card-viewport relative flex min-h-[100svh] w-full items-center justify-center overflow-visible px-[clamp(20px,5vw,80px)] py-[clamp(32px,5vh,64px)] max-[899px]:min-h-0 max-[899px]:overflow-hidden max-[899px]:py-12"
+        className="ft-card-viewport sticky top-0 flex min-h-[100svh] w-full items-center justify-center overflow-visible px-[clamp(20px,5vw,80px)] py-[clamp(32px,5vh,64px)] max-[899px]:relative max-[899px]:min-h-0 max-[899px]:overflow-hidden max-[899px]:py-12"
       >
         {/* central bloom behind the card */}
         <div
@@ -771,6 +731,7 @@ export function ScFeature() {
             </div>
           </div>
         </div>
+      </div>
       </div>
 
       <div className="h-[clamp(64px,10vh,96px)] max-[899px]:hidden" aria-hidden />

@@ -74,7 +74,7 @@ export const BUILT_PAGE_GROUPS: BuiltPageGroup[] = [
         description: "Main structured group course for children. 8 weeks, 3 classes per week.",
       },
       {
-        href: "/kids/speaking-club",
+        href: "/kids-speaking-club",
         title: "Kids Speaking Club",
         description: "Speaking practice format for children.",
       },

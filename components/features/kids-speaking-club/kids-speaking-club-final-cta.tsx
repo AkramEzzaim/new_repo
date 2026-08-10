@@ -3,12 +3,13 @@
 import { useRef, useState } from "react";
 import { Button } from "@/components/core/button";
 import { LEVEL_TEST_HREF } from "@/lib/level-test-href";
-import { HedCursorEntry } from "@/components/core/hed-cursor-entry";
 import { PageRail } from "@/components/core/page-rail";
-import ScrollReveal from "@/components/core/scroll-reveal";
+import {
+  KidsSpeakingClubSplitHeading,
+  KidsSpeakingClubSplitText,
+} from "@/components/features/kids-speaking-club/kids-speaking-club-split-text";
 import {
   KidsStarShineStyles,
-  MissionBadge,
   SpaceStarfield,
   SparkleDoodle,
 } from "@/components/features/kids-shared/kids-space-decor";
@@ -99,11 +100,7 @@ export function KidsSpeakingClubFinalCta() {
 
       <PageRail className="relative z-[1] grid grid-cols-1 items-center gap-[clamp(40px,6vw,72px)] min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(240px,360px)]">
         <div data-reveal className="min-w-0 text-center min-[900px]:text-left">
-          <div className="mb-5 flex justify-center min-[900px]:justify-start">
-            <MissionBadge>Ready when you are</MissionBadge>
-          </div>
-
-          <HedCursorEntry
+          <KidsSpeakingClubSplitHeading
             as="h2"
             tone="dark"
             lead="Give your child more confidence"
@@ -113,22 +110,15 @@ export function KidsSpeakingClubFinalCta() {
             onComplete={() => setSubPlay(true)}
           />
 
-          <div className="mx-auto mt-6 max-w-[520px] min-[900px]:mx-0">
-            <ScrollReveal
-              play={subPlay}
-              as="div"
-              enableBlur
-              baseOpacity={0.2}
-              baseRotation={2}
-              blurStrength={3}
-              size="clamp(16px, 1.7vw, 19px)"
-              color="#dbeafe"
-              containerClassName="w-full"
-              textClassName="!font-normal !leading-[1.62] text-center min-[900px]:!text-left"
-            >
-              If your child already has some base and would benefit from more live speaking practice, start here.
-            </ScrollReveal>
-          </div>
+          <KidsSpeakingClubSplitText
+            as="p"
+            split="words"
+            play={subPlay}
+            className="mx-auto mt-6 max-w-[520px] font-[family-name:var(--font-inter)] text-[clamp(16px,1.7vw,19px)] font-normal leading-[1.62] text-[#dbeafe] min-[900px]:mx-0"
+            style={{ textAlign: "inherit" }}
+          >
+            If your child already has some base and would benefit from more live speaking practice, start here.
+          </KidsSpeakingClubSplitText>
 
           <div className="mt-[clamp(32px,4vw,44px)] flex flex-wrap items-center justify-center gap-3.5 min-[900px]:justify-start">
             <Button variant="primary">Enroll Now</Button>
@@ -136,6 +126,7 @@ export function KidsSpeakingClubFinalCta() {
               Take Free Level Test
             </Button>
           </div>
+
         </div>
 
         <div data-reveal className="relative">
@@ -147,7 +138,7 @@ export function KidsSpeakingClubFinalCta() {
         data-reveal
         className="relative z-[1] mt-[clamp(36px,5vw,56px)] text-center font-[family-name:var(--font-inter)] text-[13.5px] tracking-[0.04em] text-[#bfdbfe]/85"
       >
-        4 sessions per month · groups by age and level · 790 MDL / month
+        4 sessions per month • groups by age and level • 790 MDL / month
       </p>
     </section>
   );

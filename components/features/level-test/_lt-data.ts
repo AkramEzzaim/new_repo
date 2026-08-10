@@ -236,7 +236,7 @@ export const LT_RECOMMENDATIONS: Record<RecKey, LtRecommendation> = {
   },
   "kids-B": {
     path: "Kids Speaking Club",
-    href: "/kids/speaking-club",
+    href: "/kids-speaking-club",
     recommendedLevel: "A2 to B1 track",
     why: "You already have a base. More guided speaking practice will strengthen active use.",
     helps: "Confidence, fluency, and regular speaking in level-appropriate groups.",

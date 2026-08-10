@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { LuCheck, LuArrowUpRight, LuCircleCheck, LuTriangleAlert } from "react-icons/lu";
-import { HedCursorEntry } from "@/components/core/hed-cursor-entry";
+import { LuCircleCheck, LuTriangleAlert } from "react-icons/lu";
 import { PageRail } from "@/components/core/page-rail";
-import ScrollReveal from "@/components/core/scroll-reveal";
+import {
+  KidsSpeakingClubSplitHeading,
+  KidsSpeakingClubSplitText,
+} from "@/components/features/kids-speaking-club/kids-speaking-club-split-text";
 import { MissionBadge } from "@/components/features/kids-shared/kids-space-decor";
 import { registerGsap, gsap, useGSAP, M, MQ } from "@/lib/motion";
 
@@ -17,24 +19,8 @@ import { registerGsap, gsap, useGSAP, M, MQ } from "@/lib/motion";
 
 registerGsap();
 
-const FIT_TAGS = ["Some base", "Speaking practice", "Not full course"] as const;
-
 const SUB =
   "Best for children who already have some base and need more time using English out loud.";
-
-function FitTag({ label, active = false }: { label: string; active?: boolean }) {
-  return (
-    <span
-      className={`ksc-who-tag inline-flex rounded-full border px-3.5 py-1.5 font-[family-name:var(--font-inter)] text-[11px] font-semibold uppercase tracking-[0.12em] will-change-transform ${
-        active
-          ? "border-[#2563eb]/35 bg-[#2563eb] text-white shadow-[0_8px_24px_-10px_rgba(37,99,235,0.55)]"
-          : "border-[rgba(10,15,76,0.1)] bg-white/70 text-[#1e3a8a]/75 backdrop-blur-sm"
-      }`}
-    >
-      {label}
-    </span>
-  );
-}
 
 function BestFitCard({ play }: { play: boolean }) {
   const cardRef = useRef<HTMLElement>(null);
@@ -140,19 +126,8 @@ function BestFitCard({ play }: { play: boolean }) {
           </span>
         </div>
         <p className="m-0 font-[family-name:var(--font-inter)] text-[clamp(15px,1.5vw,17px)] leading-[1.65] text-[rgba(255,255,255,0.92)]">
-          Your child has some base and would gain from more speaking confidence. You want more speaking exposure without committing to another full course.
+          your child has some base and would gain from more speaking confidence; you want more speaking exposure without committing to another full course.
         </p>
-        <ul className="mt-5 flex flex-wrap gap-2 p-0 m-0 list-none">
-          {["Some English base", "More speaking time", "Lighter format"].map((item) => (
-            <li
-              key={item}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-[family-name:var(--font-inter)] text-[11px] font-medium text-[#eff6ff]"
-            >
-              <LuCheck className="size-3 shrink-0" strokeWidth={2.5} aria-hidden />
-              {item}
-            </li>
-          ))}
-        </ul>
       </div>
     </article>
   );
@@ -267,15 +242,15 @@ function LessIdealCard({ play }: { play: boolean }) {
           </span>
         </div>
         <p className="m-0 font-[family-name:var(--font-inter)] text-[clamp(15px,1.5vw,17px)] leading-[1.65] text-[var(--color-text-muted)]">
-          Your child needs a full structured route from the start.{" "}
+          your child needs a full structured route from the start. →{" "}
           <Link
             ref={linkRef}
             href="/groupe_kids"
-            className="inline-flex items-center gap-1 font-semibold text-[#2563eb] underline-offset-2 hover:underline will-change-transform"
+            className="inline font-semibold text-[#2563eb] underline-offset-2 hover:underline will-change-transform"
           >
             The Kids English Course is the better first step
-            <LuArrowUpRight className="size-4" aria-hidden />
           </Link>
+          .
         </p>
       </div>
     </article>
@@ -286,7 +261,6 @@ export function KidsSpeakingClubWho() {
   const sectionRef = useRef<HTMLElement>(null);
   const orbARef = useRef<HTMLDivElement>(null);
   const orbBRef = useRef<HTMLDivElement>(null);
-  const dividerRef = useRef<HTMLSpanElement>(null);
   const [subPlay, setSubPlay] = useState(false);
   const [cardsPlay, setCardsPlay] = useState(false);
 
@@ -295,27 +269,11 @@ export function KidsSpeakingClubWho() {
       const section = sectionRef.current;
       const orbA = orbARef.current;
       const orbB = orbBRef.current;
-      const divider = dividerRef.current;
       if (!section) return;
 
       const mm = gsap.matchMedia();
 
       mm.add(MQ.motionOk, () => {
-        const tags = gsap.utils.toArray<HTMLElement>(".ksc-who-tag", section);
-
-        gsap.from(tags, {
-          autoAlpha: 0,
-          y: 14,
-          duration: M.durFast,
-          stagger: 0.07,
-          ease: M.ease,
-          scrollTrigger: {
-            trigger: section,
-            start: "top 82%",
-            once: true,
-          },
-        });
-
         if (orbA) {
           gsap.to(orbA, {
             x: "+=18",
@@ -338,24 +296,6 @@ export function KidsSpeakingClubWho() {
           });
         }
 
-        if (divider) {
-          gsap.fromTo(
-            divider,
-            { autoAlpha: 0, scale: 0.6 },
-            {
-              autoAlpha: 1,
-              scale: 1,
-              duration: 0.5,
-              ease: "back.out(1.6)",
-              scrollTrigger: {
-                trigger: section,
-                start: "top 70%",
-                once: true,
-              },
-              delay: 0.55,
-            },
-          );
-        }
       });
 
       return () => mm.revert();
@@ -366,6 +306,7 @@ export function KidsSpeakingClubWho() {
   return (
     <section
       ref={sectionRef}
+      id="speaking-fit"
       className="relative overflow-hidden rounded-[var(--radius-section)] bg-[linear-gradient(180deg,#eef1f8_0%,#e6ebf6_100%)] py-[clamp(80px,10vw,120px)] text-navy"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
@@ -388,50 +329,26 @@ export function KidsSpeakingClubWho() {
             </MissionBadge>
           </div>
 
-          <div className="mb-5 flex flex-wrap gap-2">
-            {FIT_TAGS.map((tag, i) => (
-              <FitTag key={tag} label={tag} active={i === 0} />
-            ))}
-          </div>
-
-          <HedCursorEntry
+          <KidsSpeakingClubSplitHeading
             lead="The speaking layer,"
             accent="not the foundation course"
             size="clamp(28px, 4vw, 46px)"
             onComplete={() => setSubPlay(true)}
           />
 
-          <div className="mt-5 max-w-[52ch]">
-            <ScrollReveal
-              play={subPlay}
-              as="div"
-              enableBlur
-              baseOpacity={0.15}
-              blurStrength={3}
-              size="clamp(16px,1.7vw,19px)"
-              color="var(--color-text-muted)"
-              containerClassName="w-full"
-              textClassName="!font-normal !leading-[1.62]"
-              onComplete={() => setCardsPlay(true)}
-            >
-              {SUB}
-            </ScrollReveal>
-          </div>
+          <KidsSpeakingClubSplitText
+            as="p"
+            split="words"
+            play={subPlay}
+            onComplete={() => setCardsPlay(true)}
+            className="mt-5 max-w-[52ch] font-[family-name:var(--font-inter)] text-[clamp(16px,1.7vw,19px)] font-normal leading-[1.62] text-[var(--color-text-muted)]"
+          >
+            {SUB}
+          </KidsSpeakingClubSplitText>
         </div>
 
-        <div className="relative grid grid-cols-1 gap-[clamp(16px,2vw,24px)] min-[768px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] min-[768px]:items-stretch">
+        <div className="relative grid grid-cols-1 gap-[clamp(16px,2vw,24px)] min-[768px]:grid-cols-2 min-[768px]:items-stretch">
           <BestFitCard play={cardsPlay} />
-
-          <span
-            ref={dividerRef}
-            className="ksc-who-divider mx-auto hidden min-[768px]:grid place-items-center self-center"
-            aria-hidden
-          >
-            <span className="rounded-full border border-[rgba(10,15,76,0.08)] bg-white/80 px-3 py-1.5 font-[family-name:var(--font-inter)] text-[10px] font-bold uppercase tracking-[0.18em] text-[#64748b] shadow-[0_8px_24px_-16px_rgba(10,15,76,0.2)] backdrop-blur-sm">
-              or
-            </span>
-          </span>
-
           <LessIdealCard play={cardsPlay} />
         </div>
       </PageRail>

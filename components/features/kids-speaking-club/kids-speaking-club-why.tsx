@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { HedCursorEntry } from "@/components/core/hed-cursor-entry";
 import { PageRail } from "@/components/core/page-rail";
 import { Button } from "@/components/core/button";
 import { LEVEL_TEST_HREF } from "@/lib/level-test-href";
-import ScrollReveal from "@/components/core/scroll-reveal";
+import {
+  KidsSpeakingClubSplitHeading,
+  KidsSpeakingClubSplitText,
+} from "@/components/features/kids-speaking-club/kids-speaking-club-split-text";
 import {
   MissionBadge,
   SpaceStarfield,
@@ -166,28 +168,21 @@ export function KidsSpeakingClubWhy() {
           <div className="mb-4">
             <MissionBadge>Why it works</MissionBadge>
           </div>
-          <HedCursorEntry
+          <KidsSpeakingClubSplitHeading
             tone="dark"
-            lead="They understand more,"
-            accent="than they speak yet."
+            lead="Children often understand more"
+            accent="than they're ready to say"
             size="clamp(28px, 4vw, 46px)"
             onComplete={() => setSubPlay(true)}
           />
-          <div className="mt-5 max-w-[52ch]">
-            <ScrollReveal
-              play={subPlay}
-              as="div"
-              enableBlur
-              baseOpacity={0.15}
-              blurStrength={3}
-              size="clamp(16px,1.7vw,19px)"
-              color="#dbeafe"
-              containerClassName="w-full"
-              textClassName="!font-normal !leading-[1.62]"
-            >
-              Speaking Club closes that gap. Confidence grows through use, not only study.
-            </ScrollReveal>
-          </div>
+          <KidsSpeakingClubSplitText
+            as="p"
+            split="words"
+            play={subPlay}
+            className="mt-5 max-w-[52ch] font-[family-name:var(--font-inter)] text-[clamp(16px,1.7vw,19px)] font-normal leading-[1.62] text-[#dbeafe]"
+          >
+            Speaking Club closes that gap. Confidence grows through use, not only study.
+          </KidsSpeakingClubSplitText>
         </div>
 
         <p
@@ -224,18 +219,7 @@ export function KidsSpeakingClubWhy() {
           ))}
         </ul>
       </PageRail>
-    </section>
-  );
-}
 
-export function KidsSpeakingClubWhyClose() {
-  const ref = useScrollReveal<HTMLElement>();
-
-  return (
-    <section
-      ref={ref}
-      className="relative overflow-x-clip rounded-[var(--radius-section)] bg-[linear-gradient(180deg,#2563eb_0%,#3b82f6_55%,#60a5fa_100%)] text-white"
-    >
       <PageRail className="relative z-[1] py-[clamp(56px,8vw,96px)]">
         <p
           data-reveal
@@ -245,7 +229,7 @@ export function KidsSpeakingClubWhyClose() {
         </p>
 
         <div data-reveal className="mt-[clamp(32px,4vw,44px)] flex flex-wrap gap-3.5">
-          <Button variant="primary">Enroll Now</Button>
+          <Button variant="primary" href="#enroll">Enroll Now</Button>
           <Button variant="ghost" dark href={LEVEL_TEST_HREF}>
             Take Free Level Test
           </Button>

@@ -1,15 +1,14 @@
 "use client";
 
-import { useRef, useState, type ComponentType } from "react";
+import { useRef, type ComponentType } from "react";
 import {
   LuClipboardCheck,
   LuUsers,
   LuCalendarCheck,
   LuMessageCircle,
 } from "react-icons/lu";
-import { HedCursorEntry } from "@/components/core/hed-cursor-entry";
+import { KidsSpeakingClubSplitHeading } from "@/components/features/kids-speaking-club/kids-speaking-club-split-text";
 import { PageRail } from "@/components/core/page-rail";
-import ScrollReveal from "@/components/core/scroll-reveal";
 import {
   MissionBadge,
   PlayfulStar,
@@ -24,8 +23,8 @@ registerGsap();
 
 /* ============================================================
    Kids Speaking Club — "How it works" steps.
-   A centered vertical timeline: three numbered cards (01 / 02 /
-   03) connected by a thin vertical line. The cards alternate a
+   A centered vertical timeline: four numbered cards connected by
+   a thin vertical line. The cards alternate a
    dark→blue gradient / white / blue gradient treatment. On scroll
    progression the connecting line draws downward, a glowing comet
    head rides the drawn tip, node dots ignite with a halo pulse, and
@@ -34,8 +33,7 @@ registerGsap();
    The data-* hooks carry no styling — they are GSAP selectors only.
    ============================================================ */
 
-// The reference shows three steps; use the first three KSC_STEPS.
-const STEPS = KSC_STEPS.slice(0, 3);
+const STEPS = KSC_STEPS;
 
 const STEP_ICONS: ComponentType<{ className?: string; strokeWidth?: number }>[] = [
   LuClipboardCheck,
@@ -46,16 +44,17 @@ const STEP_ICONS: ComponentType<{ className?: string; strokeWidth?: number }>[] 
 
 type Tone = "dark" | "light" | "blue";
 
-const TONES: Tone[] = ["dark", "light", "blue"];
+const TONES: Tone[] = ["dark", "light", "blue", "light"];
 
 const CARD_GAP = "clamp(160px,28vw,352px)";
 const CARD_DOT_TOP = "clamp(80px,14vw,176px)";
-const CARD_TILTS = [-2.5, 2, -1.5] as const;
+const CARD_TILTS = [-2.5, 2, -1.5, 2.25] as const;
 
 const CARD_STICKERS = [
   { className: "-right-6 -top-5 w-10 text-[#fde047] rotate-12" },
   { className: "-left-7 top-[38%] w-8 text-[#c4b5fd] -rotate-6" },
   { className: "-right-5 bottom-[18%] w-9 text-[#93c5fd] rotate-[18deg]" },
+  { className: "-left-6 bottom-[22%] w-8 text-[#fde047] -rotate-12" },
 ] as const;
 
 const CARD_TONE: Record<
@@ -191,7 +190,6 @@ export function KidsSpeakingClubHow() {
   const lineFillRef = useRef<HTMLDivElement>(null);
   const cometRef = useRef<HTMLDivElement>(null);
   const planetRef = useRef<HTMLDivElement>(null);
-  const [subPlay, setSubPlay] = useState(false);
 
   useGSAP(
     () => {
@@ -210,7 +208,18 @@ export function KidsSpeakingClubHow() {
       const cardTilt = (el: HTMLElement) =>
         Number.parseFloat(el.dataset.cardTilt ?? "0");
 
-      const trackH = () => timeline.getBoundingClientRect().height;
+      const trackH = () => timeline.offsetHeight;
+      const cardProgress = (card: HTMLElement) => {
+        const wrapper = card.parentElement as HTMLElement | null;
+        const cardTop = (wrapper?.offsetTop ?? 0) + card.offsetTop;
+        return gsap.utils.clamp(0.04, 0.92, (cardTop + card.offsetHeight * 0.3) / trackH());
+      };
+      const dotProgress = (dot: HTMLElement) => {
+        const marker = dot.parentElement as HTMLElement | null;
+        const wrapper = marker?.parentElement as HTMLElement | null;
+        const markerTop = (wrapper?.offsetTop ?? 0) + (marker?.offsetTop ?? 0);
+        return gsap.utils.clamp(0.04, 0.92, markerTop / trackH());
+      };
 
       mm.add(MQ.motionOk, () => {
         gsap.set(lineFill, { scaleY: 0, transformOrigin: "top center" });
@@ -218,9 +227,9 @@ export function KidsSpeakingClubHow() {
           const card = el as HTMLElement;
           return {
             autoAlpha: 0,
-            y: 56,
-            scale: 0.92,
-            rotation: cardTilt(card) + (i % 2 === 0 ? -4 : 4),
+            y: 32,
+            scale: 0.98,
+            rotation: cardTilt(card),
           };
         });
         gsap.set(dots, { scale: 0.35, autoAlpha: 0.2 });
@@ -233,13 +242,16 @@ export function KidsSpeakingClubHow() {
           scrollTrigger: {
             trigger: timeline,
             start: "top 78%",
-            end: "+=3200",
+            end: "bottom 78%",
             scrub: 0.75,
             invalidateOnRefresh: true,
           },
         });
 
-        const n = cards.length;
+        const cardProgresses = cards.map(cardProgress);
+        const dotProgresses = dots.map(dotProgress);
+
+        tl.to(lineFill, { scaleY: 1, duration: 1 }, 0);
 
         if (comet) {
           tl.to(comet, { autoAlpha: 1, scale: 1, duration: 0.04 }, 0);
@@ -247,34 +259,32 @@ export function KidsSpeakingClubHow() {
           tl.to(comet, { autoAlpha: 0, scale: 0.8, duration: 0.05 }, 0.96);
         }
 
-        for (let i = 0; i < n; i++) {
-          const at = i / n;
-          const slice = 1 / n;
+        for (let i = 0; i < cards.length; i++) {
+          const at = cardProgresses[i];
           const card = cards[i];
           const tilt = cardTilt(card);
 
-          tl.to(lineFill, { scaleY: (i + 1) / n, duration: slice }, at);
-
           const dot = i > 0 ? dots[i - 1] : null;
           const halo = i > 0 ? halos[i - 1] : null;
+          const dotAt = i > 0 ? dotProgresses[i - 1] : at;
           if (dot) {
             tl.to(
               dot,
-              { scale: 1.1, autoAlpha: 1, ease: "back.out(2)", duration: slice * 0.35 },
-              at + slice * 0.04,
+              { scale: 1.08, autoAlpha: 1, ease: "power2.out", duration: 0.06 },
+              dotAt,
             );
             tl.to(
               dot,
-              { scale: 1, ease: "elastic.out(1, 0.5)", duration: slice * 0.2 },
-              at + slice * 0.18,
+              { scale: 1, ease: "power2.inOut", duration: 0.06 },
+              dotAt + 0.05,
             );
           }
           if (halo) {
             tl.fromTo(
               halo,
               { scale: 0.3, autoAlpha: 0.95 },
-              { scale: 3, autoAlpha: 0, ease: "power2.out", duration: slice * 0.5 },
-              at + slice * 0.04,
+              { scale: 3, autoAlpha: 0, ease: "power2.out", duration: 0.12 },
+              dotAt,
             );
           }
 
@@ -285,14 +295,14 @@ export function KidsSpeakingClubHow() {
               y: 0,
               scale: 1,
               rotation: tilt,
-              ease: "back.out(1.5)",
-              duration: slice * 0.68,
+              ease: "power2.out",
+              duration: 0.12,
             },
-            at + slice * 0.12,
+            at,
           );
 
-          tl.to(glows[i], { autoAlpha: 0.85, duration: slice * 0.25 }, at + slice * 0.12);
-          tl.to(glows[i], { autoAlpha: 0.32, duration: slice * 0.4 }, at + slice * 0.5);
+          tl.to(glows[i], { autoAlpha: 0.72, duration: 0.08 }, at);
+          tl.to(glows[i], { autoAlpha: 0.24, duration: 0.16 }, at + 0.1);
         }
 
         const planetFloat = planetRef.current
@@ -305,23 +315,10 @@ export function KidsSpeakingClubHow() {
             })
           : null;
 
-        const cardFloats = cards.map((card, i) =>
-          gsap.to(card, {
-            y: "+=8",
-            rotation: `+=${i % 2 === 0 ? 0.5 : -0.5}`,
-            duration: 2.8 + i * 0.35,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-            delay: 1.2 + i * 0.2,
-          }),
-        );
-
         return () => {
           tl.scrollTrigger?.kill();
           tl.kill();
           planetFloat?.kill();
-          cardFloats.forEach((t) => t.kill());
         };
       });
 
@@ -369,28 +366,12 @@ export function KidsSpeakingClubHow() {
               How it works
             </MissionBadge>
           </div>
-          <HedCursorEntry
+          <KidsSpeakingClubSplitHeading
             lead="How to"
             accent="join"
             align="center"
             size="clamp(28px, 4vw, 46px)"
-            onComplete={() => setSubPlay(true)}
           />
-          <div className="mx-auto mt-5 max-w-[46ch]">
-            <ScrollReveal
-              play={subPlay}
-              as="div"
-              enableBlur
-              baseOpacity={0.15}
-              blurStrength={3}
-              size="clamp(15px,1.5vw,17px)"
-              color="var(--color-text-muted)"
-              containerClassName="w-full"
-              textClassName="!font-normal !leading-[1.62] text-center"
-            >
-              Three clear steps from fit check to regular speaking practice.
-            </ScrollReveal>
-          </div>
         </div>
 
         {/* Centered vertical timeline */}
