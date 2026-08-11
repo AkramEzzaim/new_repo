@@ -61,9 +61,20 @@ export function KidsFaq() {
                 textAlign="left"
               />
             </h2>
-            <p>
-              If the structure already feels right, go straight to Get Started.
-            </p>
+            <SplitText
+              tag="p"
+              text="If the structure already feels right, go straight to Get Started."
+              className="!block"
+              delay={38}
+              duration={0.7}
+              ease="power3.out"
+              splitType="words"
+              from={{ opacity: 0, y: 24 }}
+              to={{ opacity: 1, y: 0 }}
+              threshold={0.18}
+              rootMargin="-40px"
+              textAlign="left"
+            />
           </div>
 
           <div className="faq-list">

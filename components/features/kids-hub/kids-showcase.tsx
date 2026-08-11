@@ -142,10 +142,20 @@ export function KidsShowcase() {
                   textAlign="left"
                 />
               </h2>
-              <p className="showcase-heading-copy">
-                Scroll through the route. The outcome in focus opens up while
-                the others reduce to a clear title.
-              </p>
+              <SplitText
+                tag="p"
+                text="Scroll through the route. The outcome in focus opens up while the others reduce to a clear title."
+                className="showcase-heading-copy !block"
+                delay={38}
+                duration={0.7}
+                ease="power3.out"
+                splitType="words"
+                from={{ opacity: 0, y: 24 }}
+                to={{ opacity: 1, y: 0 }}
+                threshold={0.18}
+                rootMargin="-36px"
+                textAlign="left"
+              />
             </div>
           }
           items={showcaseOutcomes.map((item) => ({

@@ -5,7 +5,7 @@ import {
 } from "react-icons/lu";
 import { Button } from "@/components/core/button";
 import { PageRail } from "@/components/core/page-rail";
-import { SplitText } from "@/components/core/split-text";
+import { SplitText, SUB_SPLIT } from "@/components/core/split-text";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { CitiesKidsBenefitCards } from "@/components/features/cities-kids/cities-kids-benefit-cards";
@@ -115,6 +115,32 @@ function AnimatedSectionTitle({
   );
 }
 
+function AnimatedSectionSubtitle({
+  children,
+  className = "",
+  textAlign = "left",
+  delay,
+  duration,
+}: {
+  children: string;
+  className?: string;
+  textAlign?: "left" | "center" | "right";
+  delay?: number;
+  duration?: number;
+}) {
+  return (
+    <SplitText
+      {...SUB_SPLIT}
+      tag="p"
+      text={children}
+      textAlign={textAlign}
+      className={`!block ${className}`}
+      delay={delay ?? SUB_SPLIT.delay}
+      duration={duration ?? SUB_SPLIT.duration}
+    />
+  );
+}
+
 export function CitiesKidsPage() {
   return (
     <main className="ck-page">
@@ -132,7 +158,7 @@ export function CitiesKidsPage() {
           <div className="ck-section-head">
             <Eyebrow>Cities across Moldova</Eyebrow>
             <AnimatedSectionTitle lines={["The same Bridgeway standard,", "made to feel close to home."]} />
-            <p>The course stays online. The teaching, placement, and support stay the same.</p>
+            <AnimatedSectionSubtitle>The course stays online. The teaching, placement, and support stay the same.</AnimatedSectionSubtitle>
           </div>
           <CitiesKidsGrid cities={cities} startHref={START_HREF} />
           <aside className="ck-anywhere">
@@ -151,7 +177,7 @@ export function CitiesKidsPage() {
           <div className="ck-section-head ck-section-head--dark">
             <Eyebrow dark>Why it works</Eyebrow>
             <AnimatedSectionTitle lines={["Not more English activity.", "A course that holds together."]} />
-            <p>Online learning works when it removes friction without lowering the standard.</p>
+            <AnimatedSectionSubtitle>Online learning works when it removes friction without lowering the standard.</AnimatedSectionSubtitle>
           </div>
           <CitiesKidsBenefitCards />
           <div className="mt-10"><Ctas dark /></div>
@@ -167,7 +193,7 @@ export function CitiesKidsPage() {
               <Eyebrow dark>Built for children</Eyebrow>
               <AnimatedSectionTitle lines={["Online is the format.", "Structure is the difference."]} />
             </div>
-            <p>A weak children’s course does not become strong just because it is online. The group still has to fit. The pace still has to make sense. Parents still need visibility.</p>
+            <AnimatedSectionSubtitle delay={8} duration={0.45}>A weak children’s course does not become strong just because it is online. The group still has to fit. The pace still has to make sense. Parents still need visibility.</AnimatedSectionSubtitle>
           </div>
           <CitiesKidsStandardCards />
         </PageRail>
@@ -179,7 +205,7 @@ export function CitiesKidsPage() {
             <div className="ck-faq__intro">
               <Eyebrow>Clear answers</Eyebrow>
               <AnimatedSectionTitle lines={["A few things parents usually ask."]} />
-              <p>If the structure already feels right, you can move straight to Get Started.</p>
+              <AnimatedSectionSubtitle delay={8} duration={0.45}>If the structure already feels right, you can move straight to Get Started.</AnimatedSectionSubtitle>
               <Ctas />
             </div>
             <div className="ck-faq__list">
@@ -202,7 +228,7 @@ export function CitiesKidsPage() {
             lines={["Give your child a stronger", "English path from home."]}
             textAlign="center"
           />
-          <p>If you want clearer structure, better group fit, and a course built properly from the beginning, start here.</p>
+          <AnimatedSectionSubtitle textAlign="center" delay={8} duration={0.45}>If you want clearer structure, better group fit, and a course built properly from the beginning, start here.</AnimatedSectionSubtitle>
           <div className="mt-8"><Ctas dark centered /></div>
           <div className="ck-final__support">8-week course <span /> groups of 5–8 <span /> 2990 MDL <span /> 14-day refund policy</div>
         </PageRail>

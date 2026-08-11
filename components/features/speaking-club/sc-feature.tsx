@@ -62,6 +62,40 @@ const RIGHT_CHIPS: ChipDef[] = [
   },
 ];
 
+const KIDS_LEFT_CHIPS: ChipDef[] = [
+  {
+    big: "Live",
+    small: "online sessions",
+    detail: "Guided real-time conversation gives children regular speaking practice with a teacher and a group.",
+    icon: LuRadio,
+    side: "left",
+  },
+  {
+    big: "4",
+    small: "sessions / month",
+    detail: "Four sessions each month keep English active through a steady, manageable rhythm.",
+    icon: LuCalendarDays,
+    side: "left",
+  },
+];
+
+const KIDS_RIGHT_CHIPS: ChipDef[] = [
+  {
+    big: "By age & level",
+    small: "grouped",
+    detail: "Children join a speaking group shaped around both their age and their current English level.",
+    icon: LuLayers,
+    side: "right",
+  },
+  {
+    big: "790 MDL",
+    small: "/ month",
+    detail: "One clear monthly price for a focused speaking format with four live sessions.",
+    icon: LuWallet,
+    side: "right",
+  },
+];
+
 function ChipRow({ big, small, detail, icon: Icon, side }: ChipDef) {
   const rowRef = useRef<HTMLDivElement>(null);
   const chipRef = useRef<HTMLSpanElement>(null);
@@ -306,11 +340,14 @@ function ChipRow({ big, small, detail, icon: Icon, side }: ChipDef) {
   );
 }
 
-export function ScFeature() {
+export function ScFeature({ audience = "adults" }: { audience?: "adults" | "kids" }) {
   const root = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
   const cardTrackRef = useRef<HTMLDivElement>(null);
   const cardViewportRef = useRef<HTMLDivElement>(null);
+  const isKids = audience === "kids";
+  const leftChips = isKids ? KIDS_LEFT_CHIPS : LEFT_CHIPS;
+  const rightChips = isKids ? KIDS_RIGHT_CHIPS : RIGHT_CHIPS;
 
   // Five distinct queries live here (motion-only, mobile+motion,
   // desktop+reduce, mobile+reduce, plus the desktop+motion branch below),
@@ -648,6 +685,7 @@ export function ScFeature() {
   return (
     <section
       ref={root}
+      aria-label={isKids ? "Kids Speaking Club format" : "Adults Speaking Club format"}
       className="relative overflow-visible rounded-[var(--radius-section)] bg-[#f5f7ff] pt-[clamp(32px,5vw,64px)] pb-[clamp(96px,12vh,160px)] text-[var(--color-navy)]"
     >
       {/* Soft blue wash keeps depth in the light treatment. */}
@@ -676,7 +714,7 @@ export function ScFeature() {
           <div className="ft-stage grid grid-cols-[1fr_auto_1fr] items-center gap-[clamp(16px,3vw,48px)] overflow-visible max-[899px]:grid-cols-1 max-[899px]:gap-8">
             {/* LEFT column: two chips, pushed to top & bottom of the card */}
             <div className="ft-side flex flex-col justify-between gap-[clamp(80px,18vh,200px)] overflow-visible py-[clamp(20px,5vh,60px)] max-[899px]:hidden">
-              {LEFT_CHIPS.map((c) => (
+              {leftChips.map((c) => (
                 <div key={c.big} className="flex justify-end">
                   <ChipRow {...c} />
                 </div>
@@ -686,26 +724,36 @@ export function ScFeature() {
             {/* 3D card — perspective wrapper + spin layer + front/back faces */}
             <div className="ft-card-3d mx-auto w-[min(70vw,300px)] [perspective:1400px] [transform-style:preserve-3d] max-[899px]:[perspective:1000px]">
               <div className="ft-card-spin relative aspect-[0.66] w-full [transform-style:preserve-3d] will-change-transform">
-                <div className="ft-card absolute inset-0 overflow-hidden rounded-3xl border border-[rgba(160,178,255,0.4)] [background:linear-gradient(150deg,rgba(120,140,255,0.22)_0%,rgba(37,99,235,0.32)_55%,rgba(10,15,76,0.5)_100%)] shadow-[0_40px_90px_-40px_rgba(37,99,235,0.7)] [backface-visibility:hidden] [transform:translateZ(2px)] backdrop-blur-[10px]">
-                  <div aria-hidden className="absolute inset-0 [background:radial-gradient(120%_80%_at_30%_0%,rgba(255,255,255,0.18)_0%,transparent_50%)]" />
-                  <div className="absolute left-[22px] top-5 font-[var(--font-gotham),sans-serif] text-[13px] font-bold tracking-[0.04em] text-[rgba(255,255,255,0.9)]">
-                    Speaking Club
+                <div
+                  className={`ft-card absolute inset-0 overflow-hidden rounded-3xl border shadow-[0_40px_90px_-40px_rgba(37,99,235,0.7)] [backface-visibility:hidden] [transform:translateZ(2px)] backdrop-blur-[10px] ${
+                    isKids
+                      ? "border-white bg-[linear-gradient(150deg,#ffffff_0%,#eff6ff_48%,#bfdbfe_100%)]"
+                      : "border-[rgba(160,178,255,0.4)] [background:linear-gradient(150deg,rgba(120,140,255,0.22)_0%,rgba(37,99,235,0.32)_55%,rgba(10,15,76,0.5)_100%)]"
+                  }`}
+                >
+                  <div aria-hidden className={`absolute inset-0 ${isKids ? "[background:radial-gradient(120%_80%_at_30%_0%,rgba(255,255,255,0.95)_0%,transparent_58%)]" : "[background:radial-gradient(120%_80%_at_30%_0%,rgba(255,255,255,0.18)_0%,transparent_50%)]"}`} />
+                  <div className={`absolute left-[22px] top-5 font-[var(--font-gotham),sans-serif] text-[13px] font-bold tracking-[0.04em] ${isKids ? "text-[#1e3a8a]" : "text-[rgba(255,255,255,0.9)]"}`}>
+                    {isKids ? "Kids Speaking Club" : "Speaking Club"}
                   </div>
-                  <div className="absolute bottom-[22px] left-[22px] font-[var(--font-inter),sans-serif] text-[13px] tracking-[0.18em] text-[rgba(217,228,252,0.85)]">
-                    •••• &nbsp;ADULTS
+                  <div className={`absolute bottom-[22px] left-[22px] font-[var(--font-inter),sans-serif] text-[13px] tracking-[0.18em] ${isKids ? "text-[#2563eb]" : "text-[rgba(217,228,252,0.85)]"}`}>
+                    •••• &nbsp;{isKids ? "KIDS" : "ADULTS"}
                   </div>
                 </div>
                 <div
                   aria-hidden
-                  className="ft-card-back absolute inset-0 overflow-hidden rounded-3xl border border-[rgba(37,99,235,0.45)] bg-[var(--color-navy-deep)] shadow-[0_40px_90px_-40px_rgba(37,99,235,0.5)] [backface-visibility:hidden] [transform:rotateY(180deg)_translateZ(2px)]"
+                  className={`ft-card-back absolute inset-0 overflow-hidden rounded-3xl border shadow-[0_40px_90px_-40px_rgba(37,99,235,0.5)] [backface-visibility:hidden] [transform:rotateY(180deg)_translateZ(2px)] ${
+                    isKids
+                      ? "border-white bg-[linear-gradient(145deg,#ffffff_0%,#dbeafe_55%,#bfdbfe_100%)]"
+                      : "border-[rgba(37,99,235,0.45)] bg-[var(--color-navy-deep)]"
+                  }`}
                 >
-                  <div aria-hidden className="absolute inset-0 [background:radial-gradient(120%_90%_at_70%_20%,rgba(37,99,235,0.35)_0%,transparent_55%)]" />
+                  <div aria-hidden className={`absolute inset-0 ${isKids ? "[background:radial-gradient(120%_90%_at_70%_20%,rgba(255,255,255,0.95)_0%,transparent_60%)]" : "[background:radial-gradient(120%_90%_at_70%_20%,rgba(37,99,235,0.35)_0%,transparent_55%)]"}`} />
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-                    <span className="font-[var(--font-gotham),sans-serif] text-[11px] font-bold uppercase tracking-[0.22em] text-[rgba(160,178,255,0.55)]">
+                    <span className={`font-[var(--font-gotham),sans-serif] text-[11px] font-bold uppercase tracking-[0.22em] ${isKids ? "text-[#2563eb]/65" : "text-[rgba(160,178,255,0.55)]"}`}>
                       Bridgeway
                     </span>
-                    <span className="font-[var(--font-gotham),sans-serif] text-[clamp(18px,2.2vw,22px)] font-bold tracking-[-0.02em] text-[rgba(217,228,252,0.92)]">
-                      Speaking Club
+                    <span className={`font-[var(--font-gotham),sans-serif] text-[clamp(18px,2.2vw,22px)] font-bold tracking-[-0.02em] ${isKids ? "text-[#1e3a8a]" : "text-[rgba(217,228,252,0.92)]"}`}>
+                      {isKids ? "Kids Speaking Club" : "Speaking Club"}
                     </span>
                   </div>
                 </div>
@@ -714,7 +762,7 @@ export function ScFeature() {
 
             {/* RIGHT column: two chips, pushed to top & bottom of the card */}
             <div className="ft-side flex flex-col justify-between gap-[clamp(80px,18vh,200px)] overflow-visible py-[clamp(20px,5vh,60px)] max-[899px]:hidden">
-              {RIGHT_CHIPS.map((c) => (
+              {rightChips.map((c) => (
                 <div key={c.big} className="flex justify-start">
                   <ChipRow {...c} />
                 </div>
@@ -723,7 +771,7 @@ export function ScFeature() {
 
             {/* MOBILE-only: all four chips as a simple 2-col grid under the card */}
             <div className="ft-mobile-chips hidden max-[899px]:grid max-[899px]:grid-cols-2 max-[899px]:gap-3">
-              {[...LEFT_CHIPS, ...RIGHT_CHIPS].map((c) => (
+              {[...leftChips, ...rightChips].map((c) => (
                 <div key={c.big} className="flex justify-center">
                   <ChipRow {...c} />
                 </div>

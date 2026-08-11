@@ -8,7 +8,7 @@ import {
   LuUsersRound,
 } from "react-icons/lu";
 import { PageRail } from "@/components/core/page-rail";
-import { SplitText } from "@/components/core/split-text";
+import { SplitText, SUB_SPLIT } from "@/components/core/split-text";
 import {
   gsap,
   pinnedTimeline,
@@ -273,10 +273,13 @@ export function CitiesKidsConnectedClassroom() {
           </h2>
           <div className="ck-intro__rule" aria-hidden><span /></div>
 
-          <p className="ck-intro__lead">
-            Your child can join live English classes from home, with thoughtful placement and a
-            group that fits.
-          </p>
+          <SplitText
+            {...SUB_SPLIT}
+            tag="p"
+            text="Your child can join live English classes from home, with thoughtful placement and a group that fits."
+            textAlign="left"
+            className="ck-intro__lead !block"
+          />
           <p>
             Every week follows a clear rhythm, so children know where they are going and parents
             know what comes next.

@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { LuMessagesSquare } from "react-icons/lu";
 import { PageRail } from "@/components/core/page-rail";
-import { SplitText } from "@/components/core/split-text";
+import { SplitText, SUB_SPLIT } from "@/components/core/split-text";
 import { gsap, pinnedTimeline, registerGsap, useMotionMedia } from "@/lib/motion";
 
 registerGsap();
@@ -90,7 +90,13 @@ export function CitiesKidsProcess() {
                 rootMargin="-40px"
               />
             </h2>
-            <p>Parents should know what happens next before their child even joins.</p>
+            <SplitText
+              {...SUB_SPLIT}
+              tag="p"
+              text="Parents should know what happens next before their child even joins."
+              textAlign="left"
+              className="!block"
+            />
             <div className="ck-process__mini">
               <LuMessagesSquare aria-hidden />
               <span><strong>Need help first?</strong> Talk to us and we’ll guide the fit.</span>

@@ -11,7 +11,7 @@ import emojiSun from "@/components/features/kids-hub/img/emoji-sun.png";
 import kidDefault from "@/public/cities-kids/kid-default.png";
 import kidHover from "@/public/cities-kids/kid-hover.png";
 import { Button } from "@/components/core/button";
-import { SplitText } from "@/components/core/split-text";
+import { SplitText, SUB_SPLIT } from "@/components/core/split-text";
 
 const START_HREF = "/groupe_kids";
 const TALK_HREF = "mailto:hello@bridgeway.md";
@@ -155,10 +155,15 @@ export function CitiesKidsInteractiveHero() {
       </div>
 
       <div className="ck-kid-showcase__footer">
-        <p>
-          Live online classes for parents who want more than convenience
-          they want a course they can actually trust.
-        </p>
+        <SplitText
+          {...SUB_SPLIT}
+          tag="p"
+          text="Live online classes for parents who want more than convenience—they want a course they can actually trust."
+          textAlign="left"
+          className="!block"
+          threshold={0.01}
+          rootMargin="0px"
+        />
         <div className="ck-kid-showcase__ctas">
           <Button href={START_HREF}>Get Started</Button>
           <Button href={TALK_HREF} variant="ghost">Talk to Us</Button>

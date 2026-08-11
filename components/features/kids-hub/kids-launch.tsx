@@ -190,10 +190,20 @@ export function KidsLaunch() {
               />
             </h2>
 
-            <p className="launch-support">
-              Clearer structure, better group fit, a course that feels properly
-              built from the start.
-            </p>
+            <SplitText
+              tag="p"
+              text="Clearer structure, better group fit, a course that feels properly built from the start."
+              className="launch-support !block"
+              delay={38}
+              duration={0.7}
+              ease="power3.out"
+              splitType="words"
+              from={{ opacity: 0, y: 24 }}
+              to={{ opacity: 1, y: 0 }}
+              threshold={0.14}
+              rootMargin="-40px"
+              textAlign="left"
+            />
 
             <div className="launch-actions">
               <Button

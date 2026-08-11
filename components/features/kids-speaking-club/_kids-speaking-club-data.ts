@@ -59,25 +59,21 @@ export const KSC_BUILDS = [
   {
     label: "More speaking time",
     detail: "regular live use inside the right level group.",
-    illustration: "/kids/illustrations/learning.svg",
     accent: "from-[#38bdf8] via-[#0ea5e9] to-[#6366f1]",
   },
   {
     label: "More comfort aloud",
     detail: "confidence grows when speaking stops feeling rare.",
-    illustration: "/kids/illustrations/confidence.svg",
     accent: "from-[#fde047] via-[#fb923c] to-[#f97316]",
   },
   {
     label: "Less hesitation",
     detail: "responding and using familiar language more freely.",
-    illustration: "/kids/illustrations/children.svg",
     accent: "from-[#e879f9] via-[#c026d3] to-[#7c3aed]",
   },
   {
     label: "Continuity",
     detail: "English stays active between lessons and course cycles.",
-    illustration: "/kids/illustrations/progression.svg",
     accent: "from-[#4ade80] via-[#10b981] to-[#06b6d4]",
   },
 ] as const;

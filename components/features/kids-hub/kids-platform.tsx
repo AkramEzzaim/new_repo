@@ -182,7 +182,20 @@ export function KidsPlatform() {
                 textAlign="left"
               />
             </h2>
-            <p>The course shouldn&apos;t disappear the moment class ends.</p>
+            <SplitText
+              tag="p"
+              text="The course shouldn't disappear the moment class ends."
+              className="!block"
+              delay={38}
+              duration={0.7}
+              ease="power3.out"
+              splitType="words"
+              from={{ opacity: 0, y: 24 }}
+              to={{ opacity: 1, y: 0 }}
+              threshold={0.16}
+              rootMargin="-48px"
+              textAlign="left"
+            />
           </div>
 
           <div className="platform-orbit-stage" aria-hidden="true">
