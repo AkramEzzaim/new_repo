@@ -20,6 +20,8 @@ type KidsSpeakingClubSplitTextProps = {
   style?: CSSProperties;
   split?: "lines" | "words" | "chars";
   delay?: number;
+  duration?: number;
+  stagger?: number;
   play?: boolean;
   onComplete?: () => void;
 };
@@ -34,6 +36,9 @@ type KidsSpeakingClubSplitHeadingProps = {
   className?: string;
   style?: CSSProperties;
   id?: string;
+  duration?: number;
+  stagger?: number;
+  accentDelay?: number;
   onComplete?: () => void;
 };
 
@@ -44,6 +49,8 @@ export function KidsSpeakingClubSplitText({
   style,
   split = "lines",
   delay = 0,
+  duration,
+  stagger,
   play,
   onComplete,
 }: KidsSpeakingClubSplitTextProps) {
@@ -106,8 +113,8 @@ export function KidsSpeakingClubSplitText({
           yPercent: 0,
           y: 0,
           filter: "blur(0px)",
-          duration: split === "lines" ? 0.9 : 0.72,
-          stagger: split === "chars" ? 0.018 : split === "words" ? 0.055 : 0.11,
+          duration: duration ?? (split === "lines" ? 0.9 : 0.72),
+          stagger: stagger ?? (split === "chars" ? 0.018 : split === "words" ? 0.055 : 0.11),
           delay,
           ease: M.ease,
           onComplete: () => onCompleteRef.current?.(),
@@ -130,7 +137,7 @@ export function KidsSpeakingClubSplitText({
         splitText.revert();
       };
     },
-    { scope: ref, dependencies: [fontsReady, split, delay, play] },
+    { scope: ref, dependencies: [fontsReady, split, delay, duration, stagger, play] },
   );
 
   return (
@@ -150,6 +157,9 @@ export function KidsSpeakingClubSplitHeading({
   className,
   style,
   id,
+  duration,
+  stagger,
+  accentDelay = 0.12,
   onComplete,
 }: KidsSpeakingClubSplitHeadingProps) {
   const leadColor = tone === "dark" ? "#f3f6ff" : "var(--color-navy)";
@@ -171,14 +181,22 @@ export function KidsSpeakingClubSplitHeading({
         ...style,
       }}
     >
-      <KidsSpeakingClubSplitText as="span" split="words" style={{ display: "block", color: leadColor }}>
+      <KidsSpeakingClubSplitText
+        as="span"
+        split="words"
+        duration={duration}
+        stagger={stagger}
+        style={{ display: "block", color: leadColor }}
+      >
         {lead}
       </KidsSpeakingClubSplitText>
       {" "}
       <KidsSpeakingClubSplitText
         as="span"
         split="words"
-        delay={0.12}
+        delay={accentDelay}
+        duration={duration}
+        stagger={stagger}
         onComplete={onComplete}
         style={{ display: "block", marginTop: "0.06em", color: accentColor }}
       >

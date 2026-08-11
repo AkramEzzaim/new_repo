@@ -3,19 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, type PointerEvent } from "react";
-import {
-  LuArrowRight,
-  LuBadgeCheck,
-  LuMessageCircle,
-  LuRadio,
-} from "react-icons/lu";
+import { LuArrowRight, LuBadgeCheck } from "react-icons/lu";
 import { Button } from "@/components/core/button";
-import Particles from "@/components/decor/particles";
 import { SiteHeader } from "@/components/layout/site-header";
 import SplitText from "@/components/features/kids-hub/split-text";
 import { KSC_SPEC_CHIPS } from "@/components/features/kids-speaking-club/_kids-speaking-club-data";
 import backgroundImage from "@/components/features/kids-hub/img/bg-space.png";
-import jumpRopeImage from "@/components/features/kids-hub/img/jump_rope_human.png";
 import { LEVEL_TEST_HREF } from "@/lib/level-test-href";
 import styles from "./kids-speaking-club-hero.module.css";
 
@@ -58,23 +51,6 @@ export function KidsSpeakingClubHero() {
         priority
         sizes="100vw"
       />
-
-      <div className={styles.particleLayer} aria-hidden>
-        <Particles
-          className={styles.particles}
-          particleColors={["#ffffff", "#d9ecff", "#8fc7ff"]}
-          particleCount={150}
-          particleSpread={13}
-          speed={0.08}
-          particleBaseSize={72}
-          sizeRandomness={1.4}
-          cameraDistance={22}
-          moveParticlesOnHover
-          particleHoverFactor={0.32}
-          alphaParticles
-          pixelRatio={1.25}
-        />
-      </div>
 
       <div className={styles.header}>
         <SiteHeader theme="light" />
@@ -173,48 +149,64 @@ export function KidsSpeakingClubHero() {
             <span>Speaking practice • age-and-level groups • monthly format</span>
           </div>
 
-          <Link href="#speaking-fit" className={styles.supportCta}>
-            Not sure? <span>Get Started</span>
-          </Link>
+          <div className={styles.secondaryActions}>
+            <Link href="#speaking-fit" className={styles.supportCta}>
+              Not sure? <span>Get Started</span>
+            </Link>
 
-          <Link href="/groupe_kids" className={styles.microReveal}>
-            Works best alongside the Kids English Course.
-          </Link>
+            <Link href="/groupe_kids" className={styles.microReveal}>
+              Works best alongside the Kids English Course.
+            </Link>
+          </div>
         </div>
 
         <div className={styles.art} aria-hidden>
           <div className={styles.artScene}>
-            <div className={styles.artDecor}>
-              <span className={`${styles.speechPlanet} ${styles.speechPlanetOne}`}>
-                <span className={styles.speechOrbit} />
-                <LuMessageCircle />
-              </span>
-              <span className={`${styles.speechPlanet} ${styles.speechPlanetTwo}`}>
-                <span className={styles.speechOrbit} />
-                <span className={styles.speechDots}><i /><i /><i /></span>
-              </span>
-              <span className={styles.signalBeacon}>
-                <span /><span /><span />
-                <LuRadio />
-              </span>
-              <span className={`${styles.sparkDot} ${styles.dotOne}`} />
-              <span className={`${styles.sparkDot} ${styles.dotTwo}`} />
-              <span className={`${styles.sparkDot} ${styles.dotThree}`} />
-              <span className={`${styles.comet} ${styles.cometOne}`} />
-              <span className={`${styles.comet} ${styles.cometTwo}`} />
-              <svg className={styles.orbits} viewBox="0 0 760 520">
-                <path d="M70 280C202 96 520 82 692 226" />
-                <path d="M108 382C302 498 580 434 710 278" />
-                <path d="M126 162C292 42 558 86 722 354" />
-              </svg>
+            <span className={`${styles.decorDot} ${styles.decorDotOne}`} />
+            <span className={`${styles.decorDot} ${styles.decorDotTwo}`} />
+            <span className={`${styles.decorDot} ${styles.decorDotThree}`} />
+
+            <div className={`${styles.portraitCard} ${styles.portraitOne}`}>
+              <span className={styles.portraitBackdrop} />
+              <Image
+                className={styles.portraitImage}
+                src="/kids-speaking-club/hero-pointing.png"
+                alt=""
+                width={1024}
+                height={1536}
+                priority
+                unoptimized
+                sizes="(max-width: 640px) 44vw, (max-width: 980px) 28vw, 15vw"
+              />
             </div>
-            <Image
-              className={styles.heroImage}
-              src={jumpRopeImage}
-              alt=""
-              priority
-              sizes="(max-width: 900px) 96vw, 58vw"
-            />
+
+            <div className={`${styles.portraitCard} ${styles.portraitTwo}`}>
+              <span className={styles.portraitBackdrop} />
+              <Image
+                className={styles.portraitImage}
+                src="/kids-speaking-club/hero-crossed-arms.png"
+                alt=""
+                width={1024}
+                height={1536}
+                priority
+                unoptimized
+                sizes="(max-width: 640px) 44vw, (max-width: 980px) 28vw, 15vw"
+              />
+            </div>
+
+            <div className={`${styles.portraitCard} ${styles.portraitThree}`}>
+              <span className={styles.portraitBackdrop} />
+              <Image
+                className={styles.portraitImage}
+                src="/kids-speaking-club/hero-thumbs-up.png"
+                alt=""
+                width={1024}
+                height={1536}
+                priority
+                unoptimized
+                sizes="(max-width: 640px) 44vw, (max-width: 980px) 28vw, 15vw"
+              />
+            </div>
           </div>
         </div>
       </div>

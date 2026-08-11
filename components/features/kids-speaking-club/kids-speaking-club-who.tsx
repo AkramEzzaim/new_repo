@@ -47,7 +47,7 @@ function BestFitCard({ play }: { play: boolean }) {
             y: 0,
             scale: 1,
             filter: "blur(0px)",
-            duration: M.dur,
+            duration: 0.38,
             ease: M.ease,
           },
         );
@@ -159,9 +159,9 @@ function LessIdealCard({ play }: { play: boolean }) {
             y: 0,
             scale: 1,
             filter: "blur(0px)",
-            duration: M.dur,
+            duration: 0.38,
             ease: M.ease,
-            delay: 0.1,
+            delay: 0.04,
           },
         );
 
@@ -333,6 +333,9 @@ export function KidsSpeakingClubWho() {
             lead="The speaking layer,"
             accent="not the foundation course"
             size="clamp(28px, 4vw, 46px)"
+            duration={0.4}
+            stagger={0.025}
+            accentDelay={0.04}
             onComplete={() => setSubPlay(true)}
           />
 
@@ -340,6 +343,8 @@ export function KidsSpeakingClubWho() {
             as="p"
             split="words"
             play={subPlay}
+            duration={0.34}
+            stagger={0.02}
             onComplete={() => setCardsPlay(true)}
             className="mt-5 max-w-[52ch] font-[family-name:var(--font-inter)] text-[clamp(16px,1.7vw,19px)] font-normal leading-[1.62] text-[var(--color-text-muted)]"
           >

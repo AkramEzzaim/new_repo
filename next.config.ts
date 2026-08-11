@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
       { pathname: "/rocket_no-bg.png" },
       { pathname: "/small-astronaut.png" },
       { pathname: "/character_speakingclub.png" },
+      { pathname: "/kids-speaking-club/**" },
       { pathname: "/logo-dark.svg" },
       { pathname: "/logo-light.png" },
       // Imported landing prototype assets
