@@ -82,22 +82,18 @@ export const KSC_STEPS = [
   {
     title: "Check the fit",
     detail: "free level test, or Get Started if you'd like help deciding.",
-    accent: "from-[#60a5fa] to-[#2563eb]",
   },
   {
     title: "We confirm age & level",
     detail: "your child is matched into the right speaking group.",
-    accent: "from-[#818cf8] to-[#4f46e5]",
   },
   {
     title: "Enroll monthly",
     detail: "join on the monthly format.",
-    accent: "from-[#38bdf8] to-[#0284c7]",
   },
   {
     title: "Start speaking more",
     detail: "regular practice in a lighter, focused format.",
-    accent: "from-[#a78bfa] to-[#7c3aed]",
   },
 ] as const;
 

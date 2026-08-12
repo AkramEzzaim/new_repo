@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { LuCircleCheck, LuTriangleAlert } from "react-icons/lu";
-import { PageRail } from "@/components/core/page-rail";
+import { useRef } from "react";
 import {
-  KidsSpeakingClubSplitHeading,
-  KidsSpeakingClubSplitText,
-} from "@/components/features/kids-speaking-club/kids-speaking-club-split-text";
+  LuArrowRight,
+  LuCircleCheck,
+  LuTriangleAlert,
+} from "react-icons/lu";
+import { PageRail } from "@/components/core/page-rail";
 import { MissionBadge } from "@/components/features/kids-shared/kids-space-decor";
 import { registerGsap, gsap, useGSAP, M, MQ } from "@/lib/motion";
 
@@ -22,7 +22,24 @@ registerGsap();
 const SUB =
   "Best for children who already have some base and need more time using English out loud.";
 
-function BestFitCard({ play }: { play: boolean }) {
+function ScrollSplitWords({ text }: { text: string }) {
+  const words = text.split(" ");
+
+  return (
+    <span aria-hidden="true">
+      {words.map((word, index) => (
+        <span key={`${word}-${index}`} className="inline-block overflow-hidden align-bottom">
+          <span data-who-word className="inline-block will-change-transform">
+            {word}
+          </span>
+          {index < words.length - 1 ? "\u00a0" : null}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function BestFitCard() {
   const cardRef = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -33,25 +50,6 @@ function BestFitCard({ play }: { play: boolean }) {
       const mm = gsap.matchMedia();
 
       mm.add(MQ.motionOk, () => {
-        if (!play) {
-          gsap.set(card, { autoAlpha: 0, x: -32, y: 24, scale: 0.96, filter: "blur(8px)" });
-          return;
-        }
-
-        gsap.fromTo(
-          card,
-          { autoAlpha: 0, x: -32, y: 24, scale: 0.96, filter: "blur(8px)" },
-          {
-            autoAlpha: 1,
-            x: 0,
-            y: 0,
-            scale: 1,
-            filter: "blur(0px)",
-            duration: 0.38,
-            ease: M.ease,
-          },
-        );
-
         let hoverTl: gsap.core.Timeline | null = null;
         const killHover = () => {
           hoverTl?.kill();
@@ -62,9 +60,8 @@ function BestFitCard({ play }: { play: boolean }) {
           killHover();
           hoverTl = gsap.timeline({ defaults: { ease: M.easeOut, duration: 0.42 } });
           hoverTl.to(card, {
-            y: -6,
-            scale: 1.015,
-            boxShadow: "0 28px 64px -24px rgba(29,78,216,0.55)",
+            y: -4,
+            boxShadow: "0 30px 64px -30px rgba(15,75,210,0.52)",
           });
         };
 
@@ -73,8 +70,7 @@ function BestFitCard({ play }: { play: boolean }) {
           hoverTl = gsap.timeline({ defaults: { ease: M.easeInOut, duration: 0.38 } });
           hoverTl.to(card, {
             y: 0,
-            scale: 1,
-            boxShadow: "0 20px 48px -22px rgba(29,78,216,0.42)",
+            boxShadow: "0 24px 52px -32px rgba(15,75,210,0.42)",
           });
         };
 
@@ -98,42 +94,37 @@ function BestFitCard({ play }: { play: boolean }) {
 
       return () => mm.revert();
     },
-    { scope: cardRef, dependencies: [play] },
+    { scope: cardRef },
   );
 
   return (
     <article
       ref={cardRef}
       tabIndex={0}
-      className="ksc-who-card ksc-who-card--fit relative overflow-hidden rounded-[clamp(20px,2.4vw,26px)] border border-[#60a5fa]/35 bg-[linear-gradient(150deg,#3b82f6_0%,#2563eb_52%,#1d4ed8_100%)] p-[clamp(24px,3vw,32px)] text-white shadow-[0_20px_48px_-22px_rgba(29,78,216,0.42)] outline-none will-change-transform focus-visible:ring-2 focus-visible:ring-[#93c5fd] focus-visible:ring-offset-2 focus-visible:ring-offset-[#e6ebf6]"
+      className="ksc-who-card ksc-who-card--fit relative h-full min-h-[clamp(280px,22vw,340px)] overflow-hidden rounded-[clamp(22px,2.2vw,30px)] border border-[#62a0ff]/55 bg-[linear-gradient(145deg,#1672ff_0%,#0758e8_55%,#0648c8_100%)] p-[clamp(26px,3vw,40px)] text-white shadow-[0_24px_52px_-32px_rgba(15,75,210,0.42)] outline-none will-change-transform focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#eaf2ff]"
     >
-      <div
-        className="pointer-events-none absolute inset-0 [background:radial-gradient(120%_80%_at_18%_0%,rgba(255,255,255,0.22)_0%,transparent_55%)]"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute -right-8 -top-8 size-32 rounded-full bg-white/10 blur-2xl"
-        aria-hidden
-      />
+      <div aria-hidden className="pointer-events-none absolute inset-0 [background:radial-gradient(100%_90%_at_0%_0%,rgba(89,169,255,0.5)_0%,transparent_58%)]" />
+      <span aria-hidden className="pointer-events-none absolute right-7 top-5 h-24 w-36 opacity-25 [background-image:radial-gradient(circle,#fff_2px,transparent_2.5px)] [background-size:15px_15px] [mask-image:linear-gradient(135deg,#000,transparent_90%)]" />
 
-      <div className="relative">
-        <div className="mb-4 flex items-center gap-2.5">
-          <span className="grid size-8 place-items-center rounded-full border border-white/25 bg-white/15 text-white backdrop-blur-sm">
-            <LuCircleCheck className="size-4" strokeWidth={2.25} aria-hidden />
+      <div className="relative flex h-full flex-col justify-center">
+          <div className="flex items-center gap-3">
+          <span className="grid size-10 place-items-center rounded-full bg-white text-[#1264eb] shadow-[0_8px_20px_-10px_rgba(0,30,100,0.5)]">
+            <LuCircleCheck className="size-5" strokeWidth={2.5} aria-hidden />
           </span>
-          <span className="font-[family-name:var(--font-inter)] text-[12px] font-bold uppercase tracking-[0.14em] text-[#dbeafe]">
+          <span className="font-[family-name:var(--font-inter)] text-[clamp(13px,1.3vw,18px)] font-extrabold uppercase tracking-[0.06em] text-white">
             Best fit
           </span>
         </div>
-        <p className="m-0 font-[family-name:var(--font-inter)] text-[clamp(15px,1.5vw,17px)] leading-[1.65] text-[rgba(255,255,255,0.92)]">
-          your child has some base and would gain from more speaking confidence; you want more speaking exposure without committing to another full course.
-        </p>
+          <span aria-hidden className="my-5 block h-px w-full max-w-[260px] bg-white/55" />
+          <p className="m-0 max-w-[36ch] font-[family-name:var(--font-inter)] text-[clamp(15px,1.4vw,18px)] leading-[1.65] text-white/95">
+            Your child has some base and would gain from more speaking confidence; you want more speaking exposure without committing to another full course.
+          </p>
       </div>
     </article>
   );
 }
 
-function LessIdealCard({ play }: { play: boolean }) {
+function LessIdealCard() {
   const cardRef = useRef<HTMLElement>(null);
   const linkRef = useRef<HTMLAnchorElement>(null);
 
@@ -145,26 +136,6 @@ function LessIdealCard({ play }: { play: boolean }) {
       const mm = gsap.matchMedia();
 
       mm.add(MQ.motionOk, () => {
-        if (!play) {
-          gsap.set(card, { autoAlpha: 0, x: 32, y: 24, scale: 0.96, filter: "blur(8px)" });
-          return;
-        }
-
-        gsap.fromTo(
-          card,
-          { autoAlpha: 0, x: 32, y: 24, scale: 0.96, filter: "blur(8px)" },
-          {
-            autoAlpha: 1,
-            x: 0,
-            y: 0,
-            scale: 1,
-            filter: "blur(0px)",
-            duration: 0.38,
-            ease: M.ease,
-            delay: 0.04,
-          },
-        );
-
         let hoverTl: gsap.core.Timeline | null = null;
         const killHover = () => {
           hoverTl?.kill();
@@ -175,9 +146,9 @@ function LessIdealCard({ play }: { play: boolean }) {
           killHover();
           hoverTl = gsap.timeline({ defaults: { ease: M.easeOut, duration: 0.42 } });
           hoverTl.to(card, {
-            y: -4,
-            borderColor: "rgba(37,99,235,0.22)",
-            boxShadow: "0 22px 52px -26px rgba(30,64,175,0.18)",
+            y: -3,
+            borderColor: "rgba(37,99,235,0.26)",
+            boxShadow: "0 20px 44px -34px rgba(30,64,175,0.24)",
           });
         };
 
@@ -186,8 +157,8 @@ function LessIdealCard({ play }: { play: boolean }) {
           hoverTl = gsap.timeline({ defaults: { ease: M.easeInOut, duration: 0.38 } });
           hoverTl.to(card, {
             y: 0,
-            borderColor: "rgba(10,15,76,0.1)",
-            boxShadow: "0 12px 32px -24px rgba(10,15,76,0.12)",
+            borderColor: "rgba(37,99,235,0.14)",
+            boxShadow: "0 14px 34px -30px rgba(30,64,175,0.18)",
           });
         };
 
@@ -219,39 +190,38 @@ function LessIdealCard({ play }: { play: boolean }) {
 
       return () => mm.revert();
     },
-    { scope: cardRef, dependencies: [play] },
+    { scope: cardRef },
   );
 
   return (
     <article
       ref={cardRef}
-      className="ksc-who-card ksc-who-card--alt relative overflow-hidden rounded-[clamp(20px,2.4vw,26px)] border border-dashed border-[rgba(10,15,76,0.1)] bg-white/75 p-[clamp(24px,3vw,32px)] shadow-[0_12px_32px_-24px_rgba(10,15,76,0.12)] backdrop-blur-sm will-change-transform"
+      className="ksc-who-card ksc-who-card--alt relative h-full min-h-[clamp(280px,22vw,340px)] overflow-hidden rounded-[clamp(22px,2.2vw,30px)] border border-white/90 bg-white/95 p-[clamp(26px,3vw,40px)] shadow-[0_24px_52px_-34px_rgba(30,64,175,0.3)] will-change-transform"
     >
-      <div
-        className="pointer-events-none absolute inset-0 [background:radial-gradient(90%_70%_at_100%_0%,rgba(37,99,235,0.06)_0%,transparent_60%)]"
-        aria-hidden
-      />
-
-      <div className="relative">
-        <div className="mb-4 flex items-center gap-2.5">
-          <span className="grid size-8 place-items-center rounded-full border border-[rgba(10,15,76,0.08)] bg-[#f8fafc] text-[var(--color-text-muted)]">
-            <LuTriangleAlert className="size-4" strokeWidth={2.25} aria-hidden />
-          </span>
-          <span className="font-[family-name:var(--font-inter)] text-[12px] font-bold uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
-            Less ideal
-          </span>
-        </div>
-        <p className="m-0 font-[family-name:var(--font-inter)] text-[clamp(15px,1.5vw,17px)] leading-[1.65] text-[var(--color-text-muted)]">
-          your child needs a full structured route from the start. →{" "}
+      <div aria-hidden className="pointer-events-none absolute inset-0 [background:radial-gradient(65%_75%_at_100%_100%,rgba(154,198,255,0.32)_0%,transparent_72%)]" />
+      <div className="relative flex h-full flex-col justify-center">
+        <div>
+          <div className="flex items-center gap-3">
+            <span className="grid size-10 place-items-center rounded-full bg-[#edf4ff] text-[#1264eb] ring-1 ring-[#cfe0ff]">
+              <LuTriangleAlert className="size-5" strokeWidth={2.3} aria-hidden />
+            </span>
+            <span className="font-[family-name:var(--font-inter)] text-[clamp(13px,1.3vw,18px)] font-extrabold uppercase tracking-[0.06em] text-[#0a0f4c]">
+              Less ideal
+            </span>
+          </div>
+          <span aria-hidden className="my-5 block h-px w-full max-w-[220px] bg-[#83adf8]" />
+          <p className="m-0 max-w-[34ch] font-[family-name:var(--font-inter)] text-[clamp(15px,1.4vw,18px)] leading-[1.65] text-[#24345f]">
+            Your child needs a full structured route from the start.
+          </p>
           <Link
             ref={linkRef}
             href="/groupe_kids"
-            className="inline font-semibold text-[#2563eb] underline-offset-2 hover:underline will-change-transform"
+            className="mt-4 inline-flex items-start gap-2 font-[family-name:var(--font-inter)] text-[clamp(15px,1.35vw,17px)] font-bold leading-[1.45] text-[#0758e8] transition-colors hover:text-[#0a0f4c] will-change-transform"
           >
-            The Kids English Course is the better first step
+            <LuArrowRight className="mt-1 size-4 shrink-0" strokeWidth={2.4} aria-hidden />
+            <span>The Kids English Course is the better first step.</span>
           </Link>
-          .
-        </p>
+        </div>
       </div>
     </article>
   );
@@ -259,43 +229,56 @@ function LessIdealCard({ play }: { play: boolean }) {
 
 export function KidsSpeakingClubWho() {
   const sectionRef = useRef<HTMLElement>(null);
-  const orbARef = useRef<HTMLDivElement>(null);
-  const orbBRef = useRef<HTMLDivElement>(null);
-  const [subPlay, setSubPlay] = useState(false);
-  const [cardsPlay, setCardsPlay] = useState(false);
 
   useGSAP(
     () => {
       const section = sectionRef.current;
-      const orbA = orbARef.current;
-      const orbB = orbBRef.current;
       if (!section) return;
 
+      const items = gsap.utils.toArray<HTMLElement>("[data-who-reveal]", section);
+      const words = gsap.utils.toArray<HTMLElement>("[data-who-word]", section);
       const mm = gsap.matchMedia();
 
       mm.add(MQ.motionOk, () => {
-        if (orbA) {
-          gsap.to(orbA, {
-            x: "+=18",
-            y: "+=12",
-            duration: 7.2,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-          });
-        }
-        if (orbB) {
-          gsap.to(orbB, {
-            x: "-=14",
-            y: "-=10",
-            duration: 8.4,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-            delay: 0.8,
-          });
-        }
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: "top 86%",
+            end: "top 44%",
+            scrub: 0.7,
+            invalidateOnRefresh: true,
+          },
+        });
 
+        timeline.fromTo(
+          items,
+          { autoAlpha: 0, y: 48, scale: 0.97, filter: "blur(8px)" },
+          { autoAlpha: 1, y: 0, scale: 1, filter: "blur(0px)", ease: "none", duration: 1 },
+          0,
+        );
+        timeline.fromTo(
+          words,
+          { autoAlpha: 0, yPercent: 110, filter: "blur(7px)" },
+          {
+            autoAlpha: 1,
+            yPercent: 0,
+            filter: "blur(0px)",
+            ease: "none",
+            duration: 0.7,
+            stagger: 0.012,
+          },
+          0,
+        );
+
+        return () => {
+          timeline.scrollTrigger?.kill();
+          timeline.kill();
+        };
+      });
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set(items, { autoAlpha: 1, y: 0, scale: 1, filter: "blur(0px)" });
+        gsap.set(words, { autoAlpha: 1, yPercent: 0, filter: "blur(0px)" });
       });
 
       return () => mm.revert();
@@ -307,54 +290,30 @@ export function KidsSpeakingClubWho() {
     <section
       ref={sectionRef}
       id="speaking-fit"
-      className="relative overflow-hidden rounded-[var(--radius-section)] bg-[linear-gradient(180deg,#eef1f8_0%,#e6ebf6_100%)] py-[clamp(80px,10vw,120px)] text-navy"
+      className="relative overflow-hidden rounded-[var(--radius-section)] bg-[#eaf2ff] bg-[url('/kids-speaking-club/who-classroom-bg.png')] bg-[length:100%_auto] bg-top bg-no-repeat py-[clamp(72px,8vw,108px)] text-navy max-[700px]:bg-[length:auto_420px] max-[700px]:bg-[position:62%_0]"
     >
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-        <div
-          ref={orbARef}
-          className="absolute -left-[8%] top-[12%] h-[min(52vw,420px)] w-[min(52vw,420px)] rounded-full [background:radial-gradient(circle,rgba(96,165,250,0.22)_0%,transparent_68%)] blur-2xl will-change-transform"
-        />
-        <div
-          ref={orbBRef}
-          className="absolute -right-[6%] bottom-[8%] h-[min(44vw,360px)] w-[min(44vw,360px)] rounded-full [background:radial-gradient(circle,rgba(129,140,248,0.16)_0%,transparent_70%)] blur-2xl will-change-transform"
-        />
-        <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(circle_at_24%_18%,rgba(255,255,255,0.65)_0%,transparent_42%),radial-gradient(circle_at_78%_82%,rgba(219,234,254,0.55)_0%,transparent_48%)]" />
-      </div>
-
-      <PageRail className="relative z-[1]">
-        <div className="mb-[clamp(36px,5vw,52px)] max-w-[680px]">
-          <div className="mb-4">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] bg-[linear-gradient(180deg,transparent_0%,rgba(234,242,255,0.82)_32%,#eaf2ff_100%)]" />
+      <PageRail className="relative z-[1] max-w-[1500px]">
+        <div className="max-w-[720px] max-[700px]:rounded-[28px] max-[700px]:bg-white/78 max-[700px]:p-5 max-[700px]:backdrop-blur-sm">
+          <div data-who-reveal className="mb-4">
             <MissionBadge className="!border-[#2563eb]/30 !bg-white/80 !text-[#1e3a8a] [&_.size-2]:!bg-[#2563eb]">
               Who it&apos;s for
             </MissionBadge>
           </div>
 
-          <KidsSpeakingClubSplitHeading
-            lead="The speaking layer,"
-            accent="not the foundation course"
-            size="clamp(28px, 4vw, 46px)"
-            duration={0.4}
-            stagger={0.025}
-            accentDelay={0.04}
-            onComplete={() => setSubPlay(true)}
-          />
+          <h2 aria-label="The speaking layer, not the foundation course" className="m-0 font-[family-name:var(--font-gotham)] text-[clamp(28px,4vw,46px)] font-bold leading-[1.08] tracking-[-0.02em] text-[#0a0f4c]">
+            <span className="block"><ScrollSplitWords text="The speaking layer," /></span>
+            <span className="mt-[0.06em] block text-[#2563eb]"><ScrollSplitWords text="not the foundation course" /></span>
+          </h2>
 
-          <KidsSpeakingClubSplitText
-            as="p"
-            split="words"
-            play={subPlay}
-            duration={0.34}
-            stagger={0.02}
-            onComplete={() => setCardsPlay(true)}
-            className="mt-5 max-w-[52ch] font-[family-name:var(--font-inter)] text-[clamp(16px,1.7vw,19px)] font-normal leading-[1.62] text-[var(--color-text-muted)]"
-          >
-            {SUB}
-          </KidsSpeakingClubSplitText>
+          <p aria-label={SUB} className="mt-5 max-w-[52ch] font-[family-name:var(--font-inter)] text-[clamp(16px,1.7vw,19px)] font-normal leading-[1.62] text-[var(--color-text-muted)]">
+            <ScrollSplitWords text={SUB} />
+          </p>
         </div>
 
-        <div className="relative grid grid-cols-1 gap-[clamp(16px,2vw,24px)] min-[768px]:grid-cols-2 min-[768px]:items-stretch">
-          <BestFitCard play={cardsPlay} />
-          <LessIdealCard play={cardsPlay} />
+        <div className="relative mt-[clamp(100px,10vw,160px)] grid grid-cols-1 items-stretch gap-[clamp(18px,2vw,26px)] min-[900px]:grid-cols-2 max-[700px]:mt-[130px]">
+          <div data-who-reveal className="h-full"><BestFitCard /></div>
+          <div data-who-reveal className="h-full"><LessIdealCard /></div>
         </div>
       </PageRail>
     </section>

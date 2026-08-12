@@ -7,7 +7,10 @@ import {
   LuCalendarCheck,
   LuMessageCircle,
 } from "react-icons/lu";
-import { KidsSpeakingClubSplitHeading } from "@/components/features/kids-speaking-club/kids-speaking-club-split-text";
+import {
+  KidsSpeakingClubSplitHeading,
+  KidsSpeakingClubSplitText,
+} from "@/components/features/kids-speaking-club/kids-speaking-club-split-text";
 import { PageRail } from "@/components/core/page-rail";
 import {
   MissionBadge,
@@ -135,11 +138,6 @@ function StepCard({
       ) : null}
       {/* top sheen */}
       <span className={`pointer-events-none absolute inset-0 ${t.sheen}`} aria-hidden />
-      {/* accent arc along the top edge */}
-      <span
-        className={`pointer-events-none absolute -top-px left-1/2 h-1.5 w-3/4 -translate-x-1/2 rounded-full bg-gradient-to-r ${step.accent} opacity-90`}
-        aria-hidden
-      />
       {/* breathing glow, brightened by GSAP as the card activates */}
       <span
         data-card-glow
@@ -370,8 +368,17 @@ export function KidsSpeakingClubHow() {
             lead="How to"
             accent="join"
             align="center"
-            size="clamp(28px, 4vw, 46px)"
+            size="clamp(40px, 5.5vw, 68px)"
+            className="whitespace-nowrap [&>span]:!inline [&>span]:!mt-0"
           />
+          <KidsSpeakingClubSplitText
+            as="p"
+            split="words"
+            delay={0.18}
+            className="mx-auto mt-5 max-w-[48ch] font-[family-name:var(--font-inter)] text-[clamp(16px,1.6vw,18px)] leading-[1.62] text-[var(--color-text-muted)]"
+          >
+            Four simple steps from finding the right fit to speaking with confidence.
+          </KidsSpeakingClubSplitText>
         </div>
 
         {/* Centered vertical timeline */}

@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { LuCalendarDays, LuLayers, LuWallet, LuRadio } from "react-icons/lu";
 import type { IconType } from "react-icons";
+import kidAstronaut from "@/components/features/kids-hub/kid_astro.png";
 import { registerGsap, gsap, useGSAP, useMotionMedia, M } from "@/lib/motion";
 
 registerGsap();
@@ -686,12 +688,16 @@ export function ScFeature({ audience = "adults" }: { audience?: "adults" | "kids
     <section
       ref={root}
       aria-label={isKids ? "Kids Speaking Club format" : "Adults Speaking Club format"}
-      className="relative overflow-visible rounded-[var(--radius-section)] bg-[#f5f7ff] pt-[clamp(32px,5vw,64px)] pb-[clamp(96px,12vh,160px)] text-[var(--color-navy)]"
+      className={`relative overflow-visible rounded-[var(--radius-section)] pt-[clamp(32px,5vw,64px)] pb-[clamp(96px,12vh,160px)] text-[var(--color-navy)] ${
+        isKids
+          ? "bg-[#dce9ff] bg-[url('/kids-speaking-club/format-soft-blue-bg.png')] bg-cover bg-center"
+          : "bg-[#f5f7ff]"
+      }`}
     >
       {/* Soft blue wash keeps depth in the light treatment. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 [background:radial-gradient(70%_55%_at_55%_60%,rgba(37,99,235,0.11)_0%,transparent_68%)]"
+        className={`pointer-events-none absolute inset-0 ${isKids ? "bg-white/5" : "[background:radial-gradient(70%_55%_at_55%_60%,rgba(37,99,235,0.11)_0%,transparent_68%)]"}`}
       />
 
       {/* cursor-following glow — continuous with the hero's (see useGSAP above) */}
@@ -722,29 +728,48 @@ export function ScFeature({ audience = "adults" }: { audience?: "adults" | "kids
             </div>
 
             {/* 3D card — perspective wrapper + spin layer + front/back faces */}
-            <div className="ft-card-3d mx-auto w-[min(70vw,300px)] [perspective:1400px] [transform-style:preserve-3d] max-[899px]:[perspective:1000px]">
-              <div className="ft-card-spin relative aspect-[0.66] w-full [transform-style:preserve-3d] will-change-transform">
+            <div className={`ft-card-3d mx-auto [perspective:1400px] [transform-style:preserve-3d] max-[899px]:[perspective:1000px] ${isKids ? "w-[min(76vw,380px)]" : "w-[min(70vw,300px)]"}`}>
+              <div className={`ft-card-spin relative w-full [transform-style:preserve-3d] will-change-transform ${isKids ? "aspect-[0.75]" : "aspect-[0.66]"}`}>
                 <div
-                  className={`ft-card absolute inset-0 overflow-hidden rounded-3xl border shadow-[0_40px_90px_-40px_rgba(37,99,235,0.7)] [backface-visibility:hidden] [transform:translateZ(2px)] backdrop-blur-[10px] ${
+                  className={`ft-card absolute inset-0 overflow-hidden rounded-3xl border shadow-[0_40px_90px_-40px_rgba(37,99,235,0.7)] [backface-visibility:hidden] backdrop-blur-[10px] ${
                     isKids
-                      ? "border-white bg-[linear-gradient(150deg,#ffffff_0%,#eff6ff_48%,#bfdbfe_100%)]"
-                      : "border-[rgba(160,178,255,0.4)] [background:linear-gradient(150deg,rgba(120,140,255,0.22)_0%,rgba(37,99,235,0.32)_55%,rgba(10,15,76,0.5)_100%)]"
+                      ? "border-[4px] border-white/95 bg-[#dce9ff] bg-[url('/kids-speaking-club/communication-card-bg.png')] bg-cover bg-center [transform:rotateY(180deg)_translateZ(2px)]"
+                      : "border-[rgba(160,178,255,0.4)] [background:linear-gradient(150deg,rgba(120,140,255,0.22)_0%,rgba(37,99,235,0.32)_55%,rgba(10,15,76,0.5)_100%)] [transform:translateZ(2px)]"
                   }`}
                 >
-                  <div aria-hidden className={`absolute inset-0 ${isKids ? "[background:radial-gradient(120%_80%_at_30%_0%,rgba(255,255,255,0.95)_0%,transparent_58%)]" : "[background:radial-gradient(120%_80%_at_30%_0%,rgba(255,255,255,0.18)_0%,transparent_50%)]"}`} />
-                  <div className={`absolute left-[22px] top-5 font-[var(--font-gotham),sans-serif] text-[13px] font-bold tracking-[0.04em] ${isKids ? "text-[#1e3a8a]" : "text-[rgba(255,255,255,0.9)]"}`}>
-                    {isKids ? "Kids Speaking Club" : "Speaking Club"}
-                  </div>
-                  <div className={`absolute bottom-[22px] left-[22px] font-[var(--font-inter),sans-serif] text-[13px] tracking-[0.18em] ${isKids ? "text-[#2563eb]" : "text-[rgba(217,228,252,0.85)]"}`}>
-                    •••• &nbsp;{isKids ? "KIDS" : "ADULTS"}
-                  </div>
+                  {isKids ? (
+                    <>
+                      <div className="absolute left-[10%] top-[11%] z-[3] w-[49%]">
+                        <h3 className="m-0 font-[var(--font-gotham),sans-serif] text-[clamp(27px,3.15vw,40px)] font-bold leading-[0.95] tracking-[-0.055em] text-[#08266e]">
+                          <span className="block">Kids</span>
+                          <span className="block">Speaking</span>
+                          <span className="block">Club</span>
+                        </h3>
+                      </div>
+
+                      <div className="absolute bottom-[1%] -right-[8%] z-[2] h-[80%] w-[82%]">
+                        <Image
+                          src={kidAstronaut}
+                          alt="A child dressed as an astronaut"
+                          className="h-full w-full object-contain object-bottom drop-shadow-[0_22px_28px_rgba(30,64,175,0.24)]"
+                          sizes="(min-width: 900px) 300px, 60vw"
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div aria-hidden className="absolute inset-0 [background:radial-gradient(120%_80%_at_30%_0%,rgba(255,255,255,0.18)_0%,transparent_50%)]" />
+                      <div className="absolute left-[22px] top-5 font-[var(--font-gotham),sans-serif] text-[13px] font-bold tracking-[0.04em] text-[rgba(255,255,255,0.9)]">Speaking Club</div>
+                      <div className="absolute bottom-[22px] left-[22px] font-[var(--font-inter),sans-serif] text-[13px] tracking-[0.18em] text-[rgba(217,228,252,0.85)]">•••• &nbsp;ADULTS</div>
+                    </>
+                  )}
                 </div>
                 <div
                   aria-hidden
-                  className={`ft-card-back absolute inset-0 overflow-hidden rounded-3xl border shadow-[0_40px_90px_-40px_rgba(37,99,235,0.5)] [backface-visibility:hidden] [transform:rotateY(180deg)_translateZ(2px)] ${
+                  className={`ft-card-back absolute inset-0 overflow-hidden rounded-3xl border shadow-[0_40px_90px_-40px_rgba(37,99,235,0.5)] [backface-visibility:hidden] ${
                     isKids
-                      ? "border-white bg-[linear-gradient(145deg,#ffffff_0%,#dbeafe_55%,#bfdbfe_100%)]"
-                      : "border-[rgba(37,99,235,0.45)] bg-[var(--color-navy-deep)]"
+                      ? "border-[4px] border-white/95 bg-[#dce9ff] bg-[url('/kids-speaking-club/communication-card-bg.png')] bg-cover bg-center [transform:translateZ(2px)]"
+                      : "border-[rgba(37,99,235,0.45)] bg-[var(--color-navy-deep)] [transform:rotateY(180deg)_translateZ(2px)]"
                   }`}
                 >
                   <div aria-hidden className={`absolute inset-0 ${isKids ? "[background:radial-gradient(120%_90%_at_70%_20%,rgba(255,255,255,0.95)_0%,transparent_60%)]" : "[background:radial-gradient(120%_90%_at_70%_20%,rgba(37,99,235,0.35)_0%,transparent_55%)]"}`} />
